@@ -57,7 +57,7 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; margin-top: 60px;">
             <!-- Rock -->
             <div class="card" style="overflow: hidden; border-radius: 20px;">
-                <div style="height: 250px; background: url('https://images.unsplash.com/photo-15208344872982-f2f56cc5b85?w=800&q=80&auto=format&fit=crop&sat=50'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
+                <div style="height: 250px; background: url('/images/danses/rock.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(255, 107, 107, 0.7), rgba(255, 142, 142, 0.7));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #ff6b6b; font-size: 0.9rem; border: 2px solid rgba(255, 255, 255, 0.3);">
                         Populaire
@@ -80,7 +80,7 @@
 
             <!-- Salsa -->
             <div class="card" style="overflow: hidden; border-radius: 20px;">
-                <div style="height: 250px; background: url('https://unsplash.com/fr/photos/salsa-latine-couple/?q=salsa+cubain&w=800&q=80&auto=format&fit=crop&sat=50'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
+                <div style="height: 250px; background: url('/images/danses/salsa.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(250, 126, 30, 0.8), rgba(253, 160, 133, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #fa7e1e; font-size: 0.9rem;">
                         Passionnant
@@ -100,26 +100,14 @@
                     </a>
                 </div>
 
-                <div style="padding: 40px;">
-                    <h3 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; color: #1a1a1a;">
-                        Salsa Latine
-                    </h3>
-                    <p style="color: #666; line-height: 1.6; margin-bottom: 24px; font-size: 1.05rem;">
-                        Originaire de Cuba, la salsa est une danse latine sensuelle et rythmée.
-                        Mouvements de hanches appuyés, figures complexes et musicalité font de la salsa
-                        une expérience complète et exaltante.
-                    </p>
-                    <a href="/danses/salsa" class="btn btn-primary" style="width: 100%; justify-content: center;">
-                        Découvrir la salsa
-                    </a>
-                </div>
-                </div>
+
+            </div>
 
 
 
             <!-- Tango -->
             <div class="card" style="overflow: hidden; border-radius: 20px;">
-                <div style="height: 250px; background: url('https://unsplash.com/fr/photos/tango-argentin-couple-romantique/?q=tango+argentin&w=800&q=80&auto=format&fit=crop&sat=50'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
+                <div style="height: 250px; background: url('/images/danses/tango.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(48, 207, 208, 0.8), rgba(51, 8, 103, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #30cfd0; font-size: 0.9rem; border: 2px solid rgba(255, 255, 255, 0.3);">
                         Intense
@@ -142,7 +130,7 @@
 
             <!-- Valse -->
             <div class="card" style="overflow: hidden; border-radius: 20px;">
-                <div style="height: 250px; background: url('https://unsplash.com/fr/photos/valse-vienoise-couple-elegant/?q=valse+danse+de+soirée&w=800&q=80&auto=format&fit=crop&sat=50'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
+                <div style="height: 250px; background: url('/images/danses/valse.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(168, 237, 234, 0.8), rgba(254, 214, 227, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #a8edea; font-size: 0.9rem; border: 2px solid rgba(255, 255, 255, 0.3);">
                         Élégant
@@ -165,7 +153,7 @@
 
             <!-- Cha-cha-cha -->
             <div class="card" style="overflow: hidden; border-radius: 20px;">
-                <div style="height: 250px; background: url('https://unsplash.com/fr/photos/cha-cha-joyeux-groupe/?q=cha-cha+cubain&w=800&q=80&auto=format&fit=crop&sat=50'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
+                <div style="height: 250px; background: url('/images/danses/chachacha.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(255, 236, 210, 0.8), rgba(252, 198, 159, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #ffecd2; font-size: 0.9rem;">
                         Rythmé
@@ -188,7 +176,7 @@
 
             <!-- Rumba -->
             <div class="card" style="overflow: hidden; border-radius: 20px;">
-                <div style="height: 250px; background: url('https://unsplash.com/fr/photos/rumba-romantique-couple/?q=rumba+latine+sensible&w=800&q=80&auto=format&fit=crop'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
+                <div style="height: 250px; background: url('/images/danses/rumba.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(255, 154, 158, 0.7), rgba(254, 239, 239, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #ff9a9e; font-size: 0.9rem; border: 2px solid rgba(255, 255, 255, 0.3);">
                         Romantique

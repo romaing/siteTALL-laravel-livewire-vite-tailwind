@@ -5,6 +5,7 @@ use App\Http\Controllers\StageController;
 use App\Http\Controllers\CoursController;
 use App\Http\Controllers\ProfesseurController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DanceController;
 use Illuminate\Support\Facades\Route;
 
 // Page d'accueil
@@ -18,6 +19,9 @@ Route::get('/stages/{stage}', 'App\Http\Controllers\StageController@show')->name
 
 // Cours
 Route::get('/cours', 'App\Http\Controllers\CoursController@index')->name('cours.index');
+
+// Danses
+Route::get('/danses/{dance}', [DanceController::class, 'show'])->name('dances.show');
 
 // Professeurs
 Route::get('/professeurs', 'App\Http\Controllers\ProfesseurController@index')->name('professeurs.index');
@@ -44,7 +48,7 @@ Route::get('/dashboard', function () {
 // Routes d'administration (accès libre pour développement)
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
-})->name('admin.dashboard');
+})->middleware('auth')->name('admin.dashboard');
 
 Route::get('/admin/danses', function () {
     return view('admin.danses');

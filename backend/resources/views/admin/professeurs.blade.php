@@ -9,7 +9,7 @@
                     <h1 class="text-3xl font-bold text-gray-900">
                         Gestion des Professeurs
                     </h1>
-                    <a href="{{ route('professeurs.index') }}" class="btn btn-outline">
+                    <a href="/professeurs" class="btn btn-outline">
                         Voir le site
                     </a>
                 </div>

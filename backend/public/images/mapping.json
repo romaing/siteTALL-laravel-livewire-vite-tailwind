@@ -1,20 +1,20 @@
 {
     "danses": {
-        "rock.jpg": "https://unsplash.com/fr/photos/energique-danse-fete-pleine/?q=rock+français",
-        "salsa.jpg": "https://unsplash.com/fr/photos/salsa-latine-couple/?q=salsa+cubain",
-        "tango.jpg": "https://unsplash.com/fr/photos/tango-argentin-couple-romantique/?q=tango+argentin",
-        "valse.jpg": "https://unsplash.com/fr/photos/valse-viennoise-couple-elegant/?q=valse+danse+de+soirée",
-        "chachacha.jpg": "https://unsplash.com/fr/photos/cha-cha-joyeux-groupe/?q=cha-cha+cubain",
-        "rumba.jpg": "https://unsplash.com/fr/photos/rumba-romantique-couple/?q=rumba+latine+sensible"
+        "rock.jpg": "/images/danses/rock.jpg",
+        "salsa.jpg": "/images/danses/salsa.jpg", 
+        "tango.jpg": "/images/danses/tango.jpg",
+        "valse.jpg": "/images/danses/valse.jpg",
+        "chachacha.jpg": "/images/danses/chachacha.jpg",
+        "rumba.jpg": "/images/danses/rumba.jpg"
     },
     "professeurs": {
         "professeur-1.jpg": "/images/professeurs/professeur-1.jpg",
-        "professeur-2.jpg": "/images/professeurs/professeur-2.jpg",
+        "professeur-2.jpg": "/images/professeurs/professeur-2.jpg", 
         "professeur-3.jpg": "/images/professeurs/professeur-3.jpg"
     },
     "stages": {
         "stage-1.jpg": "/images/stages/stage-1.jpg",
-        "stage-2.jpg": "/images/stages/stage-2.jpg",
+        "stage-2.jpg": "/images/stages/stage-2.jpg", 
         "stage-3.jpg": "/images/stages/stage-3.jpg"
     }
 }

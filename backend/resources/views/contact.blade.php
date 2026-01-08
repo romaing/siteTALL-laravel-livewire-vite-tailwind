@@ -1,0 +1,39 @@
+@extends('layouts.public')
+
+@section('content')
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4">Contactez-nous</h1>
+            <p class="text-xl text-gray-600">
+                Une question ? Besoin d'informations ? N'hésitez pas à nous contacter.
+            </p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            @livewire('inscription-form')
+        </div>
+        
+        <div class="mt-12 text-center">
+            <h2 class="text-2xl font-bold mb-6">Autres moyens de nous contacter</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center">
+                    <div class="text-4xl mb-2">📧</div>
+                    <h3 class="font-semibold mb-1">Email</h3>
+                    <p class="text-gray-600">contact@danse-normandie.fr</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2">📱</div>
+                    <h3 class="font-semibold mb-1">Téléphone</h3>
+                    <p class="text-gray-600">06 12 34 56 78</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2">📍</div>
+                    <h3 class="font-semibold mb-1">Adresse</h3>
+                    <p class="text-gray-600">Rouen, Normandie</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

@@ -8,6 +8,6 @@ class ProfesseurController extends Controller
 {
     public function index()
     {
-        return view('professeurs.index');
+        return view('professeurs');
     }
 }
