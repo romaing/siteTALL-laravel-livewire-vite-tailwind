@@ -3,7 +3,7 @@
     <div class="bg-white p-6 rounded-lg shadow-md mb-6">
         <div class="flex items-center justify-between">
             <h3 class="text-lg font-semibold text-gray-900">Gestion des Professeurs</h3>
-            <button wire:click="showForm = !showForm" class="btn btn-primary">
+            <button wire:click="toggleForm" class="btn btn-primary">
                 {{ $showForm ? 'Annuler' : 'Ajouter un professeur' }}
             </button>
         </div>
@@ -19,37 +19,58 @@
     <!-- Formulaire -->
     @if($showForm)
         <div class="bg-white p-6 rounded-lg shadow-md mb-6">
-            <h4 class="text-md font-semibold text-gray-900 mb-4">Ajouter un nouveau professeur</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Nom complet</label>
-                    <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: Jean Dupont">
+            <h4 class="text-md font-semibold text-gray-900 mb-4">{{ $editingProfesseur ? 'Modifier le professeur' : 'Ajouter un nouveau professeur' }}</h4>
+            <form wire:submit.prevent="{{ $editingProfesseur ? 'update' : 'create' }}" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nom</label>
+                        <input type="text" wire:model="form.nom" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Dupont">
+                        @error('form.nom') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Prénom</label>
+                        <input type="text" wire:model="form.prenom" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Jean">
+                        @error('form.prenom') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" wire:model="form.email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="professeur@exemple.com">
+                        @error('form.email') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                        <input type="tel" wire:model="form.telephone" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="06 12 34 56 78">
+                        @error('form.telephone') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Photo URL</label>
+                        <input type="url" wire:model="form.photo_url" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                    <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="professeur@exemple.com">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Biographie</label>
+                    <textarea wire:model="form.biographie" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
-                    <input type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="06 12 34 56 78">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Spécialités (sélection multiple)</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                        @foreach(['rock' => 'Rock Français', 'salsa' => 'Salsa Latine', 'tango' => 'Tango Argentin', 'valse' => 'Valse Viennoise', 'chachacha' => 'Cha-cha-cha', 'rumba' => 'Rumba'] as $key => $label)
+                            <label class="flex items-center">
+                                <input type="checkbox" wire:model="form.specialites" value="{{ $key }}" class="rounded mr-2">
+                                <span class="text-sm">{{ $label }}</span>
+                            </label>
+                        @endforeach
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Spécialités</label>
-                    <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">Choisir une spécialité</option>
-                        <option value="rock">Rock Français</option>
-                        <option value="salsa">Salsa Latine</option>
-                        <option value="tango">Tango Argentin</option>
-                        <option value="valse">Valse Viennoise</option>
-                        <option value="chachacha">Cha-cha-cha</option>
-                        <option value="rumba">Rumba</option>
-                    </select>
+                <div class="flex items-center">
+                    <input type="checkbox" wire:model="form.actif" id="actif_prof" class="rounded">
+                    <label for="actif_prof" class="ml-2 text-sm text-gray-700">Professeur actif</label>
                 </div>
-            </div>
-            <div class="flex justify-end gap-3 mt-4">
-                <button wire:click="showForm = false" class="btn btn-outline">Annuler</button>
-                <button class="btn btn-primary">Créer le professeur</button>
-            </div>
+                <div class="flex justify-end gap-3 mt-4">
+                    <button type="button" wire:click="toggleForm" class="btn btn-outline">Annuler</button>
+                    <button type="submit" class="btn btn-primary">{{ $editingProfesseur ? 'Modifier' : 'Créer' }} le professeur</button>
+                </div>
+            </form>
         </div>
     @endif
 
@@ -58,10 +79,65 @@
         <div class="px-6 py-4 border-b border-gray-200">
             <h3 class="text-lg font-semibold text-gray-900">Liste des professeurs</h3>
         </div>
-        
+
+        @if($professeurs->count() > 0)
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Professeur</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Téléphone</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Spécialités</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    @foreach($professeurs as $professeur)
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">{{ $professeur->prenom }} {{ $professeur->nom }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ $professeur->email }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ $professeur->telephone ?: '-' }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            @if($professeur->specialites)
+                                {{ implode(', ', array_map('ucfirst', $professeur->specialites)) }}
+                            @else
+                                -
+                            @endif
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 py-1 text-xs font-medium rounded-full
+                                @if($professeur->actif) bg-green-100 text-green-800
+                                @else bg-red-100 text-red-800
+                                @endif">
+                                {{ $professeur->actif ? 'Actif' : 'Inactif' }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button wire:click="edit({{ $professeur->id }})" class="text-blue-600 hover:text-blue-900 mr-3">Éditer</button>
+                            <button wire:click="delete({{ $professeur->id }})" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce professeur ?')" class="text-red-600 hover:text-red-900">Supprimer</button>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+
+        <div class="px-6 py-4 border-t border-gray-200">
+            {{ $professeurs->links() }}
+        </div>
+        @else
         <div class="text-center py-12">
             <p class="text-gray-500">Aucun professeur trouvé</p>
             <p class="text-sm text-gray-400 mt-2">Utilisez le formulaire ci-dessus pour ajouter votre premier professeur</p>
         </div>
+        @endif
     </div>
 </div>

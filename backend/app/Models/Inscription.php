@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Inscription extends Model
 {
@@ -14,7 +14,7 @@ class Inscription extends Model
         'email', 'telephone', 'date_naissance', 'adresse',
         'ville', 'code_postal', 'statut', 'montant_total',
         'montant_paye', 'hebergement_souhaite', 'repas_souhaite',
-        'informations_medicales', 'remarques', 'date_inscription'
+        'informations_medicales', 'remarques', 'date_inscription',
     ];
 
     protected $casts = [

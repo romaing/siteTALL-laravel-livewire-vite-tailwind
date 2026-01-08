@@ -18,6 +18,12 @@
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
+    # Bloquer les requêtes de source maps problématiques
+    RewriteCond %{REQUEST_URI} \.(js|css)\.map$ [OR]
+    RewriteCond %{REQUEST_URI} installHook\.js\.map$ [OR]
+    RewriteCond %{REQUEST_URI} %3C.*%3E$
+    RewriteRule .* - [R=404,L]
+
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f

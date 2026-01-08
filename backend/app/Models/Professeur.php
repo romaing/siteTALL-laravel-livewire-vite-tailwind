@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Professeur extends Model
 {
@@ -11,7 +11,7 @@ class Professeur extends Model
 
     protected $fillable = [
         'nom', 'prenom', 'email', 'telephone', 'biographie',
-        'photo_url', 'specialites', 'actif'
+        'photo_url', 'specialites', 'actif',
     ];
 
     protected $casts = [

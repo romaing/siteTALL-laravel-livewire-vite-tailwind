@@ -1,0 +1,12 @@
+{
+  "resources/css/app.css": {
+    "file": "http://localhost:5173/backend/resources/css/app.css",
+    "src": "backend/resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "http://localhost:5173/backend/resources/js/app.js", 
+    "src": "backend/resources/js/app.js",
+    "isEntry": true
+  }
+}

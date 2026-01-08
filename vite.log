@@ -1,0 +1,796 @@
+
+  VITE v7.3.1  ready in 123 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://192.168.1.36:5173/
+8:23:16 PM [vite] Internal server error: [postcss] /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:1: Unclosed block
+  Plugin: vite:css
+  File: /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:0
+  3  |  @import 'tailwindcss/utilities';
+  4  |  
+  5  |  @layer base {
+     |  ^
+  6  |      html {
+  7  |          font-family: 'Inter', system-ui, sans-serif;
+      at Input.error (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/input.js:135:16)
+      at Parser.unclosedBlock (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:575:22)
+      at Parser.endFile (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:335:35)
+      at Parser.parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:476:10)
+      at parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parse.js:11:12)
+      at new LazyResult (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/lazy-result.js:165:16)
+      at Processor.process (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/processor.js:53:14)
+      at runPostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30145:68)
+      at async compilePostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30129:6)
+      at async compileCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30059:26)
+8:25:38 PM [vite] Internal server error: [postcss] /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:1: Unclosed block
+  Plugin: vite:css
+  File: /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:0
+  3  |  @import 'tailwindcss/utilities';
+  4  |  
+  5  |  @layer base {
+     |  ^
+  6  |      html {
+  7  |          font-family: 'Inter', system-ui, sans-serif;
+      at Input.error (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/input.js:135:16)
+      at Parser.unclosedBlock (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:575:22)
+      at Parser.endFile (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:335:35)
+      at Parser.parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:476:10)
+      at parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parse.js:11:12)
+      at new LazyResult (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/lazy-result.js:165:16)
+      at Processor.process (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/processor.js:53:14)
+      at runPostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30145:68)
+      at async compilePostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30129:6)
+      at async compileCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30059:26)
+8:25:49 PM [vite] Internal server error: [postcss] /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:1: Unclosed block
+  Plugin: vite:css
+  File: /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:0
+  3  |  @import 'tailwindcss/utilities';
+  4  |  
+  5  |  @layer base {
+     |  ^
+  6  |      html {
+  7  |          font-family: 'Inter', system-ui, sans-serif;
+      at Input.error (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/input.js:135:16)
+      at Parser.unclosedBlock (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:575:22)
+      at Parser.endFile (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:335:35)
+      at Parser.parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:476:10)
+      at parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parse.js:11:12)
+      at new LazyResult (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/lazy-result.js:165:16)
+      at Processor.process (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/processor.js:53:14)
+      at runPostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30145:68)
+      at async compilePostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30129:6)
+      at async compileCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30059:26)
+8:25:53 PM [vite] Internal server error: [postcss] /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:1: Unclosed block
+  Plugin: vite:css
+  File: /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:0
+  3  |  @import 'tailwindcss/utilities';
+  4  |  
+  5  |  @layer base {
+     |  ^
+  6  |      html {
+  7  |          font-family: 'Inter', system-ui, sans-serif;
+      at Input.error (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/input.js:135:16)
+      at Parser.unclosedBlock (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:575:22)
+      at Parser.endFile (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:335:35)
+      at Parser.parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:476:10)
+      at parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parse.js:11:12)
+      at new LazyResult (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/lazy-result.js:165:16)
+      at Processor.process (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/processor.js:53:14)
+      at runPostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30145:68)
+      at async compilePostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30129:6)
+      at async compileCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30059:26)
+8:25:55 PM [vite] Internal server error: [postcss] /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:1: Unclosed block
+  Plugin: vite:css
+  File: /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:0
+  3  |  @import 'tailwindcss/utilities';
+  4  |  
+  5  |  @layer base {
+     |  ^
+  6  |      html {
+  7  |          font-family: 'Inter', system-ui, sans-serif;
+      at Input.error (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/input.js:135:16)
+      at Parser.unclosedBlock (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:575:22)
+      at Parser.endFile (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:335:35)
+      at Parser.parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:476:10)
+      at parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parse.js:11:12)
+      at new LazyResult (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/lazy-result.js:165:16)
+      at Processor.process (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/processor.js:53:14)
+      at runPostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30145:68)
+      at async compilePostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30129:6)
+      at async compileCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30059:26)
+8:25:57 PM [vite] Internal server error: [postcss] /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:1: Unclosed block
+  Plugin: vite:css
+  File: /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:0
+  3  |  @import 'tailwindcss/utilities';
+  4  |  
+  5  |  @layer base {
+     |  ^
+  6  |      html {
+  7  |          font-family: 'Inter', system-ui, sans-serif;
+      at Input.error (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/input.js:135:16)
+      at Parser.unclosedBlock (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:575:22)
+      at Parser.endFile (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:335:35)
+      at Parser.parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:476:10)
+      at parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parse.js:11:12)
+      at new LazyResult (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/lazy-result.js:165:16)
+      at Processor.process (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/processor.js:53:14)
+      at runPostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30145:68)
+      at async compilePostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30129:6)
+      at async compileCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30059:26)
+8:25:58 PM [vite] Internal server error: [postcss] /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:1: Unclosed block
+  Plugin: vite:css
+  File: /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:0
+  3  |  @import 'tailwindcss/utilities';
+  4  |  
+  5  |  @layer base {
+     |  ^
+  6  |      html {
+  7  |          font-family: 'Inter', system-ui, sans-serif;
+      at Input.error (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/input.js:135:16)
+      at Parser.unclosedBlock (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:575:22)
+      at Parser.endFile (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:335:35)
+      at Parser.parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:476:10)
+      at parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parse.js:11:12)
+      at new LazyResult (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/lazy-result.js:165:16)
+      at Processor.process (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/processor.js:53:14)
+      at runPostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30145:68)
+      at async compilePostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30129:6)
+      at async compileCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30059:26)
+8:26:00 PM [vite] Internal server error: [postcss] /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:1: Unclosed block
+  Plugin: vite:css
+  File: /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:0
+  3  |  @import 'tailwindcss/utilities';
+  4  |  
+  5  |  @layer base {
+     |  ^
+  6  |      html {
+  7  |          font-family: 'Inter', system-ui, sans-serif;
+      at Input.error (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/input.js:135:16)
+      at Parser.unclosedBlock (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:575:22)
+      at Parser.endFile (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:335:35)
+      at Parser.parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:476:10)
+      at parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parse.js:11:12)
+      at new LazyResult (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/lazy-result.js:165:16)
+      at Processor.process (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/processor.js:53:14)
+      at runPostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30145:68)
+      at async compilePostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30129:6)
+      at async compileCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30059:26)
+8:26:14 PM [vite] Internal server error: [postcss] /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:1: Unclosed block
+  Plugin: vite:css
+  File: /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/resources/css/app.css:5:0
+  3  |  @import 'tailwindcss/utilities';
+  4  |  
+  5  |  @layer base {
+     |  ^
+  6  |      html {
+  7  |          font-family: 'Inter', system-ui, sans-serif;
+      at Input.error (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/input.js:135:16)
+      at Parser.unclosedBlock (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:575:22)
+      at Parser.endFile (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:335:35)
+      at Parser.parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parser.js:476:10)
+      at parse (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/parse.js:11:12)
+      at new LazyResult (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/lazy-result.js:165:16)
+      at Processor.process (/Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/postcss/lib/processor.js:53:14)
+      at runPostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30145:68)
+      at async compilePostCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30129:6)
+      at async compileCSS (file:///Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/node_modules/vite/dist/node/chunks/config.js:30059:26)
+8:26:29 PM [vite] (client) page reload resources/css/app.css
+8:28:14 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:28:21 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:28:26 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:28:30 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:28:30 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:29:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:31:02 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:31:08 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:31:14 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:31:20 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:31:25 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:32:04 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:32:07 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:32:07 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:34:03 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:35:35 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:35:41 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:35:47 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:35:53 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:35:59 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:36:05 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:37:05 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:39:02 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:39:13 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:39:18 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:40:03 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:40:04 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:40:53 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:40:58 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:41:08 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:41:15 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:41:21 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:41:28 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:41:51 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:42:21 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:42:29 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:43:41 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:43:44 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:43:44 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:43:53 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:43:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:44:14 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:44:33 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:44:39 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:44:46 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:46:17 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:46:23 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:49:47 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:50:18 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:50:58 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:51:04 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:52:24 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:52:37 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:52:54 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:52:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:53:45 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:53:53 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:55:30 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:55:36 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:55:47 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:55:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:56:47 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:56:55 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:57:02 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:57:04 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:58:00 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:58:07 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:58:10 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:58:17 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:58:28 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:59:59 PM [vite] (client) hmr update /resources/css/app.css?direct
+8:59:59 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:00:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:00:29 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:00:37 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:00:50 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:00:51 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:03:11 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:03:16 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:03:49 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:01 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:10 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:10 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:19 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:22 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:35 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:40 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:42 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:44 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:04:58 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:05:01 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:05:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:05:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:05:32 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:05:40 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:05:41 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:05:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:05:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:06:14 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:06:16 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:06:28 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:07:17 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:07:24 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:07:36 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:07:44 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:07:49 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:07:58 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:08:27 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:12:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:14:27 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:14:46 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:17:19 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:17:30 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:19:36 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:19:52 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:21:00 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:21:16 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:21:21 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:21:23 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:21:25 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:21:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:21:34 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:22:00 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:23:10 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:23:45 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:24:36 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:24:46 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:24:50 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:24:55 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:24:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:25:02 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:25:05 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:25:08 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:25:10 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:25:51 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:27:35 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:28:14 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:29:01 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:29:44 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:30:25 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:30:50 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:32:43 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:32:44 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:33:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:34:38 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:09 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:35:49 PM [vite] (client) page reload storage/framework/views/0a5002b34a0962b5441c068fe40ce37d.php
+9:35:49 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+9:35:49 PM [vite] (client) page reload storage/framework/views/326596505979ef6d9f9ce8d75b53d699.php
+9:35:49 PM [vite] (client) page reload storage/framework/views/420dda29568a2569fb16af4d60549574.php
+9:35:49 PM [vite] (client) page reload storage/framework/views/48734775d81ef7fbf70abcc318505a5e.php
+9:35:49 PM [vite] (client) page reload storage/framework/views/668488684d6104e46b5ce7f7a5fac12d.php
+9:35:49 PM [vite] (client) page reload storage/framework/views/80d93d2dd123266e968603918f737b49.php
+9:35:49 PM [vite] (client) page reload storage/framework/views/b59c8cf85d4e42a209a4cc145b26673d.php
+9:35:49 PM [vite] (client) page reload storage/framework/views/e0a41358b7b12ff01d97608cf2f00e00.php
+9:36:05 PM [vite] (client) page reload storage/framework/views/043b4c314d7149249e6a8de46f94f506.php
+9:36:05 PM [vite] (client) page reload storage/framework/views/27e0d7b4e1ad3a6b3dd58aee1ff5853b.php
+9:36:59 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:37:01 PM [vite] (client) page reload storage/framework/views/326596505979ef6d9f9ce8d75b53d699.php
+9:37:18 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:37:32 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:38:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:38:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:38:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:38:18 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:39:12 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:39:32 PM [vite] (client) page reload storage/framework/views/326596505979ef6d9f9ce8d75b53d699.php
+9:40:21 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:42:10 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+9:43:08 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:43:33 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+9:44:32 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:44:47 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+9:45:58 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:46:02 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:46:11 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+9:46:56 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:46:58 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+9:48:39 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:49:05 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:50:08 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+9:50:09 PM [vite] (client) page reload storage/framework/views/36c4dd2862c766bb33ebfe4bfa4ebd2b.php
+9:50:09 PM [vite] (client) page reload storage/framework/views/8c85cfab5de4f2cec063658f2721b7ab.php
+9:50:24 PM [vite] (client) page reload storage/framework/views/e4bd5ea6f27de2736ab77ba268c536f9.php
+9:50:24 PM [vite] (client) page reload storage/framework/views/fd3b717a7d4b090a9b138b89b13413bd.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/035aaaba607b50e9324a0659a90d174d.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/139ccf4984b13674abd6e1517afa5a30.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/2f282516b31e0a5d0d29012a3231468b.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/335806cbc63029f3609e760252ea6c69.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/3ccfea7e0f9f65b12d18744389067e4a.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/47a6deb91b3c9da539b6986f7fd6b6e7.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/49bf6dcf3c40372cd44031185444e057.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/4cdf360ec248c8922979207873f0fed5.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/53d491282a0b70af06eb0cb30622e240.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/5b9e40d3af8936ba3318ddfad5c39267.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/5cf7c3b734b147d16c670c77cd82b7f1.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/5de25401ef9f2bdef5323a2f5879f56f.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/60bb769ce90ad26020d2e79ca55e5d0d.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/6dc0edeca8a17a3239244d72579533a0.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/7a04b55aeff5a554eedf393e63b0661b.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/85c91944f2485440d5834ac9782cd7f2.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/951f230a881224155f14de7f614913bb.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/99b70b94f4ef1f79a2fbf894c79fa689.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/9b3f11ddb03e47d340bcee420fd050d5.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/a439d75d123772e75355934343903ea1.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/a685503e261c718daf60831c4a615320.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/a69daae20781852c525a4dfe574324b8.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/b309c2d7cc9e222903d2837402d40881.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/c254a325c2423f591f31b307228f491a.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/c5101cfa25dd5bf62398c141825b4300.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/c6c640d765de63ecf599dbd16f0ee053.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/c8f31fecee95d8bbc32c86021960c32a.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/cf475a35e4eeea34ca86890403a53895.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/e32f63d8d00877cebc0a044a5cfa6f62.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/e746a7b033b5df88c800bff900d4ca1e.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/ee3b3239c8f4ac0b89d28a637d985e5d.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/f5336761c63a49ae86cbf959b09891d8.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/f53cbc4e123a0b74356d504bbd63215f.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/1513a29817f334e17451eb6dc53bea65.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/2b992a0bd8e4fcd86257378c73679733.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/39947e4bdab000d12331abfb7dac05e8.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/3bb7df5f6202127279b3ab9a924a40c9.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/4dcf1125f6f7f4dbc49fc295780df5f5.php
+9:50:41 PM [vite] (client) page reload storage/framework/views/ec48859e611e699a842d4d8a45e523d9.php
+9:53:32 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:54:19 PM [vite] (client) hmr update /resources/css/app.css?direct
+9:58:47 PM [vite] (client) page reload storage/framework/views/40e2ed330151952495e4f42f9557cd7f.php
+9:59:24 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:00:04 PM [vite] (client) page reload storage/framework/views/fd3b717a7d4b090a9b138b89b13413bd.php
+10:01:05 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/99b70b94f4ef1f79a2fbf894c79fa689.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/2b992a0bd8e4fcd86257378c73679733.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/9b3f11ddb03e47d340bcee420fd050d5.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/043b4c314d7149249e6a8de46f94f506.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/49bf6dcf3c40372cd44031185444e057.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/420dda29568a2569fb16af4d60549574.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/4dcf1125f6f7f4dbc49fc295780df5f5.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/c8f31fecee95d8bbc32c86021960c32a.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/60bb769ce90ad26020d2e79ca55e5d0d.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/2f282516b31e0a5d0d29012a3231468b.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/139ccf4984b13674abd6e1517afa5a30.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/4cdf360ec248c8922979207873f0fed5.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/035aaaba607b50e9324a0659a90d174d.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/6dc0edeca8a17a3239244d72579533a0.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/e0a41358b7b12ff01d97608cf2f00e00.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/5b9e40d3af8936ba3318ddfad5c39267.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/335806cbc63029f3609e760252ea6c69.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/0a5002b34a0962b5441c068fe40ce37d.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/326596505979ef6d9f9ce8d75b53d699.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/48734775d81ef7fbf70abcc318505a5e.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/668488684d6104e46b5ce7f7a5fac12d.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/80d93d2dd123266e968603918f737b49.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/b59c8cf85d4e42a209a4cc145b26673d.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/27e0d7b4e1ad3a6b3dd58aee1ff5853b.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/36c4dd2862c766bb33ebfe4bfa4ebd2b.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/8c85cfab5de4f2cec063658f2721b7ab.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/e4bd5ea6f27de2736ab77ba268c536f9.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/fd3b717a7d4b090a9b138b89b13413bd.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/3ccfea7e0f9f65b12d18744389067e4a.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/47a6deb91b3c9da539b6986f7fd6b6e7.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/53d491282a0b70af06eb0cb30622e240.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/5cf7c3b734b147d16c670c77cd82b7f1.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/5de25401ef9f2bdef5323a2f5879f56f.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/7a04b55aeff5a554eedf393e63b0661b.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/85c91944f2485440d5834ac9782cd7f2.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/951f230a881224155f14de7f614913bb.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/a439d75d123772e75355934343903ea1.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/a685503e261c718daf60831c4a615320.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/a69daae20781852c525a4dfe574324b8.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/b309c2d7cc9e222903d2837402d40881.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/c254a325c2423f591f31b307228f491a.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/c5101cfa25dd5bf62398c141825b4300.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/c6c640d765de63ecf599dbd16f0ee053.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/cf475a35e4eeea34ca86890403a53895.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/e32f63d8d00877cebc0a044a5cfa6f62.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/e746a7b033b5df88c800bff900d4ca1e.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/ee3b3239c8f4ac0b89d28a637d985e5d.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/f5336761c63a49ae86cbf959b09891d8.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/f53cbc4e123a0b74356d504bbd63215f.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/1513a29817f334e17451eb6dc53bea65.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/39947e4bdab000d12331abfb7dac05e8.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/3bb7df5f6202127279b3ab9a924a40c9.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/ec48859e611e699a842d4d8a45e523d9.php
+10:01:37 PM [vite] (client) page reload storage/framework/views/40e2ed330151952495e4f42f9557cd7f.php
+10:01:54 PM [vite] (client) page reload storage/framework/views/0a5002b34a0962b5441c068fe40ce37d.php
+10:01:54 PM [vite] (client) page reload storage/framework/views/420dda29568a2569fb16af4d60549574.php
+10:01:54 PM [vite] (client) page reload storage/framework/views/668488684d6104e46b5ce7f7a5fac12d.php
+10:01:54 PM [vite] (client) page reload storage/framework/views/80d93d2dd123266e968603918f737b49.php
+10:01:54 PM [vite] (client) page reload storage/framework/views/b59c8cf85d4e42a209a4cc145b26673d.php
+10:01:54 PM [vite] (client) page reload storage/framework/views/48734775d81ef7fbf70abcc318505a5e.php
+10:01:54 PM [vite] (client) page reload storage/framework/views/e0a41358b7b12ff01d97608cf2f00e00.php
+10:01:54 PM [vite] (client) page reload storage/framework/views/fd3b717a7d4b090a9b138b89b13413bd.php
+10:02:23 PM [vite] (client) page reload storage/framework/views/27e0d7b4e1ad3a6b3dd58aee1ff5853b.php
+10:02:23 PM [vite] (client) page reload storage/framework/views/50efde7d0e7acf7eb7197763d0909f22.php
+10:02:26 PM [vite] (client) page reload storage/framework/views/40e2ed330151952495e4f42f9557cd7f.php
+10:02:26 PM [vite] (client) page reload storage/framework/views/8c85cfab5de4f2cec063658f2721b7ab.php
+10:05:49 PM [vite] (client) page reload storage/framework/views/28d7f78b9860f57140ae68d45f9e41b5.php
+10:05:49 PM [vite] (client) page reload storage/framework/views/326596505979ef6d9f9ce8d75b53d699.php
+10:05:49 PM [vite] (client) page reload storage/framework/views/36c4dd2862c766bb33ebfe4bfa4ebd2b.php
+10:05:59 PM [vite] (client) page reload storage/framework/views/d2b986785530281672283f3fa15f71f1.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/035aaaba607b50e9324a0659a90d174d.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/139ccf4984b13674abd6e1517afa5a30.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/2f282516b31e0a5d0d29012a3231468b.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/335806cbc63029f3609e760252ea6c69.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/47a6deb91b3c9da539b6986f7fd6b6e7.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/4cdf360ec248c8922979207873f0fed5.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/53d491282a0b70af06eb0cb30622e240.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/5de25401ef9f2bdef5323a2f5879f56f.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/7a04b55aeff5a554eedf393e63b0661b.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/85c91944f2485440d5834ac9782cd7f2.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/951f230a881224155f14de7f614913bb.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/99b70b94f4ef1f79a2fbf894c79fa689.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/a439d75d123772e75355934343903ea1.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/a685503e261c718daf60831c4a615320.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/a69daae20781852c525a4dfe574324b8.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/b309c2d7cc9e222903d2837402d40881.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/c254a325c2423f591f31b307228f491a.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/c5101cfa25dd5bf62398c141825b4300.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/c6c640d765de63ecf599dbd16f0ee053.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/c8f31fecee95d8bbc32c86021960c32a.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/e32f63d8d00877cebc0a044a5cfa6f62.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/e746a7b033b5df88c800bff900d4ca1e.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/ee3b3239c8f4ac0b89d28a637d985e5d.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/f5336761c63a49ae86cbf959b09891d8.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/f53cbc4e123a0b74356d504bbd63215f.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/1513a29817f334e17451eb6dc53bea65.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/2b992a0bd8e4fcd86257378c73679733.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/39947e4bdab000d12331abfb7dac05e8.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/3bb7df5f6202127279b3ab9a924a40c9.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/3ccfea7e0f9f65b12d18744389067e4a.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/49bf6dcf3c40372cd44031185444e057.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/4dcf1125f6f7f4dbc49fc295780df5f5.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/5b9e40d3af8936ba3318ddfad5c39267.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/5cf7c3b734b147d16c670c77cd82b7f1.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/60bb769ce90ad26020d2e79ca55e5d0d.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/6dc0edeca8a17a3239244d72579533a0.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/9b3f11ddb03e47d340bcee420fd050d5.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/cf475a35e4eeea34ca86890403a53895.php
+10:06:01 PM [vite] (client) page reload storage/framework/views/ec48859e611e699a842d4d8a45e523d9.php
+10:16:24 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:16:29 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:16:47 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:16:51 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:17:02 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:17:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:17:43 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:17:43 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:19:48 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:19:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:19:59 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:20:00 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:20:05 PM [vite] (client) page reload storage/framework/views/00b7b8a8fe130916883d024d69c1bb65.php
+10:20:05 PM [vite] (client) page reload storage/framework/views/d10b36eb06929c866382dea85e8da7ec.php
+10:20:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:20:14 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:20:25 PM [vite] (client) page reload storage/framework/views/4224ba65bbcc2f79dbe95a75074ef032.php
+10:20:28 PM [vite] (client) page reload storage/framework/views/49cd285aedd87af5c6b33559017755e2.php
+10:20:28 PM [vite] (client) page reload storage/framework/views/7231bea49ff0bc7e2788f537a6c6944f.php
+10:21:48 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:22:05 PM [vite] (client) page reload storage/framework/views/37778d17db2e56eb0e1f70eeb07f22a0.php
+10:22:05 PM [vite] (client) page reload storage/framework/views/e1fcc76dab6363cac39ff87169cc586e.php
+10:23:08 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:23:12 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:23:16 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:23:24 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:23:26 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:23:28 PM [vite] (client) page reload storage/framework/views/d6fb461d38f33e4c4bac7d4c0bf0fd26.php
+10:23:30 PM [vite] (client) page reload storage/framework/views/d6a6721b0dd6b434a427eae2f6f5efcc.php
+10:23:32 PM [vite] (client) page reload storage/framework/views/8756761a0fea36713aba5b857fc8fa13.php
+10:23:33 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:23:37 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:25:54 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:26:01 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:26:55 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:27:53 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:27:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:28:02 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:28:08 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:28:42 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:31:07 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:31:40 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:36:39 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:36:51 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:37:55 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:38:16 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:38:58 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:39:03 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:39:12 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:39:14 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:39:17 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:39:23 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:40:23 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:40:44 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:40:48 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:41:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:42:57 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:46:48 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:48:09 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:48:15 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:48:31 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:55:30 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:55:50 PM [vite] (client) hmr update /resources/css/app.css?direct
+10:59:16 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:00:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:00:08 PM [vite] (client) page reload storage/framework/views/a50bb5a037a3ed94674e289fa7ef4161.php
+11:01:20 PM [vite] vite.config.js changed, restarting server...
+▲ [WARNING] Duplicate key "build" in object literal [duplicate-object-key]
+
+    vite.config.js:25:4:
+      25 │     build: {
+         ╵     ~~~~~
+
+  The original key "build" is here:
+
+    vite.config.js:4:4:
+      4 │     build: {
+        ╵     ~~~~~
+
+failed to load config from /Users/romainmacpro/Depot-site/site-danse/siteTALL/backend/vite.config.js
+11:01:20 PM [vite] Cannot read properties of undefined (reading 'build')
+11:01:20 PM [vite] server restart failed
+11:01:28 PM [vite] vite.config.js changed, restarting server...
+11:01:28 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
+11:01:28 PM [vite] server restarted.
+11:03:25 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:03:29 PM [vite] (client) page reload resources/js/app.js
+11:03:36 PM [vite] (client) page reload resources/js/app.js
+11:03:45 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:06:50 PM [vite] vite.config.js changed, restarting server...
+11:06:50 PM [vite] server restarted.
+11:25:41 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:25:48 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:26:11 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:28:05 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:28:10 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:28:16 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:28:24 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:28:29 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:28:35 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:28:43 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:28:48 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:28:53 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:06 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:29:26 PM [vite] (client) page reload storage/framework/views/282e00469c99d0d9b57070413972d5e8.php
+11:29:26 PM [vite] (client) page reload storage/framework/views/e4bd5ea6f27de2736ab77ba268c536f9.php
+11:29:26 PM [vite] (client) page reload storage/framework/views/f5afaac9ad98fbe5255cbefae7c7e67a.php
+11:31:01 PM [vite] (client) hmr update /resources/css/app.css?direct
+11:31:14 PM [vite] (client) hmr update /resources/css/app.css?direct

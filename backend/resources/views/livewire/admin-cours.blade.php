@@ -19,46 +19,101 @@
     <!-- Formulaire -->
     @if($showForm)
         <div class="bg-white p-6 rounded-lg shadow-md mb-6">
-            <h4 class="text-md font-semibold text-gray-900 mb-4">Ajouter un nouveau cours</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Titre du cours</label>
-                    <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: Rock débutant">
+            <h4 class="text-md font-semibold text-gray-900 mb-4">{{ $editingCours ? 'Modifier le cours' : 'Ajouter un nouveau cours' }}</h4>
+            <form wire:submit.prevent="{{ $editingCours ? 'update' : 'create' }}" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Titre du cours</label>
+                        <input type="text" wire:model="form.titre" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: Rock débutant">
+                        @error('form.titre') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Danse</label>
+                        <select wire:model="form.type_danse" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Choisir une danse</option>
+                            <option value="rock">Rock Français</option>
+                            <option value="salsa">Salsa Latine</option>
+                            <option value="tango">Tango Argentin</option>
+                            <option value="valse">Valse Viennoise</option>
+                            <option value="chachacha">Cha-cha-cha</option>
+                            <option value="rumba">Rumba</option>
+                        </select>
+                        @error('form.type_danse') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Niveau</label>
+                        <select wire:model="form.niveau" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Choisir un niveau</option>
+                            <option value="débutant">Débutant</option>
+                            <option value="intermédiaire">Intermédiaire</option>
+                            <option value="avancé">Avancé</option>
+                        </select>
+                        @error('form.niveau') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Jour de la semaine</label>
+                        <select wire:model="form.jour_semaine" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Choisir un jour</option>
+                            <option value="lundi">Lundi</option>
+                            <option value="mardi">Mardi</option>
+                            <option value="mercredi">Mercredi</option>
+                            <option value="jeudi">Jeudi</option>
+                            <option value="vendredi">Vendredi</option>
+                            <option value="samedi">Samedi</option>
+                            <option value="dimanche">Dimanche</option>
+                        </select>
+                        @error('form.jour_semaine') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Heure début</label>
+                        <input type="time" wire:model="form.heure_debut" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @error('form.heure_debut') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Heure fin</label>
+                        <input type="time" wire:model="form.heure_fin" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @error('form.heure_fin') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Prix mensuel (€)</label>
+                        <input type="number" step="0.01" wire:model="form.prix_mensuel" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @error('form.prix_mensuel') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Prix essai (€)</label>
+                        <input type="number" step="0.01" wire:model="form.prix_essai" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Lieu</label>
+                        <input type="text" wire:model="form.lieu" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ville</label>
+                        <input type="text" wire:model="form.ville" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Professeur</label>
+                        <select wire:model="form.professeur_id" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Choisir un professeur</option>
+                            @foreach($professeurs as $prof)
+                                <option value="{{ $prof->id }}">{{ $prof->nom }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Danse</label>
-                    <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">Choisir une danse</option>
-                        <option value="rock">Rock Français</option>
-                        <option value="salsa">Salsa Latine</option>
-                        <option value="tango">Tango Argentin</option>
-                        <option value="valse">Valse Viennoise</option>
-                        <option value="chachacha">Cha-cha-cha</option>
-                        <option value="rumba">Rumba</option>
-                    </select>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                    <textarea wire:model="form.description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Niveau</label>
-                    <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">Choisir un niveau</option>
-                        <option value="debutant">Débutant</option>
-                        <option value="intermediaire">Intermédiaire</option>
-                        <option value="avance">Avancé</option>
-                    </select>
+                <div class="flex items-center">
+                    <input type="checkbox" wire:model="form.actif" id="actif" class="rounded">
+                    <label for="actif" class="ml-2 text-sm text-gray-700">Cours actif</label>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Professeur</label>
-                    <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">Choisir un professeur</option>
-                        <option value="prof1">Professeur 1</option>
-                        <option value="prof2">Professeur 2</option>
-                    </select>
+                <div class="flex justify-end gap-3 mt-4">
+                    <button type="button" wire:click="toggleForm" class="btn btn-outline">Annuler</button>
+                    <button type="submit" class="btn btn-primary">{{ $editingCours ? 'Modifier' : 'Créer' }} le cours</button>
                 </div>
-            </div>
-            <div class="flex justify-end gap-3 mt-4">
-                <button wire:click="showForm = false" class="btn btn-outline">Annuler</button>
-                <button class="btn btn-primary">Créer le cours</button>
-            </div>
+            </form>
         </div>
     @endif
 
@@ -67,47 +122,61 @@
         <div class="px-6 py-4 border-b border-gray-200">
             <h3 class="text-lg font-semibold text-gray-900">Liste des cours</h3>
         </div>
-        
-        @if(true)
-        <div class="text-center py-12">
-            <p class="text-gray-500">Aucun cours trouvé</p>
-            <p class="text-sm text-gray-400 mt-2">Utilisez le formulaire ci-dessus pour ajouter votre premier cours</p>
-        </div>
-        @else
+
+        @if($cours->count() > 0)
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cours</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jour</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Horaire</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Niveau</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Professeur</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prix</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="bg-white divide-y divide-gray-200">
-                    <tr>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                            Rock débutant
+                    @foreach($cours as $cour)
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">{{ $cour->titre }}</div>
+                            <div class="text-sm text-gray-500">{{ ucfirst($cour->type_danse) }}</div>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            Débutant
+                            {{ ucfirst($cour->jour_semaine) }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            Professeur 1
+                            {{ $cour->heure_debut->format('H:i') }} - {{ $cour->heure_fin->format('H:i') }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ ucfirst($cour->niveau) }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ $cour->professeur ? $cour->professeur->nom : 'Non assigné' }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ $cour->prix_mensuel }}€
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                            <a href="#" class="text-blue-600 hover:text-blue-900">Éditer</a>
+                            <button wire:click="edit({{ $cour->id }})" class="text-blue-600 hover:text-blue-900 mr-3">Éditer</button>
+                            <button wire:click="delete({{ $cour->id }})" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce cours ?')" class="text-red-600 hover:text-red-900">Supprimer</button>
                         </td>
                     </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>
-        @endif
-    </div>
-        
+
+        <div class="px-6 py-4 border-t border-gray-200">
+            {{ $cours->links() }}
+        </div>
+        @else
         <div class="text-center py-12">
             <p class="text-gray-500">Aucun cours trouvé</p>
             <p class="text-sm text-gray-400 mt-2">Utilisez le formulaire ci-dessus pour ajouter votre premier cours</p>
         </div>
+        @endif
     </div>
 </div>

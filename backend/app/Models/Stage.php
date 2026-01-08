@@ -2,10 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\Professeur;
-use App\Models\Inscription;
+use Illuminate\Database\Eloquent\Model;
 
 class Stage extends Model
 {
@@ -16,7 +14,7 @@ class Stage extends Model
         'lieu', 'adresse', 'ville', 'code_postal', 'capacite',
         'places_disponibles', 'prix', 'niveau', 'types_danse',
         'photo_url', 'statut', 'hebergement_disponible',
-        'infos_hebergement', 'repas_inclus', 'infos_repas', 'professeur_id'
+        'infos_hebergement', 'repas_inclus', 'infos_repas', 'professeur_id',
     ];
 
     protected $casts = [

@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Cours extends Model
 {
@@ -13,7 +13,7 @@ class Cours extends Model
         'titre', 'description', 'type_danse', 'niveau',
         'jour_semaine', 'heure_debut', 'heure_fin', 'lieu',
         'adresse', 'ville', 'code_postal', 'prix_mensuel',
-        'prix_essai', 'actif', 'professeur_id'
+        'prix_essai', 'actif', 'professeur_id',
     ];
 
     protected $casts = [

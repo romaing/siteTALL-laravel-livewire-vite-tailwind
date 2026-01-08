@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('content')
+<div class="page-content">
 <div class="container">
     <div class="text-center mb-12">
         <h1 class="section-title">{{ $dance->title }}</h1>
@@ -72,5 +73,6 @@
             Retour à l'accueil
         </a>
     </div>
+</div>
 </div>
 @endsection

@@ -1,0 +1,50 @@
+TEST PORT 3000 - Thu Jan  8 17:31:29 CET 2026
+=================================
+
+📄 PAGES :
+❌ http://localhost:3000/ - 000
+❌ http://localhost:3000/stages - 000
+❌ http://localhost:3000/cours - 000
+❌ http://localhost:3000/professeurs - 000
+❌ http://localhost:3000/contact - 000
+❌ http://localhost:3000/faq - 000
+❌ http://localhost:3000/tarifs - 000
+❌ http://localhost:3000/danses/rock - 000
+❌ http://localhost:3000/danses/salsa - 000
+❌ http://localhost:3000/danses/tango - 000
+❌ http://localhost:3000/danses/valse - 000
+❌ http://localhost:3000/danses/chachacha - 000
+❌ http://localhost:3000/danses/rumba - 000
+❌ http://localhost:3000/login - 000
+❌ http://localhost:3000/register - 000
+❌ http://localhost:3000/profile - 000
+❌ http://localhost:3000/dashboard - 000
+❌ http://localhost:3000/admin/dashboard - 000
+
+🎨 ASSETS :
+❌ http://localhost:3000/css/app.css - 000
+❌ http://localhost:3000/css/tailwindcss/base - 000
+❌ http://localhost:3000/css/tailwindcss/components - 000
+❌ http://localhost:3000/css/tailwindcss/utilities - 000
+❌ http://localhost:3000/build/assets/app-CiZ6hk-B.js - 000
+
+🖼️ IMAGES :
+❌ http://localhost:3000/images/danses/rock.jpg - 000
+❌ http://localhost:3000/images/danses/salsa.jpg - 000
+❌ http://localhost:3000/images/danses/tango.jpg - 000
+❌ http://localhost:3000/images/danses/valse.jpg - 000
+❌ http://localhost:3000/images/danses/chachacha.jpg - 000
+❌ http://localhost:3000/images/danses/rumba.jpg - 000
+❌ http://localhost:3000/images/professeurs/professeur-1.jpg - 000
+❌ http://localhost:3000/images/professeurs/professeur-2.jpg - 000
+❌ http://localhost:3000/images/professeurs/professeur-3.jpg - 000
+❌ http://localhost:3000/images/stages/stage-1.jpg - 000
+❌ http://localhost:3000/images/stages/stage-2.jpg - 000
+❌ http://localhost:3000/images/stages/stage-3.jpg - 000
+
+📊 RÉSULTATS :
+  ✅ Succès : 0/35
+  ❌ Erreurs : 35/35
+  📈 Taux de réussite : 0%
+
+🔍 ERREURS :

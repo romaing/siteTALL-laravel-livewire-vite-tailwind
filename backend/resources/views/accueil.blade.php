@@ -1,23 +1,77 @@
 @extends('layouts.public')
 
 @section('content')
-<!-- Hero Section -->
+<!-- Hero Section avec Slider -->
 <section class="hero">
-    <div class="hero-content">
-        <h1>Danse Normandie</h1>
-        <p>
-            Découvrez nos stages de danse de salon en Normandie. Rock, salsa, tango et bien plus encore.
-            Apprenez à danser dans une ambiance conviviale et professionnelle.
-        </p>
-        <div class="btn-group">
-            <a href="/stages" class="btn btn-primary">
-                Voir nos stages
-            </a>
-            <a href="/cours" class="btn btn-outline">
-                Nos cours
-            </a>
-        </div>
+    <div class="hero-slider">
+        @php
+            $slides = App\Models\Slide::active()->ordered()->get();
+        @endphp
+
+        @if($slides->count() > 0)
+            @foreach($slides as $index => $slide)
+            <div class="hero-slide {{ $index === 0 ? 'active' : '' }} slide-{{ $slide->id }}" data-bg="{{ $slide->background_color }}" data-image="{{ $slide->image_url }}">
+                <div class="hero-content">
+                    @if($slide->badge)
+                        <div class="slide-badge">{{ $slide->badge }}</div>
+                    @endif
+                    <h1>{{ $slide->title }}</h1>
+                    <p>{{ $slide->description }}</p>
+                    <div class="btn-group">
+                        <a href="{{ $slide->button_link }}" class="btn btn-primary">
+                            {{ $slide->button_text }}
+                        </a>
+                        @if($index === 0)
+                        <a href="/stages" class="btn btn-outline">
+                            Nos stages
+                        </a>
+                        @elseif($index === 1)
+                        <a href="/professeurs" class="btn btn-outline">
+                            Nos professeurs
+                        </a>
+                        @else
+                        <a href="/contact" class="btn btn-outline">
+                            Plus d'infos
+                        </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        @else
+            <!-- Slides par défaut si aucun slide en BDD -->
+            <div class="hero-slide active" style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 142, 142, 0.8)), url('/images/danses/rock.jpg'); background-size: cover; background-position: center;">
+                <div class="hero-content">
+                    <div class="slide-badge">Rock Français</div>
+                    <h1>Maîtrisez le Rock</h1>
+                    <p>Découvrez la joie du rock français, danse énergique et conviviale parfaite pour débutants et confirmés.</p>
+                    <div class="btn-group">
+                        <a href="/danses/rock" class="btn btn-primary">Découvrir le rock</a>
+                        <a href="/stages" class="btn btn-outline">Nos stages</a>
+                    </div>
+                </div>
+            </div>
+        @endif
     </div>
+
+    <!-- Indicateurs du slider -->
+    <div class="slider-indicators">
+        <span class="indicator active" data-slide="0"></span>
+        <span class="indicator" data-slide="1"></span>
+        <span class="indicator" data-slide="2"></span>
+    </div>
+
+    <!-- Navigation du slider -->
+    <button class="slider-nav slider-prev" aria-label="Slide précédent">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6"></polyline>
+        </svg>
+    </button>
+    <button class="slider-nav slider-next" aria-label="Slide suivant">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9,18 15,12 9,6"></polyline>
+        </svg>
+    </button>
 </section>
 
 <!-- Prochains Stages -->

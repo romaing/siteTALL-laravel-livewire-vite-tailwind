@@ -1,16 +1,32 @@
 import { defineConfig } from 'vite';
-import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
-    plugins: [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: true,
-        }),
-    ],
+    build: {
+        rollupOptions: {
+            input: {
+                'app.css': 'resources/css/app.css',
+                'app.js': 'resources/js/app.js',
+            },
+        },
+        outDir: 'public/build',
+        manifest: true,
+        sourcemap: false, // Désactiver complètement les source maps
+    },
+    css: {
+        devSourcemap: false, // Désactiver les source maps CSS en dev
+    },
+    esbuild: {
+        sourcemap: false, // Désactiver les source maps esbuild
+    },
     server: {
-        host: '127.0.0.1',
+        host: '0.0.0.0',
         port: 5173,
-        strictPort: true,
+        hmr: {
+            host: 'localhost',
+            port: 5173,
+        },
+        watch: {
+            usePolling: true,
+        },
     },
 });

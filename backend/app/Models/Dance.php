@@ -19,12 +19,12 @@ class Dance extends Model
         'level',
         'ambiance',
         'active',
-        'order'
+        'order',
     ];
 
     protected $casts = [
         'characteristics' => 'array',
-        'program' => 'array'
+        'program' => 'array',
     ];
 
     public function getRouteKeyName()

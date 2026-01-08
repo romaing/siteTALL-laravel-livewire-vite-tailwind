@@ -2,26 +2,38 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\Dance;
+use Livewire\Component;
 
 class AdminDances extends Component
 {
     public $dances;
+
     public $editing = false;
+
     public $selectedDance = null;
-    
+
     // Champs du formulaire
     public $title = '';
+
     public $slug = '';
+
     public $description = '';
+
     public $history = '';
+
     public $tempo = '';
+
     public $style = '';
+
     public $level = '';
+
     public $ambiance = '';
+
     public $image = '';
+
     public $order = 1;
+
     public $active = true;
 
     protected $rules = [
@@ -35,7 +47,7 @@ class AdminDances extends Component
         'ambiance' => 'nullable|string|max:255',
         'image' => 'nullable|string|max:255',
         'order' => 'required|integer',
-        'active' => 'boolean'
+        'active' => 'boolean',
     ];
 
     public function mount()
@@ -52,7 +64,7 @@ class AdminDances extends Component
     {
         $this->editing = true;
         $this->selectedDance = Dance::find($danceId);
-        
+
         $this->title = $this->selectedDance->title;
         $this->slug = $this->selectedDance->slug;
         $this->description = $this->selectedDance->description;
@@ -76,7 +88,7 @@ class AdminDances extends Component
     public function saveDance()
     {
         $this->validate();
-        
+
         if ($this->selectedDance) {
             // Mise à jour
             $this->selectedDance->update([
@@ -90,9 +102,9 @@ class AdminDances extends Component
                 'ambiance' => $this->ambiance,
                 'image' => $this->image,
                 'order' => $this->order,
-                'active' => $this->active
+                'active' => $this->active,
             ]);
-            
+
             session()->flash('message', 'Danse mise à jour avec succès!');
         } else {
             // Création
@@ -107,12 +119,12 @@ class AdminDances extends Component
                 'ambiance' => $this->ambiance,
                 'image' => $this->image,
                 'order' => $this->order,
-                'active' => $this->active
+                'active' => $this->active,
             ]);
-            
+
             session()->flash('message', 'Nouvelle danse créée avec succès!');
         }
-        
+
         $this->cancelEdit();
         $this->loadDances();
     }

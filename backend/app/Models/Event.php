@@ -12,7 +12,7 @@ class Event extends Model
     protected $fillable = [
         'title', 'description', 'startDate', 'endDate', 'location', 'address', 'city',
         'department', 'coordinates', 'price', 'danceType', 'organizer', 'source',
-        'sourceUrl', 'imageUrl', 'collectedAt', 'validated'
+        'sourceUrl', 'imageUrl', 'collectedAt', 'validated',
     ];
 
     protected $casts = [
@@ -23,4 +23,3 @@ class Event extends Model
         'validated' => 'boolean',
     ];
 }
-

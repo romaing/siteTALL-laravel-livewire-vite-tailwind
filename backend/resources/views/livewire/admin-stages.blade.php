@@ -17,9 +17,9 @@
                 <option value="complet">Complet</option>
                 <option value="annule">Annulé</option>
             </select>
-            <a href="#" class="btn btn-primary">
+            <button wire:click="openCreateModal" class="btn btn-primary">
                 Ajouter un stage
-            </a>
+            </button>
         </div>
         </div>
 
@@ -89,8 +89,8 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <a href="#" class="text-blue-600 hover:text-blue-900 mr-3">Éditer</a>
-                                <a href="#" class="text-red-600 hover:text-red-900">Supprimer</a>
+                                <button wire:click="openEditModal({{ $stage->id }})" class="text-blue-600 hover:text-blue-900 mr-3">Éditer</button>
+                                <button wire:click="delete({{ $stage->id }})" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce stage ?')" class="text-red-600 hover:text-red-900">Supprimer</button>
                             </td>
                         </tr>
                     @endforeach
@@ -107,4 +107,215 @@
             </div>
         @endif
     </div>
+
+    <!-- Create Modal -->
+    @if($showCreateModal)
+    <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50" id="create-modal">
+        <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Créer un nouveau stage</h3>
+                <form wire:submit.prevent="create" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Titre</label>
+                            <input type="text" wire:model="form.titre" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.titre') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Statut</label>
+                            <select wire:model="form.statut" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                <option value="a_venir">À venir</option>
+                                <option value="ouvert">Ouvert</option>
+                                <option value="complet">Complet</option>
+                                <option value="annule">Annulé</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Description</label>
+                        <textarea wire:model="form.description" rows="3" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></textarea>
+                        @error('form.description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Date début</label>
+                            <input type="date" wire:model="form.date_debut" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.date_debut') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Date fin</label>
+                            <input type="date" wire:model="form.date_fin" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.date_fin') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Lieu</label>
+                            <input type="text" wire:model="form.lieu" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.lieu') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Ville</label>
+                            <input type="text" wire:model="form.ville" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Capacité</label>
+                            <input type="number" wire:model="form.capacite" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.capacite') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Prix (€)</label>
+                            <input type="number" step="0.01" wire:model="form.prix" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.prix') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Niveau</label>
+                            <select wire:model="form.niveau" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                <option value="débutant">Débutant</option>
+                                <option value="intermédiaire">Intermédiaire</option>
+                                <option value="avancé">Avancé</option>
+                                <option value="tous niveaux">Tous niveaux</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Professeur</label>
+                        <select wire:model="form.professeur_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            <option value="">Sélectionner un professeur</option>
+                            @foreach($professeurs as $prof)
+                                <option value="{{ $prof->id }}">{{ $prof->nom }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Photo URL</label>
+                        <input type="url" wire:model="form.photo_url" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+
+                    <div class="flex justify-end space-x-3 pt-4">
+                        <button type="button" wire:click="closeModals" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">Annuler</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Créer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @endif
+
+    <!-- Edit Modal -->
+    @if($showEditModal)
+    <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50" id="edit-modal">
+        <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Modifier le stage</h3>
+                <form wire:submit.prevent="update" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Titre</label>
+                            <input type="text" wire:model="form.titre" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.titre') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Statut</label>
+                            <select wire:model="form.statut" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                <option value="a_venir">À venir</option>
+                                <option value="ouvert">Ouvert</option>
+                                <option value="complet">Complet</option>
+                                <option value="annule">Annulé</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Description</label>
+                        <textarea wire:model="form.description" rows="3" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></textarea>
+                        @error('form.description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Date début</label>
+                            <input type="date" wire:model="form.date_debut" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.date_debut') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Date fin</label>
+                            <input type="date" wire:model="form.date_fin" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.date_fin') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Lieu</label>
+                            <input type="text" wire:model="form.lieu" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.lieu') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Ville</label>
+                            <input type="text" wire:model="form.ville" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Capacité</label>
+                            <input type="number" wire:model="form.capacite" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.capacite') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Prix (€)</label>
+                            <input type="number" step="0.01" wire:model="form.prix" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            @error('form.prix') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Niveau</label>
+                            <select wire:model="form.niveau" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                <option value="débutant">Débutant</option>
+                                <option value="intermédiaire">Intermédiaire</option>
+                                <option value="avancé">Avancé</option>
+                                <option value="tous niveaux">Tous niveaux</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Professeur</label>
+                        <select wire:model="form.professeur_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            <option value="">Sélectionner un professeur</option>
+                            @foreach($professeurs as $prof)
+                                <option value="{{ $prof->id }}">{{ $prof->nom }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Photo URL</label>
+                        <input type="url" wire:model="form.photo_url" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+
+                    <div class="flex justify-end space-x-3 pt-4">
+                        <button type="button" wire:click="closeModals" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">Annuler</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Modifier</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @endif
+
+    <!-- Success Message -->
+    @if (session()->has('message'))
+        <div class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-md shadow-lg z-50">
+            {{ session('message') }}
+        </div>
+    @endif
 </div>

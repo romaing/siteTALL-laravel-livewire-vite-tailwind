@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Contact;
 
 class ContactController extends Controller
 {
@@ -20,8 +21,17 @@ class ContactController extends Controller
             'message' => 'required|string|max:2000',
         ]);
 
-        // Logique d'envoi d'email à implémenter plus tard
-        
-        return redirect()->route('contact')->with('success', 'Message envoyé avec succès !');
+        // Sauvegarder le message en base de données
+        Contact::create([
+            'name' => $validated['nom'],
+            'email' => $validated['email'],
+            'phone' => $validated['telephone'],
+            'message' => $validated['message'],
+            'read' => false,
+        ]);
+
+        // Logique d'envoi d'email peut être ajoutée plus tard si nécessaire
+
+        return redirect()->route('contact')->with('success', 'Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.');
     }
 }
