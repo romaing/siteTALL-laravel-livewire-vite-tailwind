@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "events",
+  "info": {
+    "singularName": "event",
+    "pluralName": "events",
+    "displayName": "Événement Externe"
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "richtext" },
+    "startDate": { "type": "datetime", "required": true },
+    "endDate": { "type": "datetime" },
+    "location": { "type": "string" },
+    "address": { "type": "string" },
+    "city": { "type": "string" },
+    "department": { "type": "enumeration", "enum": ["14", "27", "50", "61", "76", "02", "10", "28", "45", "51", "52", "53", "72", "78", "91", "95"] },
+    "coordinates": { "type": "json" },
+    "price": { "type": "decimal" },
+    "danceType": {
+      "type": "enumeration",
+      "enum": ["rock", "salsa", "tango", "valse", "chachacha", "rumba"]
+    },
+    "organizer": { "type": "string" },
+    "source": { "type": "enumeration", "enum": ["eventbrite", "meetup", "scraping", "manual"] },
+    "sourceUrl": { "type": "string" },
+    "imageUrl": { "type": "string" },
+    "collectedAt": { "type": "datetime" },
+    "validated": { "type": "boolean", "default": false }
+  }
+}
