@@ -87,6 +87,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/contacts', function () {
             return view('admin.contacts');
         })->name('contacts');
+
+        Route::get('/danses', function () {
+            return view('admin.danses');
+        })->name('danses');
     });
 });
 

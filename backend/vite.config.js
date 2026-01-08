@@ -27,6 +27,11 @@ export default defineConfig({
         },
         watch: {
             usePolling: true,
+            include: [
+                'resources/**/*',
+                'routes/**/*',
+                'app/**/*',
+            ],
         },
     },
 });

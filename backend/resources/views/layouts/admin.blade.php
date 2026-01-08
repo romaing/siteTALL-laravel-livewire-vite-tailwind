@@ -21,6 +21,21 @@
         if (window.Vite) {
             window.Vite.sourcemap = false;
         }
+
+        // Auto-refresh pour le développement (uniquement en dev)
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            setInterval(function() {
+                fetch(window.location.href, { method: 'HEAD' })
+                    .then(response => {
+                        if (response.status !== 200) {
+                            window.location.reload();
+                        }
+                    })
+                    .catch(() => {
+                        // Ignore les erreurs de réseau
+                    });
+            }, 2000); // Vérifie toutes les 2 secondes
+        }
     </script>
 
     <!-- Font Awesome pour les icônes -->
@@ -57,7 +72,7 @@
                 <div class="px-4 mt-8">
                     <p class="text-gray-400 text-xs uppercase tracking-wider mb-2">Contenu du Site</p>
 
-                    <a href="{{ route('dances.show', ['dance' => 'salsa']) }}" target="_blank" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors duration-200">
+                    <a href="{{ route('admin.danses') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors duration-200 {{ request()->routeIs('admin.danses') ? 'bg-gray-700 text-white' : '' }}">
                         <i class="fas fa-music mr-3"></i>
                         Danses
                     </a>

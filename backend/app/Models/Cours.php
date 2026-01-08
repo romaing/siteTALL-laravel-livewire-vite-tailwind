@@ -13,7 +13,7 @@ class Cours extends Model
         'titre', 'description', 'type_danse', 'niveau',
         'jour_semaine', 'heure_debut', 'heure_fin', 'lieu',
         'adresse', 'ville', 'code_postal', 'prix_mensuel',
-        'prix_essai', 'actif', 'professeur_id',
+        'prix_essai', 'actif',
     ];
 
     protected $casts = [
@@ -24,9 +24,9 @@ class Cours extends Model
         'actif' => 'boolean',
     ];
 
-    public function professeur()
+    public function professeurs()
     {
-        return $this->belongsTo('App\Models\Professeur');
+        return $this->belongsToMany('App\Models\Professeur');
     }
 
     public function inscriptions()

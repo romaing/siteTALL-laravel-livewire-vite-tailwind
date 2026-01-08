@@ -11,7 +11,7 @@ class Professeur extends Model
 
     protected $fillable = [
         'nom', 'prenom', 'email', 'telephone', 'biographie',
-        'photo_url', 'specialites', 'actif',
+        'media_id', 'specialites', 'actif',
     ];
 
     protected $casts = [
@@ -26,11 +26,21 @@ class Professeur extends Model
 
     public function cours()
     {
-        return $this->hasMany('App\Models\Cours');
+        return $this->belongsToMany('App\Models\Cours');
+    }
+
+    public function media()
+    {
+        return $this->belongsTo('App\Models\Media');
     }
 
     public function getFullNameAttribute()
     {
         return "{$this->prenom} {$this->nom}";
+    }
+
+    public function getPhotoUrlAttribute()
+    {
+        return $this->media ? asset($this->media->path) : null;
     }
 }

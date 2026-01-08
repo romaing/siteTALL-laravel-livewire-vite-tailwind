@@ -11,13 +11,17 @@ class AdminProfesseurs extends Component
 
     public $editingProfesseur = null;
 
+    public $showMediaPicker = false;
+
+    public $selectedMedia = null;
+
     public $form = [
         'nom' => '',
         'prenom' => '',
         'email' => '',
         'telephone' => '',
         'biographie' => '',
-        'photo_url' => '',
+        'media_id' => null,
         'specialites' => [],
         'actif' => true,
     ];
@@ -28,7 +32,7 @@ class AdminProfesseurs extends Component
         'form.email' => 'required|email|unique:professeurs,email',
         'form.telephone' => 'nullable|string|max:20',
         'form.biographie' => 'nullable|string',
-        'form.photo_url' => 'nullable|url',
+        'form.media_id' => 'nullable|exists:media,id',
         'form.specialites' => 'nullable|array',
         'form.actif' => 'boolean',
     ];
@@ -42,29 +46,47 @@ class AdminProfesseurs extends Component
         }
     }
 
+    public function openMediaPicker()
+    {
+        $this->showMediaPicker = true;
+    }
+
+    public function closeMediaPicker()
+    {
+        $this->showMediaPicker = false;
+    }
+
+    public function selectMedia($mediaId)
+    {
+        $media = \App\Models\Media::find($mediaId);
+        if ($media) {
+            $this->form['media_id'] = $mediaId;
+            $this->selectedMedia = $media;
+            $this->closeMediaPicker();
+        }
+    }
+
+    public function removeMedia()
+    {
+        $this->form['media_id'] = null;
+        $this->selectedMedia = null;
+    }
+
     public function edit($professeurId)
     {
-        $professeur = Professeur::find($professeurId);
+        $professeur = Professeur::with('media')->find($professeurId);
         if ($professeur) {
             $this->editingProfesseur = $professeur;
             $this->form = $professeur->toArray();
             $this->form['specialites'] = $professeur->specialites ?? [];
+            $this->selectedMedia = $professeur->media;
             $this->showForm = true;
         }
     }
 
     public function create()
     {
-        $this->validate([
-            'form.nom' => 'required|string|max:255',
-            'form.prenom' => 'required|string|max:255',
-            'form.email' => 'required|email|unique:professeurs,email',
-            'form.telephone' => 'nullable|string|max:20',
-            'form.biographie' => 'nullable|string',
-            'form.photo_url' => 'nullable|url',
-            'form.specialites' => 'nullable|array',
-            'form.actif' => 'boolean',
-        ]);
+        $this->validate();
 
         Professeur::create($this->form);
 
@@ -80,7 +102,7 @@ class AdminProfesseurs extends Component
             'form.email' => 'required|email|unique:professeurs,email,'.$this->editingProfesseur->id,
             'form.telephone' => 'nullable|string|max:20',
             'form.biographie' => 'nullable|string',
-            'form.photo_url' => 'nullable|url',
+            'form.media_id' => 'nullable|exists:media,id',
             'form.specialites' => 'nullable|array',
             'form.actif' => 'boolean',
         ]);
@@ -110,15 +132,16 @@ class AdminProfesseurs extends Component
             'email' => '',
             'telephone' => '',
             'biographie' => '',
-            'photo_url' => '',
+            'media_id' => null,
             'specialites' => [],
             'actif' => true,
         ];
+        $this->selectedMedia = null;
     }
 
     public function render()
     {
-        $professeurs = Professeur::paginate(10);
+        $professeurs = Professeur::with('media')->paginate(10);
 
         return view('livewire.admin-professeurs', [
             'professeurs' => $professeurs,
