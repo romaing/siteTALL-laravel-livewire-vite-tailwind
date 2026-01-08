@@ -92,13 +92,16 @@
                         <input type="text" wire:model="form.ville" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
                     <div class="md:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Professeur</label>
-                        <select wire:model="form.professeur_id" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <option value="">Choisir un professeur</option>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Professeurs</label>
+                        <div class="space-y-2">
                             @foreach($professeurs as $prof)
-                                <option value="{{ $prof->id }}">{{ $prof->nom }}</option>
+                                <label class="flex items-center">
+                                    <input type="checkbox" wire:model="selectedProfesseurs" value="{{ $prof->id }}" class="rounded mr-2">
+                                    <span class="text-sm">{{ $prof->prenom }} {{ $prof->nom }}</span>
+                                </label>
                             @endforeach
-                        </select>
+                        </div>
+                        @error('selectedProfesseurs.*') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div>
@@ -132,7 +135,7 @@
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jour</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Horaire</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Niveau</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Professeur</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Professeurs</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prix</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
@@ -153,8 +156,22 @@
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                             {{ ucfirst($cour->niveau) }}
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {{ $cour->professeur ? $cour->professeur->nom : 'Non assigné' }}
+                        <td class="px-6 py-4 text-sm text-gray-500">
+                            @if($cour->professeurs->count() > 0)
+                                <div class="flex gap-2">
+                                    @foreach($cour->professeurs as $prof)
+                                        @if($prof->media)
+                                            <img src="{{ $prof->media->url }}" alt="{{ $prof->prenom }} {{ $prof->nom }}" class="w-10 h-10 rounded-full object-cover border-2 border-gray-200 hover:border-blue-300 transition-colors" title="{{ $prof->prenom }} {{ $prof->nom }}">
+                                        @else
+                                            <div class="w-10 h-10 rounded-full bg-gray-300 border-2 border-gray-200 flex items-center justify-center" title="{{ $prof->prenom }} {{ $prof->nom }}">
+                                                <span class="text-xs text-gray-600 font-medium">{{ substr($prof->prenom, 0, 1) }}{{ substr($prof->nom, 0, 1) }}</span>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            @else
+                                <span class="text-gray-400">-</span>
+                            @endif
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                             {{ $cour->prix_mensuel }}€

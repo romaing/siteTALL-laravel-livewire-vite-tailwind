@@ -15,7 +15,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 
-    <!-- Désactiver les source maps en développement -->
+    <!-- Configuration pour le développement -->
     <script>
         // Désactiver les source maps pour éviter les erreurs 404
         if (window.Vite) {
@@ -35,6 +35,14 @@
                         // Ignore les erreurs de réseau
                     });
             }, 2000); // Vérifie toutes les 2 secondes
+        }
+
+        // Configuration pour accepter les connexions Vite (éviter les erreurs CORS)
+        if (typeof window !== 'undefined') {
+            // Permettre les connexions cross-origin pour le développement
+            if (window.location.protocol === 'http:' && window.location.hostname === 'localhost') {
+                console.log('🔧 Dev mode: Accepting Vite connections');
+            }
         }
     </script>
 

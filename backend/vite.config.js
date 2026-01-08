@@ -25,6 +25,16 @@ export default defineConfig({
             host: 'localhost',
             port: 5173,
         },
+        allowedHosts: ['localhost', '127.0.0.1'],
+        cors: {
+            origin: true, // Accepter toutes les origines en développement
+            credentials: true,
+        },
+        headers: {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
+            'Access-Control-Allow-Headers': 'X-Requested-With, Content-Type, Authorization',
+        },
         watch: {
             usePolling: true,
             include: [
@@ -34,4 +44,17 @@ export default defineConfig({
             ],
         },
     },
+    plugins: [
+        {
+            name: 'blade',
+            handleHotUpdate({ file, server }) {
+                if (file.endsWith('.blade.php')) {
+                    server.ws.send({
+                        type: 'full-reload',
+                        path: '*',
+                    });
+                }
+            },
+        },
+    ],
 });

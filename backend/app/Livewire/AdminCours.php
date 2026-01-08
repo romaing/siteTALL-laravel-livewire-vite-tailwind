@@ -27,8 +27,9 @@ class AdminCours extends Component
         'prix_mensuel' => '',
         'prix_essai' => '',
         'actif' => true,
-        'professeur_id' => '',
     ];
+
+    public $selectedProfesseurs = [];
 
     protected $rules = [
         'form.titre' => 'required|string|max:255',
@@ -45,7 +46,8 @@ class AdminCours extends Component
         'form.prix_mensuel' => 'required|numeric|min:0',
         'form.prix_essai' => 'nullable|numeric|min:0',
         'form.actif' => 'boolean',
-        'form.professeur_id' => 'nullable|exists:professeurs,id',
+        'selectedProfesseurs' => 'array',
+        'selectedProfesseurs.*' => 'exists:professeurs,id',
     ];
 
     public function toggleForm()
@@ -59,10 +61,11 @@ class AdminCours extends Component
 
     public function edit($coursId)
     {
-        $cours = Cours::find($coursId);
+        $cours = Cours::with('professeurs')->find($coursId);
         if ($cours) {
             $this->editingCours = $cours;
             $this->form = $cours->toArray();
+            $this->selectedProfesseurs = $cours->professeurs->pluck('id')->toArray();
             $this->showForm = true;
         }
     }
@@ -71,7 +74,8 @@ class AdminCours extends Component
     {
         $this->validate();
 
-        Cours::create($this->form);
+        $cours = Cours::create($this->form);
+        $cours->professeurs()->attach($this->selectedProfesseurs);
 
         session()->flash('message', 'Cours créé avec succès.');
         $this->toggleForm();
@@ -83,6 +87,7 @@ class AdminCours extends Component
 
         if ($this->editingCours) {
             $this->editingCours->update($this->form);
+            $this->editingCours->professeurs()->sync($this->selectedProfesseurs);
 
             session()->flash('message', 'Cours modifié avec succès.');
             $this->toggleForm();
@@ -115,13 +120,13 @@ class AdminCours extends Component
             'prix_mensuel' => '',
             'prix_essai' => '',
             'actif' => true,
-            'professeur_id' => '',
         ];
+        $this->selectedProfesseurs = [];
     }
 
     public function render()
     {
-        $cours = Cours::with('professeur')->paginate(10);
+        $cours = Cours::with('professeurs')->paginate(10);
 
         return view('livewire.admin-cours', [
             'cours' => $cours,
