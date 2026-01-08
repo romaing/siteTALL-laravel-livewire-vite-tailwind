@@ -67,4 +67,22 @@
 ### Composants Livewire créés
 - StagesList, StageDetail, CoursList, ProfesseurList, InscriptionForm
 
-## TOTAL: 16 commandes php artisan exécutées
+### Lancement serveurs
+- cd backend && php artisan serve --port=8001
+- cd backend && npm run dev
+
+### Résolution problèmes serveurs
+- kill 20621                      # Arrêt processus artisan
+- nohup php artisan serve --host=127.0.0.1 --port=8000 > server.log 2>&1 &
+- kill 18501                      # Arrêt processus Vite
+- npm run dev -- --host=0.0.0.0 --port=5174
+- Création layout layouts/public.blade.php
+- Correction erreur "$slot" dans vue accueil
+
+### Design moderne inspiré de XEV Agency
+- npm run build                                      # Build assets CSS/JS
+- Création layout layouts/public.blade.php avec design moderne
+- Style inline : gradients, shadows, animations, typography moderne
+- Page d'accueil repensée : hero, cards, approche, CTA
+
+## TOTAL: 16 commandes php artisan exécutées + lancement serveurs + résolution problèmes + design moderne

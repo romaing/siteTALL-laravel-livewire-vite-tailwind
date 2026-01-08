@@ -3,11 +3,19 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use App\Models\Stage;
 
 class StagesList extends Component
 {
     public function render()
     {
-        return view('livewire.stages-list');
+        $stages = Stage::query()
+            ->where('date_debut', '>', now())
+            ->where('statut', '!=', 'annule')
+            ->orderBy('date_debut')
+            ->take(6)
+            ->get();
+
+        return view('livewire.stages-list', ['stages' => $stages]);
     }
 }

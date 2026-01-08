@@ -13,14 +13,14 @@ Route::get('/', function () {
 })->name('accueil');
 
 // Stages
-Route::get('/stages', [StageController::class, 'index'])->name('stages.index');
-Route::get('/stages/{stage}', [StageController::class, 'show'])->name('stages.show');
+Route::get('/stages', 'App\Http\Controllers\StageController@index')->name('stages.index');
+Route::get('/stages/{stage}', 'App\Http\Controllers\StageController@show')->name('stages.show');
 
 // Cours
-Route::get('/cours', [CoursController::class, 'index'])->name('cours.index');
+Route::get('/cours', 'App\Http\Controllers\CoursController@index')->name('cours.index');
 
 // Professeurs
-Route::get('/professeurs', [ProfesseurController::class, 'index'])->name('professeurs.index');
+Route::get('/professeurs', 'App\Http\Controllers\ProfesseurController@index')->name('professeurs.index');
 
 // Tarifs
 Route::get('/tarifs', function () {
@@ -28,8 +28,8 @@ Route::get('/tarifs', function () {
 })->name('tarifs');
 
 // Contact
-Route::get('/contact', [ContactController::class, 'index'])->name('contact');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/contact', 'App\Http\Controllers\ContactController@index')->name('contact');
+Route::post('/contact', 'App\Http\Controllers\ContactController@store')->name('contact.store');
 
 // FAQ
 Route::get('/faq', function () {
@@ -42,9 +42,32 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/profile', 'App\Http\Controllers\ProfileController@edit')->name('profile.edit');
+    Route::patch('/profile', 'App\Http\Controllers\ProfileController@update')->name('profile.update');
+    Route::delete('/profile', 'App\Http\Controllers\ProfileController@destroy')->name('profile.destroy');
+    
+    // Routes d'administration
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('/', function () {
+            return view('admin.dashboard');
+        })->name('dashboard');
+        
+        Route::get('/danses', function () {
+            return view('admin.danses');
+        })->name('danses');
+        
+        Route::get('/stages', function () {
+            return view('admin.stages');
+        })->name('stages');
+        
+        Route::get('/cours', function () {
+            return view('admin.cours');
+        })->name('cours');
+        
+        Route::get('/professeurs', function () {
+            return view('admin.professeurs');
+        })->name('professeurs');
+    });
 });
 
 require __DIR__.'/auth.php';
