@@ -306,6 +306,9 @@
                 <a href="/professeurs">Professeurs</a>
                 <a href="/tarifs">Tarifs</a>
                 <a href="/contact" class="btn btn-outline">Contact</a>
+                <a href="/admin/dashboard" class="btn btn-primary" style="background: linear-gradient(135deg, #764ba2, #667eea); border-color: #667eea; color: white;">
+                    ⚙️ Admin
+                </a>
             </div>
         </div>
     </nav>
