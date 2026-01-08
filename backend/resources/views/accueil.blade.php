@@ -6,7 +6,7 @@
     <div class="hero-content">
         <h1>Danse Normandie</h1>
         <p>
-            Découvrez nos stages de danse de salon en Normandie. Rock, salsa, tango et bien plus encore. 
+            Découvrez nos stages de danse de salon en Normandie. Rock, salsa, tango et bien plus encore.
             Apprenez à danser dans une ambiance conviviale et professionnelle.
         </p>
         <div class="btn-group">
@@ -24,7 +24,7 @@
 <section style="background: #f8f9fa;">
     <div class="container">
         <h2 class="section-title">Prochains Stages</h2>
-        
+
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 32px;">
             <div class="card" style="padding: 40px; text-align: center;">
                 <div style="font-size: 4rem; margin-bottom: 24px;">🗓️</div>
@@ -48,12 +48,12 @@
         <div style="text-align: center; max-width: 800px; margin: 0 auto 60px;">
             <h2 class="section-title">Nos Danses</h2>
             <p style="font-size: 1.2rem; color: #666; line-height: 1.6; margin-bottom: 40px;">
-                Découvrez l'univers fascinant des danses de salon. Chaque style a sa propre histoire, 
-                sa musique et ses mouvements caractéristiques. Du rock dynamique au tango passionné, 
+                Découvrez l'univers fascinant des danses de salon. Chaque style a sa propre histoire,
+                sa musique et ses mouvements caractéristiques. Du rock dynamique au tango passionné,
                 trouvez la danse qui vous correspond et laissez-vous emporter par la musique.
             </p>
         </div>
-        
+
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; margin-top: 60px;">
             <!-- Rock -->
             <div class="card" style="overflow: hidden; border-radius: 20px;">
@@ -68,8 +68,8 @@
                         Rock Français
                     </h3>
                     <p style="color: #666; line-height: 1.6; margin-bottom: 24px; font-size: 1.05rem;">
-                        Le rock français est une danse joyeuse et énergique qui a marqué les années 60-70. 
-                        Facile à apprendre, parfait pour les débutants, il se danse sur des musiques entraînantes 
+                        Le rock français est une danse joyeuse et énergique qui a marqué les années 60-70.
+                        Facile à apprendre, parfait pour les débutants, il se danse sur des musiques entraînantes
                         et crée une ambiance festive instantanée.
                     </p>
                     <a href="/danses/rock" class="btn btn-primary" style="width: 100%; justify-content: center;">
@@ -91,30 +91,31 @@
                         Salsa Latine
                     </h3>
                     <p style="color: #666; line-height: 1.6; margin-bottom: 24px; font-size: 1.05rem;">
-                        Originaire de Cuba, la salsa est une danse latine sensuelle et rythmée. 
-                        Mouvements de hanches appuyés, figures complexes et musicalité font de la salsa 
+                        Originaire de Cuba, la salsa est une danse latine sensuelle et rythmée.
+                        Mouvements de hanches appuyés, figures complexes et musicalité font de la salsa
                         une expérience complète et exaltante.
                     </p>
                     <a href="/danses/salsa" class="btn btn-primary" style="width: 100%; justify-content: center;">
                         Découvrir la salsa
                     </a>
                 </div>
-            </div>
-                </div>
+
                 <div style="padding: 40px;">
                     <h3 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; color: #1a1a1a;">
-                        Salsa
+                        Salsa Latine
                     </h3>
                     <p style="color: #666; line-height: 1.6; margin-bottom: 24px; font-size: 1.05rem;">
-                        Originaire de Cuba, la salsa est une danse latine sensuelle et rythmée. 
-                        Mouvements de hanches appuyés, figures complexes et musicalité font de la salsa 
+                        Originaire de Cuba, la salsa est une danse latine sensuelle et rythmée.
+                        Mouvements de hanches appuyés, figures complexes et musicalité font de la salsa
                         une expérience complète et exaltante.
                     </p>
                     <a href="/danses/salsa" class="btn btn-primary" style="width: 100%; justify-content: center;">
                         Découvrir la salsa
                     </a>
                 </div>
-            </div>
+                </div>
+
+
 
             <!-- Tango -->
             <div class="card" style="overflow: hidden; border-radius: 20px;">
@@ -129,8 +130,8 @@
                         Tango Argentin
                     </h3>
                     <p style="color: #666; line-height: 1.6; margin-bottom: 24px; font-size: 1.05rem;">
-                        Le tango argentin est une danse passionnée et expressive. 
-                        Connexion profonde entre partenaires, improvisation et émotion caractérisent 
+                        Le tango argentin est une danse passionnée et expressive.
+                        Connexion profonde entre partenaires, improvisation et émotion caractérisent
                         cette danse élégante qui raconte une histoire à chaque pas.
                     </p>
                     <a href="/danses/tango" class="btn btn-primary" style="width: 100%; justify-content: center;">
@@ -152,8 +153,8 @@
                         Valse Viennoise
                     </h3>
                     <p style="color: #666; line-height: 1.6; margin-bottom: 24px; font-size: 1.05rem;">
-                        La valse viennoise est la reine des bals de soirée. 
-                        Mouvements fluides, élégance et rotation continue créent une sensation 
+                        La valse viennoise est la reine des bals de soirée.
+                        Mouvements fluides, élégance et rotation continue créent une sensation
                         de légèreté et de romance sur des airs classiques ou modernes.
                     </p>
                     <a href="/danses/valse" class="btn btn-primary" style="width: 100%; justify-content: center;">
@@ -175,8 +176,8 @@
                         Cha-cha-cha
                     </h3>
                     <p style="color: #666; line-height: 1.6; margin-bottom: 24px; font-size: 1.05rem;">
-                        Le cha-cha-cha est une danse cubaine joyeuse et rythmée. 
-                        Caractérisé par son rythme syncopé et ses jeux de pieds rapides, 
+                        Le cha-cha-cha est une danse cubaine joyeuse et rythmée.
+                        Caractérisé par son rythme syncopé et ses jeux de pieds rapides,
                         il est parfait pour les fêtes et les soirées animées.
                     </p>
                     <a href="/danses/chachacha" class="btn btn-primary" style="width: 100%; justify-content: center;">
@@ -198,8 +199,8 @@
                         Rumba
                     </h3>
                     <p style="color: #666; line-height: 1.6; margin-bottom: 24px; font-size: 1.05rem;">
-                        La rumba est une danse latine sensuelle et passionnée. 
-                        Mouvements fluides des hanches, connexion corporelle et élégance 
+                        La rumba est une danse latine sensuelle et passionnée.
+                        Mouvements fluides des hanches, connexion corporelle et élégance
                         font de la rumba une expérience à la fois technique et artistique.
                     </p>
                     <a href="/danses/rumba" class="btn btn-primary" style="width: 100%; justify-content: center;">
@@ -215,31 +216,31 @@
 <section style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
     <div class="container">
         <h2 class="section-title">Notre Approche</h2>
-        
+
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px;">
             <div class="card" style="padding: 40px;">
                 <div style="font-size: 3rem; margin-bottom: 20px; color: #667eea;">🎯</div>
                 <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 16px;">Pédagogie adaptée</h3>
                 <p style="color: #666; line-height: 1.6;">
-                    Des cours adaptés à chaque niveau, du débutant confirmé à l'expérimenté. 
+                    Des cours adaptés à chaque niveau, du débutant confirmé à l'expérimenté.
                     Notre méthode progressive garantit des résultats rapides.
                 </p>
             </div>
-            
+
             <div class="card" style="padding: 40px;">
                 <div style="font-size: 3rem; margin-bottom: 20px; color: #764ba2;">👥</div>
                 <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 16px;">Ambiance conviviale</h3>
                 <p style="color: #666; line-height: 1.6;">
-                    Une atmosphère chaleureuse et bienveillante où chacun peut s'épanouir 
+                    Une atmosphère chaleureuse et bienveillante où chacun peut s'épanouir
                     et progresser à son rythme dans la bonne humeur.
                 </p>
             </div>
-            
+
             <div class="card" style="padding: 40px;">
                 <div style="font-size: 3rem; margin-bottom: 20px; color: #667eea;">📍</div>
                 <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 16px;">En Normandie</h3>
                 <p style="color: #666; line-height: 1.6;">
-                    Des stages et cours dans toute la Normandie pour vous permettre 
+                    Des stages et cours dans toute la Normandie pour vous permettre
                     d'apprendre la danse près de chez vous.
                 </p>
             </div>
@@ -254,7 +255,7 @@
             Envie de danser ?
         </h2>
         <p style="font-size: 1.3rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; opacity: 0.9;">
-            Rejoignez notre école de danse et découvrez le plaisir de danser en couple. 
+            Rejoignez notre école de danse et découvrez le plaisir de danser en couple.
             Contactez-nous dès maintenant pour plus d'informations.
         </p>
         <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">

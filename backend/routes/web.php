@@ -41,6 +41,27 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// Routes d'administration (accès libre pour développement)
+Route::get('/admin/dashboard', function () {
+    return view('admin.dashboard');
+})->name('admin.dashboard');
+
+Route::get('/admin/danses', function () {
+    return view('admin.danses');
+})->name('admin.danses');
+
+Route::get('/admin/stages', function () {
+    return view('admin.stages');
+})->name('admin.stages');
+
+Route::get('/admin/cours', function () {
+    return view('admin.cours');
+})->name('admin.cours');
+
+Route::get('/admin/professeurs', function () {
+    return view('admin.professeurs');
+})->name('admin.professeurs');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', 'App\Http\Controllers\ProfileController@edit')->name('profile.edit');
     Route::patch('/profile', 'App\Http\Controllers\ProfileController@update')->name('profile.update');
