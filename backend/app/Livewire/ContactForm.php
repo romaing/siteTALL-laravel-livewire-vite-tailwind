@@ -36,18 +36,25 @@ class ContactForm extends Component
         'accept_conditions.accepted' => 'Vous devez accepter les conditions générales.',
     ];
 
-    public function updated($propertyName)
+    /**
+     * Validate a specific property when updated.
+     */
+    public function updated(string $propertyName): void
     {
         $this->validateOnly($propertyName);
     }
 
-    public function submit()
+    /**
+     * Submit the contact form.
+     */
+    public function submit(): void
     {
         // Validation complète
         $validatedData = $this->validate();
 
         // Créer le message en base
-        Message::create([
+        $message = new Message();
+        $message->fill([
             'nom' => $validatedData['nom'],
             'email' => $validatedData['email'],
             'telephone' => $validatedData['telephone'],
@@ -57,6 +64,7 @@ class ContactForm extends Component
             'user_agent' => request()->userAgent(),
             'statut' => 'non_lu',
         ]);
+        $message->save();
 
         // Réinitialiser le formulaire
         $this->reset();
@@ -65,7 +73,10 @@ class ContactForm extends Component
         session()->flash('message', 'Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.');
     }
 
-    public function render()
+    /**
+     * Render the contact form component.
+     */
+    public function render(): \Illuminate\Contracts\View\View
     {
         return view('livewire.contact-form');
     }

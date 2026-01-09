@@ -25,17 +25,32 @@ class Message extends Model
         'statut' => 'string',
     ];
 
-    public function scopeNonLu($query)
+    /**
+     * Scope for unread messages.
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     */
+    public function scopeNonLu($query): \Illuminate\Database\Eloquent\Builder
     {
         return $query->where('statut', 'non_lu');
     }
 
-    public function scopeLu($query)
+    /**
+     * Scope for read messages.
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     */
+    public function scopeLu($query): \Illuminate\Database\Eloquent\Builder
     {
         return $query->where('statut', 'lu');
     }
 
-    public function scopeRepondu($query)
+    /**
+     * Scope for replied messages.
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     */
+    public function scopeRepondu($query): \Illuminate\Database\Eloquent\Builder
     {
         return $query->where('statut', 'repondu');
     }

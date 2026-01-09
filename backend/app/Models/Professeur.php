@@ -19,27 +19,42 @@ class Professeur extends Model
         'actif' => 'boolean',
     ];
 
-    public function stages()
+    /**
+     * Get the stages associated with the professor.
+     */
+    public function stages(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany('App\Models\Stage');
     }
 
-    public function cours()
+    /**
+     * Get the courses associated with the professor.
+     */
+    public function cours(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany('App\Models\Cours');
     }
 
-    public function media()
+    /**
+     * Get the media associated with the professor.
+     */
+    public function media(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo('App\Models\Media');
     }
 
-    public function getFullNameAttribute()
+    /**
+     * Get the full name attribute.
+     */
+    public function getFullNameAttribute(): string
     {
         return "{$this->prenom} {$this->nom}";
     }
 
-    public function getPhotoUrlAttribute()
+    /**
+     * Get the photo URL attribute.
+     */
+    public function getPhotoUrlAttribute(): ?string
     {
         return $this->media ? asset($this->media->path) : null;
     }
