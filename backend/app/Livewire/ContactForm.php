@@ -66,8 +66,13 @@ class ContactForm extends Component
         ]);
         $message->save();
 
-        // Réinitialiser le formulaire
-        $this->reset();
+        // Réinitialiser manuellement chaque champ
+        $this->nom = '';
+        $this->email = '';
+        $this->telephone = '';
+        $this->sujet = '';
+        $this->message = '';
+        $this->accept_conditions = false;
 
         // Message de remerciement personnalisé
         session()->flash('message', 'Merci ' . $validatedData['nom'] . ' ! Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais, généralement sous 24-48 heures.');
