@@ -69,8 +69,8 @@ class ContactForm extends Component
         // Réinitialiser le formulaire
         $this->reset();
 
-        // Message de succès
-        session()->flash('message', 'Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.');
+        // Message de remerciement personnalisé
+        session()->flash('message', 'Merci ' . $validatedData['nom'] . ' ! Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais, généralement sous 24-48 heures.');
     }
 
     /**

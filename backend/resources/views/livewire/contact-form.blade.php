@@ -1,8 +1,17 @@
 <div>
     <!-- Messages de succès/erreur -->
     @if(session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
-            {{ session('message') }}
+        <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 text-green-800 px-6 py-4 rounded-lg mb-8 shadow-sm">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium">{{ session('message') }}</p>
+                </div>
+            </div>
         </div>
     @endif
 
@@ -171,6 +180,28 @@
 
             // Validation initiale
             validateForm();
+
+            // Animation du message de succès
+            const successMessage = document.querySelector('.bg-gradient-to-r');
+            if (successMessage) {
+                successMessage.style.animation = 'slideInFromTop 0.5s ease-out';
+            }
         });
+
+        // Animation CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInFromTop {
+                0% {
+                    transform: translateY(-20px);
+                    opacity: 0;
+                }
+                100% {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </div>
