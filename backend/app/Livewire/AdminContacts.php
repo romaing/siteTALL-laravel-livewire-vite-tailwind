@@ -3,12 +3,12 @@
 namespace App\Livewire;
 
 use Livewire\Component;
-use App\Models\Contact;
+use App\Models\Message;
 
 class AdminContacts extends Component
 {
-    public $selectedContact = null;
-    public $showContactModal = false;
+    public $selectedMessage = null;
+    public $showMessageModal = false;
     public $adminNotes = '';
     public $filter = 'all'; // all, unread, read
 
@@ -17,59 +17,59 @@ class AdminContacts extends Component
         $this->loadSelectedContact();
     }
 
-    public function selectContact($contactId)
+    public function selectMessage($messageId)
     {
-        $this->selectedContact = Contact::find($contactId);
+        $this->selectedMessage = Message::find($messageId);
 
-        if ($this->selectedContact && !$this->selectedContact->read) {
-            $this->selectedContact->markAsRead();
+        if ($this->selectedMessage && $this->selectedMessage->statut === 'non_lu') {
+            $this->selectedMessage->update(['statut' => 'lu']);
         }
 
-        $this->adminNotes = $this->selectedContact->admin_notes ?? '';
-        $this->showContactModal = true;
+        $this->adminNotes = $this->selectedMessage->notes_admin ?? '';
+        $this->showMessageModal = true;
     }
 
     public function closeModal()
     {
-        $this->showContactModal = false;
-        $this->selectedContact = null;
+        $this->showMessageModal = false;
+        $this->selectedMessage = null;
         $this->adminNotes = '';
     }
 
     public function saveNotes()
     {
-        if ($this->selectedContact) {
-            $this->selectedContact->update([
-                'admin_notes' => $this->adminNotes
+        if ($this->selectedMessage) {
+            $this->selectedMessage->update([
+                'notes_admin' => $this->adminNotes
             ]);
 
             session()->flash('message', 'Notes sauvegardées avec succès.');
         }
     }
 
-    public function markAsRead($contactId)
+    public function markAsRead($messageId)
     {
-        $contact = Contact::find($contactId);
-        if ($contact) {
-            $contact->markAsRead();
+        $message = Message::find($messageId);
+        if ($message) {
+            $message->update(['statut' => 'lu']);
             session()->flash('message', 'Message marqué comme lu.');
         }
     }
 
-    public function markAsUnread($contactId)
+    public function markAsUnread($messageId)
     {
-        $contact = Contact::find($contactId);
-        if ($contact) {
-            $contact->markAsUnread();
+        $message = Message::find($messageId);
+        if ($message) {
+            $message->update(['statut' => 'non_lu']);
             session()->flash('message', 'Message marqué comme non lu.');
         }
     }
 
-    public function deleteContact($contactId)
+    public function deleteMessage($messageId)
     {
-        $contact = Contact::find($contactId);
-        if ($contact) {
-            $contact->delete();
+        $message = Message::find($messageId);
+        if ($message) {
+            $message->delete();
             session()->flash('message', 'Message supprimé avec succès.');
             $this->closeModal();
         }
@@ -82,26 +82,26 @@ class AdminContacts extends Component
 
     public function render()
     {
-        $query = Contact::query();
+        $query = Message::query();
 
         switch ($this->filter) {
             case 'unread':
-                $query->unread();
+                $query->where('statut', 'non_lu');
                 break;
             case 'read':
-                $query->read();
+                $query->where('statut', 'lu');
                 break;
         }
 
-        $contacts = $query->latest()->paginate(20);
+        $messages = $query->latest()->paginate(20);
         $stats = [
-            'total' => Contact::count(),
-            'unread' => Contact::unread()->count(),
-            'read' => Contact::read()->count(),
+            'total' => Message::count(),
+            'unread' => Message::where('statut', 'non_lu')->count(),
+            'read' => Message::where('statut', 'lu')->count(),
         ];
 
         return view('livewire.admin-contacts', [
-            'contacts' => $contacts,
+            'contacts' => $messages, // Garder le nom 'contacts' pour la vue
             'stats' => $stats
         ]);
     }

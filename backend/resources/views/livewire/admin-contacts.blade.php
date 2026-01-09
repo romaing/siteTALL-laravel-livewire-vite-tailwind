@@ -44,7 +44,7 @@
                 </div>
                 <div class="ml-4">
                     <p class="text-sm font-medium text-gray-600">Aujourd'hui</p>
-                    <p class="text-2xl font-semibold text-gray-900">{{ \App\Models\Contact::whereDate('created_at', today())->count() }}</p>
+                    <p class="text-2xl font-semibold text-gray-900">{{ \App\Models\Message::whereDate('created_at', today())->count() }}</p>
                 </div>
             </div>
         </div>
@@ -81,13 +81,12 @@
             <div class="divide-y divide-gray-200">
                 @foreach($contacts as $contact)
                     <div class="p-6 hover:bg-gray-50 cursor-pointer transition-colors duration-200"
-                         wire:click="selectContact({{ $contact->id }})">
+                         wire:click="selectMessage({{ $contact->id }})">
 
                         <div class="flex items-start justify-between">
                             <div class="flex-1 min-w-0">
-                                <div class="flex items-center space-x-3">
-                                    <div class="flex-shrink-0">
-                                        @if(!$contact->read)
+                                <div class="flex-shrink-0">
+                                        @if($contact->statut === 'non_lu')
                                             <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
                                         @else
                                             <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
@@ -97,9 +96,9 @@
                                     <div class="min-w-0 flex-1">
                                         <div class="flex items-center space-x-2">
                                             <h4 class="text-sm font-medium text-gray-900 truncate">
-                                                {{ $contact->name }}
+                                                {{ $contact->nom }}
                                             </h4>
-                                            @if(!$contact->read)
+                                            @if($contact->statut === 'non_lu')
                                                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
                                                     Nouveau
                                                 </span>
@@ -107,7 +106,7 @@
                                         </div>
 
                                         <p class="text-sm text-gray-600 truncate mt-1">
-                                            {{ $contact->subject ?? 'Message de contact' }}
+                                            {{ $contact->sujet ?? 'Message de contact' }}
                                         </p>
 
                                         <p class="text-sm text-gray-500 mt-1 line-clamp-2">
@@ -119,19 +118,19 @@
                                 <div class="mt-2 flex items-center text-xs text-gray-500">
                                     <i class="fas fa-envelope mr-1"></i>
                                     {{ $contact->email }}
-                                    @if($contact->phone)
+                                    @if($contact->telephone)
                                         <span class="mx-2">•</span>
                                         <i class="fas fa-phone mr-1"></i>
-                                        {{ $contact->phone }}
+                                        {{ $contact->telephone }}
                                     @endif
                                     <span class="mx-2">•</span>
-                                    {{ $contact->time_ago }}
+                                    {{ $contact->created_at->diffForHumans() }}
                                 </div>
                             </div>
 
                             <div class="flex-shrink-0 ml-4">
                                 <div class="flex space-x-2">
-                                    @if(!$contact->read)
+                                    @if($contact->statut === 'non_lu')
                                         <button wire:click.stop="markAsRead({{ $contact->id }})"
                                                 class="text-blue-600 hover:text-blue-800 text-sm"
                                                 title="Marquer comme lu">
@@ -145,7 +144,7 @@
                                         </button>
                                     @endif
 
-                                    <button wire:click.stop="deleteContact({{ $contact->id }})"
+                                    <button wire:click.stop="deleteMessage({{ $contact->id }})"
                                             onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce message ?')"
                                             class="text-red-600 hover:text-red-800 text-sm"
                                             title="Supprimer">
@@ -184,8 +183,8 @@
         @endif
     </div>
 
-    <!-- Contact Modal -->
-    @if($showContactModal && $selectedContact)
+    <!-- Message Modal -->
+    @if($showMessageModal && $selectedMessage)
         <div class="fixed inset-0 z-50 overflow-y-auto">
             <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
                 <!-- Background overlay -->
@@ -196,7 +195,7 @@
                     <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
                         <!-- Header -->
                         <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-lg font-medium text-gray-900">Message de {{ $selectedContact->name }}</h3>
+                            <h3 class="text-lg font-medium text-gray-900">Message de {{ $selectedMessage->nom }}</h3>
                             <button wire:click="closeModal" class="text-gray-400 hover:text-gray-600">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -204,31 +203,34 @@
                             </button>
                         </div>
 
-                        <!-- Contact Info -->
+                        <!-- Message Info -->
                         <div class="bg-gray-50 rounded-lg p-4 mb-6">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-sm font-medium text-gray-700">Email</label>
-                                    <p class="text-sm text-gray-900">{{ $selectedContact->email }}</p>
+                                    <p class="text-sm text-gray-900">{{ $selectedMessage->email }}</p>
                                 </div>
-                                @if($selectedContact->phone)
+                                @if($selectedMessage->telephone)
                                     <div>
                                         <label class="block text-sm font-medium text-gray-700">Téléphone</label>
-                                        <p class="text-sm text-gray-900">{{ $selectedContact->phone }}</p>
+                                        <p class="text-sm text-gray-900">{{ $selectedMessage->telephone }}</p>
                                     </div>
                                 @endif
                                 <div class="md:col-span-2">
                                     <label class="block text-sm font-medium text-gray-700">Date</label>
-                                    <p class="text-sm text-gray-900">{{ $selectedContact->formatted_date }}</p>
+                                    <p class="text-sm text-gray-900">{{ $selectedMessage->created_at->format('d/m/Y H:i') }}</p>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Message Content -->
                         <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Sujet</label>
+                            <p class="text-sm text-gray-600 mb-4">{{ $selectedMessage->sujet }}</p>
+
                             <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
                             <div class="bg-gray-50 rounded-lg p-4 max-h-60 overflow-y-auto">
-                                <p class="text-gray-900 whitespace-pre-line">{{ $selectedContact->message }}</p>
+                                <p class="text-gray-900 whitespace-pre-line">{{ $selectedMessage->message }}</p>
                             </div>
                         </div>
 
