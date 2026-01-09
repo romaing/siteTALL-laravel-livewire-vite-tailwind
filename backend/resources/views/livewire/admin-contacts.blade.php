@@ -1,3 +1,4 @@
+<div class="admin-contacts-wrapper">
 <div class="admin-contacts-container">
     <!-- Header with Stats -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
@@ -267,4 +268,5 @@
             overflow: hidden;
         }
     </style>
+</div>
 </div>
