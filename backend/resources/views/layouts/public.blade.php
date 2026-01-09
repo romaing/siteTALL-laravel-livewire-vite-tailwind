@@ -95,9 +95,10 @@
         }
         
         .btn-outline {
-            background: transparent;
+            background: rgba(255, 255, 255, 0.4);
             color: #667eea;
             border: 2px solid #667eea;
+            backdrop-filter: blur(10px);
         }
         
         .btn-outline:hover {
@@ -121,15 +122,47 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
         }
         
-        /* Hero Section */
+        /* Hero Section - CSS PROPRE */
         .hero {
-            min-height: calc(100vh - 80px);
-            margin-top: 80px;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #4a5568 100%);
+            position: relative;
+            width: 100%;
+            height: 100vh; /* Hauteur fixe pour couvrir tout l'écran */
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease;
             display: flex;
             align-items: center;
-            position: relative;
-            overflow: hidden;
+            justify-content: center;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hero-content {
+            width: 100%;
+            padding: 0 24px;
+            text-align: left;
+            z-index: 2;
         }
         
         .hero::before {
@@ -144,11 +177,17 @@
         }
         
         .hero-content {
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
             position: relative;
             z-index: 2;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 300px;
         }
         
         .hero h1 {
@@ -156,14 +195,16 @@
             font-weight: 800;
             line-height: 1.1;
             margin-bottom: 24px;
-            color: white;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         }
-        
+
         .hero p {
             font-size: clamp(1.1rem, 2vw, 1.4rem);
-            color: rgba(255, 255, 255, 0.8);
+            color: white !important;
             margin-bottom: 40px;
             max-width: 600px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
         }
         
         .btn-group {
@@ -225,6 +266,7 @@
         /* Page Content */
         .page-content {
             padding-top: 120px;
+            padding-bottom: 60px;
         }
 
         /* Sections */
@@ -277,20 +319,14 @@
             gap: 40px;
             margin-bottom: 40px;
         }
-        
-        /* Hero Slider */
-        .hero-slider {
-            position: relative;
-            height: 100vh;
-            overflow: hidden;
-        }
+
 
         .hero-slide {
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             opacity: 0;
             visibility: hidden;
             transition: all 0.8s ease;
@@ -303,7 +339,7 @@
             visibility: visible;
         }
 
-        .hero-slide::before {
+        /* .hero-slide::before {
             content: '';
             position: absolute;
             top: 0;
@@ -312,7 +348,7 @@
             bottom: 0;
             background: inherit;
             z-index: -1;
-        }
+        } */
 
         .slide-badge {
             display: inline-block;
@@ -334,7 +370,7 @@
             transform: translateX(-50%);
             display: flex;
             gap: 12px;
-            z-index: 10;
+            z-index: 100;
         }
 
         .indicator {
@@ -382,6 +418,26 @@
 
         .slider-next {
             right: 30px;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal:nth-child(odd) {
+            transition-delay: 0.1s;
+        }
+
+        .reveal:nth-child(even) {
+            transition-delay: 0.2s;
         }
 
         /* Responsive */
@@ -436,15 +492,12 @@
                 <a href="/professeurs">Professeurs</a>
                 <a href="/tarifs">Tarifs</a>
                 <a href="/contact" class="btn btn-outline">Contact</a>
-                <a href="/admin/dashboard" class="btn btn-primary" style="background: linear-gradient(135deg, #764ba2, #667eea); border-color: #667eea; color: white;">
-                    ⚙️ Admin
-                </a>
             </div>
         </div>
     </nav>
 
     <!-- Main content -->
-    <main>
+    <main style="margin-bottom: 0; padding-bottom: 0;">
         @yield('content')
     </main>
 
@@ -488,16 +541,46 @@
             
             <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 30px; text-align: center;">
                 <p>&copy; 2026 Danse Normandie. Tous droits réservés.</p>
+                <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.7;">
+                    <a href="/admin/dashboard" style="color: rgba(255, 255, 255, 0.6); text-decoration: none;">Administration</a>
+                </p>
             </div>
         </div>
     </footer>
 
     @livewireScripts
 
+    <!-- Scroll Reveal Animation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const reveals = document.querySelectorAll('.reveal');
+
+            function revealOnScroll() {
+                reveals.forEach(reveal => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    const elementVisible = 150;
+
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        reveal.classList.add('revealed');
+                    }
+                });
+            }
+
+            // Initial check
+            revealOnScroll();
+
+            // Check on scroll
+            window.addEventListener('scroll', revealOnScroll);
+        });
+    </script>
+
     <!-- Hero Slider JavaScript -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const slides = document.querySelectorAll('.hero-slide');
+            console.log('Found slides:', slides.length, slides);
+            if (slides.length === 0) return; // No slides, skip slider initialization
+
             const indicators = document.querySelectorAll('.indicator');
             const prevBtn = document.querySelector('.slider-prev');
             const nextBtn = document.querySelector('.slider-next');
@@ -523,14 +606,11 @@
                 const bgColor = currentSlideEl.getAttribute('data-bg');
                 const bgImage = currentSlideEl.getAttribute('data-image');
 
-                let backgroundStyle = bgColor;
-                if (bgImage) {
-                    backgroundStyle += ", url('" + bgImage + "')";
+                if (bgColor && bgImage) {
+                    currentSlideEl.style.background = bgColor + ", url('" + bgImage + "')";
+                    currentSlideEl.style.backgroundSize = 'cover';
+                    currentSlideEl.style.backgroundPosition = 'center';
                 }
-
-                currentSlideEl.style.background = backgroundStyle;
-                currentSlideEl.style.backgroundSize = 'cover';
-                currentSlideEl.style.backgroundPosition = 'center';
 
                 currentSlide = index;
             }
@@ -553,41 +633,41 @@
                 clearInterval(slideInterval);
             }
 
-            // Événements des boutons
+            // Événements des boutons - AUTO-SLIDE DÉSACTIVÉ
             if (nextBtn) {
                 nextBtn.addEventListener('click', function() {
                     nextSlide();
-                    stopAutoSlide();
-                    startAutoSlide(); // Redémarrer l'auto-slide
+                    // stopAutoSlide();
+                    // startAutoSlide(); // Redémarrer l'auto-slide - DÉSACTIVÉ
                 });
             }
 
             if (prevBtn) {
                 prevBtn.addEventListener('click', function() {
                     prevSlide();
-                    stopAutoSlide();
-                    startAutoSlide(); // Redémarrer l'auto-slide
+                    // stopAutoSlide();
+                    // startAutoSlide(); // Redémarrer l'auto-slide - DÉSACTIVÉ
                 });
             }
 
-            // Événements des indicateurs
+            // Événements des indicateurs - AUTO-SLIDE DÉSACTIVÉ
             indicators.forEach((indicator, index) => {
                 indicator.addEventListener('click', function() {
                     showSlide(index);
-                    stopAutoSlide();
-                    startAutoSlide(); // Redémarrer l'auto-slide
+                    // stopAutoSlide();
+                    // startAutoSlide(); // Redémarrer l'auto-slide - DÉSACTIVÉ
                 });
             });
 
-            // Pause au survol
-            const heroSection = document.querySelector('.hero');
-            if (heroSection) {
-                heroSection.addEventListener('mouseenter', stopAutoSlide);
-                heroSection.addEventListener('mouseleave', startAutoSlide);
-            }
+            // Pause au survol - AUTO-SLIDE DÉSACTIVÉ
+            // const heroSection = document.querySelector('.hero');
+            // if (heroSection) {
+            //     heroSection.addEventListener('mouseenter', stopAutoSlide);
+            //     heroSection.addEventListener('mouseleave', startAutoSlide);
+            // }
 
-            // Démarrer l'auto-slide
-            startAutoSlide();
+            // Démarrer l'auto-slide - DÉSACTIVÉ COMPLET
+            // startAutoSlide();
         });
     </script>
 </body>

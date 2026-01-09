@@ -12,7 +12,7 @@
         </div>
         
         <!-- Cours Réguliers -->
-        <div class="mb-16">
+        <div class="mb-16 reveal">
             <h2 class="text-3xl font-bold text-center mb-8">Cours Réguliers</h2>
             <div class="grid md:grid-cols-3 gap-6">
                 <div class="bg-white rounded-lg shadow-md p-6 text-center">
@@ -36,7 +36,7 @@
         </div>
         
         <!-- Stages -->
-        <div class="mb-16">
+        <div class="mb-16 reveal">
             <h2 class="text-3xl font-bold text-center mb-8">Stages</h2>
             <div class="grid md:grid-cols-2 gap-6">
                 <div class="bg-white rounded-lg shadow-md p-6">

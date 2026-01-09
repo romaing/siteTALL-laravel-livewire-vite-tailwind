@@ -125,41 +125,6 @@ CREATE TABLE IF NOT EXISTS "stages"(
   "updated_at" datetime,
   foreign key("professeur_id") references "professeurs"("id")
 );
-CREATE TABLE IF NOT EXISTS "cours"(
-  "id" integer primary key autoincrement not null,
-  "titre" varchar not null,
-  "description" text not null,
-  "type_danse" varchar check("type_danse" in('rock', 'salsa', 'tango', 'valse', 'chachacha', 'rumba', 'autre')) not null,
-  "niveau" varchar check("niveau" in('debutant', 'intermediaire', 'avance', 'tous_niveaux')) not null,
-  "jour_semaine" varchar not null,
-  "heure_debut" time not null,
-  "heure_fin" time not null,
-  "lieu" varchar not null,
-  "adresse" varchar not null,
-  "ville" varchar not null,
-  "code_postal" varchar not null,
-  "prix_mensuel" numeric not null,
-  "prix_essai" numeric,
-  "actif" tinyint(1) not null default '1',
-  "professeur_id" integer not null,
-  "created_at" datetime,
-  "updated_at" datetime,
-  foreign key("professeur_id") references "professeurs"("id")
-);
-CREATE TABLE IF NOT EXISTS "professeurs"(
-  "id" integer primary key autoincrement not null,
-  "nom" varchar not null,
-  "prenom" varchar not null,
-  "email" varchar not null,
-  "telephone" varchar,
-  "biographie" text not null,
-  "photo_url" varchar,
-  "specialites" text not null,
-  "actif" tinyint(1) not null default '1',
-  "created_at" datetime,
-  "updated_at" datetime
-);
-CREATE UNIQUE INDEX "professeurs_email_unique" on "professeurs"("email");
 CREATE TABLE IF NOT EXISTS "inscriptions"(
   "id" integer primary key autoincrement not null,
   "stage_id" integer,
@@ -219,20 +184,6 @@ CREATE TABLE IF NOT EXISTS "dances"(
   "updated_at" datetime
 );
 CREATE UNIQUE INDEX "dances_slug_unique" on "dances"("slug");
-CREATE TABLE IF NOT EXISTS "slides"(
-  "id" integer primary key autoincrement not null,
-  "title" varchar not null,
-  "description" text not null,
-  "image_url" varchar,
-  "badge" varchar,
-  "button_text" varchar not null default 'En savoir plus',
-  "button_link" varchar not null default '#',
-  "background_color" varchar not null default 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-  "order" integer not null default '0',
-  "active" tinyint(1) not null default '1',
-  "created_at" datetime,
-  "updated_at" datetime
-);
 CREATE TABLE IF NOT EXISTS "media"(
   "id" integer primary key autoincrement not null,
   "name" varchar not null,
@@ -269,6 +220,96 @@ CREATE TABLE IF NOT EXISTS "contacts"(
   "created_at" datetime,
   "updated_at" datetime
 );
+CREATE TABLE IF NOT EXISTS "cours_professeur"(
+  "id" integer primary key autoincrement not null,
+  "cours_id" integer not null,
+  "professeur_id" integer not null,
+  "created_at" datetime,
+  "updated_at" datetime,
+  foreign key("cours_id") references "cours"("id") on delete cascade,
+  foreign key("professeur_id") references "professeurs"("id") on delete cascade
+);
+CREATE UNIQUE INDEX "cours_professeur_cours_id_professeur_id_unique" on "cours_professeur"(
+  "cours_id",
+  "professeur_id"
+);
+CREATE TABLE IF NOT EXISTS "cours"(
+  "id" integer primary key autoincrement not null,
+  "titre" varchar not null,
+  "description" text not null,
+  "type_danse" varchar not null,
+  "niveau" varchar not null,
+  "jour_semaine" varchar not null,
+  "heure_debut" time not null,
+  "heure_fin" time not null,
+  "lieu" varchar not null,
+  "adresse" varchar not null,
+  "ville" varchar not null,
+  "code_postal" varchar not null,
+  "prix_mensuel" numeric not null,
+  "prix_essai" numeric,
+  "actif" tinyint(1) not null default('1'),
+  "created_at" datetime,
+  "updated_at" datetime
+);
+CREATE TABLE IF NOT EXISTS "professeurs"(
+  "id" integer primary key autoincrement not null,
+  "nom" varchar not null,
+  "prenom" varchar not null,
+  "email" varchar not null,
+  "telephone" varchar,
+  "biographie" text not null,
+  "specialites" text not null,
+  "actif" tinyint(1) not null default('1'),
+  "created_at" datetime,
+  "updated_at" datetime,
+  "media_id" integer,
+  foreign key("media_id") references "media"("id") on delete set null
+);
+CREATE UNIQUE INDEX "professeurs_email_unique" on "professeurs"("email");
+CREATE TABLE IF NOT EXISTS "tarifs"(
+  "id" integer primary key autoincrement not null,
+  "nom" varchar not null,
+  "description" text,
+  "prix" numeric not null,
+  "duree_mois" integer not null default '1',
+  "type_danse" varchar,
+  "niveau" varchar,
+  "actif" tinyint(1) not null default '1',
+  "places_disponibles" integer,
+  "date_debut" date,
+  "date_fin" date,
+  "created_at" datetime,
+  "updated_at" datetime
+);
+CREATE TABLE IF NOT EXISTS "messages"(
+  "id" integer primary key autoincrement not null,
+  "nom" varchar not null,
+  "email" varchar not null,
+  "telephone" varchar,
+  "sujet" varchar not null,
+  "message" text not null,
+  "statut" varchar check("statut" in('non_lu', 'lu', 'repondu')) not null default 'non_lu',
+  "ip_address" varchar,
+  "user_agent" text,
+  "notes_admin" text,
+  "created_at" datetime,
+  "updated_at" datetime
+);
+CREATE TABLE IF NOT EXISTS "slides"(
+  "id" integer primary key autoincrement not null,
+  "title" varchar not null,
+  "description" text not null,
+  "image_url" varchar,
+  "badge" varchar,
+  "button_text" varchar not null,
+  "button_link" varchar not null,
+  "background_color" varchar not null default '#000000',
+  "order" integer not null default '0',
+  "active" tinyint(1) not null default '1',
+  "created_at" datetime,
+  "updated_at" datetime
+);
 
 INSERT INTO migrations VALUES(1,'0001_01_01_000000_create_users_table',1);
 INSERT INTO migrations VALUES(2,'0001_01_01_000001_create_cache_table',1);
@@ -284,3 +325,9 @@ INSERT INTO migrations VALUES(11,'2026_01_08_193001_create_slides_table',5);
 INSERT INTO migrations VALUES(12,'2026_01_08_205150_create_media_table',6);
 INSERT INTO migrations VALUES(13,'2026_01_08_212439_create_faqs_table',7);
 INSERT INTO migrations VALUES(14,'2026_01_08_212631_create_contacts_table',8);
+INSERT INTO migrations VALUES(15,'2026_01_08_225914_create_cours_professeur_table',9);
+INSERT INTO migrations VALUES(16,'2026_01_08_225954_remove_professeur_id_from_cours_table',10);
+INSERT INTO migrations VALUES(17,'2026_01_08_230350_add_media_id_to_professeurs_table',11);
+INSERT INTO migrations VALUES(18,'2026_01_08_234456_create_tarifs_table',12);
+INSERT INTO migrations VALUES(20,'2026_01_09_001724_create_messages_table',13);
+INSERT INTO migrations VALUES(21,'2026_01_09_020507_create_slides_table',14);

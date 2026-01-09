@@ -14,7 +14,7 @@
     <!-- Scripts -->
     @if(app()->environment('local'))
         <!-- En développement local, utiliser les assets compilés avec recompilation automatique -->
-        <link href="{{ asset('build/assets/app-C7uLRJy8.css?v=' . time()) }}" rel="stylesheet">
+        <link href="{{ asset('build/assets/app-CdhHcjxj.css?v=' . time()) }}" rel="stylesheet">
         <script src="{{ asset('build/assets/app.js-lIxVISkq.js?v=' . time()) }}" defer></script>
     @else
         @vite(['resources/css/app.css', 'resources/js/app.js'])

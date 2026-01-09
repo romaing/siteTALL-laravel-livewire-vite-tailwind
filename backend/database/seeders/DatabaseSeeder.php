@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             ProfesseursTableSeeder::class,
             CoursTableSeeder::class,
             TarifsTableSeeder::class,
+            SlidesTableSeeder::class,
         ]);
     }
 }

@@ -2,7 +2,7 @@
     @if($professeurs->count() > 0)
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($professeurs as $professeur)
-                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow reveal">
                     @if($professeur->photo_url)
                         <img src="{{ $professeur->photo_url }}" alt="{{ $professeur->prenom }} {{ $professeur->nom }}" class="w-full h-64 object-cover">
                     @else

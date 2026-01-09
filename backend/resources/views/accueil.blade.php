@@ -8,45 +8,70 @@
             $slides = App\Models\Slide::active()->ordered()->get();
         @endphp
 
-        @if($slides->count() > 0)
-            @foreach($slides as $index => $slide)
-            <div class="hero-slide {{ $index === 0 ? 'active' : '' }} slide-{{ $slide->id }}" data-bg="{{ $slide->background_color }}" data-image="{{ $slide->image_url }}">
+
+
+
+
+        @if(count($slides) > 0)
+        @foreach($slides as $index => $slide)
+            @if($index === 0)
+            <!-- SALSA - Premier slide -->
+            <div class="hero-slide active slide-salsa" style="background: linear-gradient(135deg, rgba(250, 126, 30, 0.8), rgba(253, 160, 133, 0.7)), url('/images/danses/salsa.jpg'); background-size: cover; background-position: center;">
                 <div class="hero-content">
-                    @if($slide->badge)
-                        <div class="slide-badge">{{ $slide->badge }}</div>
-                    @endif
                     <h1>{{ $slide->title }}</h1>
                     <p>{{ $slide->description }}</p>
                     <div class="btn-group">
-                        <a href="{{ $slide->button_link }}" class="btn btn-primary">
+                        <a href="{{ $slide->button_link }}" class="btn btn-outline">
                             {{ $slide->button_text }}
                         </a>
-                        @if($index === 0)
                         <a href="/stages" class="btn btn-outline">
                             Nos stages
                         </a>
-                        @elseif($index === 1)
-                        <a href="/professeurs" class="btn btn-outline">
-                            Nos professeurs
-                        </a>
-                        @else
-                        <a href="/contact" class="btn btn-outline">
-                            Plus d'infos
-                        </a>
-                        @endif
                     </div>
                 </div>
             </div>
-            @endforeach
+            @elseif($index === 1)
+            <!-- ROCK - Deuxième slide -->
+            <div class="hero-slide slide-rock" style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 142, 142, 0.8)), url('/images/danses/rock.jpg'); background-size: cover; background-position: center;">
+                <div class="hero-content">
+                    <h1>{{ $slide->title }}</h1>
+                    <p>{{ $slide->description }}</p>
+                    <div class="btn-group">
+                        <a href="{{ $slide->button_link }}" class="btn btn-outline">
+                            {{ $slide->button_text }}
+                        </a>
+                        <a href="/professeurs" class="btn btn-outline">
+                            Nos professeurs
+                        </a>
+                    </div>
+                </div>
+            </div>
+            @elseif($index === 2)
+            <!-- TANGO - Troisième slide -->
+            <div class="hero-slide slide-tango" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.7)), url('/images/danses/tango.jpg'); background-size: cover; background-position: center;">
+                <div class="hero-content">
+                    <h1>{{ $slide->title }}</h1>
+                    <p>{{ $slide->description }}</p>
+                    <div class="btn-group">
+                        <a href="{{ $slide->button_link }}" class="btn btn-outline">
+                            {{ $slide->button_text }}
+                        </a>
+                        <a href="/contact" class="btn btn-outline">
+                            S'inscrire
+                        </a>
+                    </div>
+                </div>
+            </div>
+            @endif
+        @endforeach
         @else
             <!-- Slides par défaut si aucun slide en BDD -->
             <div class="hero-slide active" style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 142, 142, 0.8)), url('/images/danses/rock.jpg'); background-size: cover; background-position: center;">
                 <div class="hero-content">
-                    <div class="slide-badge">Rock Français</div>
-                    <h1>Maîtrisez le Rock</h1>
-                    <p>Découvrez la joie du rock français, danse énergique et conviviale parfaite pour débutants et confirmés.</p>
+                    <h1>Maîtrisez le Rock Français</h1>
+                    <p>Découvrez la joie du rock français, danse énergique et conviviale parfaite pour débutants et confirmés. Laissez-vous emporter par le rythme endiablé !</p>
                     <div class="btn-group">
-                        <a href="/danses/rock" class="btn btn-primary">Découvrir le rock</a>
+                        <a href="/cours" class="btn btn-primary">Voir nos cours</a>
                         <a href="/stages" class="btn btn-outline">Nos stages</a>
                     </div>
                 </div>
@@ -75,9 +100,9 @@
 </section>
 
 <!-- Prochains Stages -->
-<section style="background: #f8f9fa;">
-    <div class="container">
-        <h2 class="section-title">Prochains Stages</h2>
+    <section style="background: #f8f9fa;" class="reveal">
+        <div class="container">
+            <h2 class="section-title">Prochains Stages</h2>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 32px;">
             <div class="card" style="padding: 40px; text-align: center;">
@@ -97,9 +122,8 @@
 </section>
 
 <!-- Nos Danses -->
-<section style="background: #f8f9fa;">
-    <div class="container">
-        <div style="text-align: center; max-width: 800px; margin: 0 auto 60px;">
+    <section style="background: #f8f9fa;" class="reveal">
+        <div class="container">
             <h2 class="section-title">Nos Danses</h2>
             <p style="font-size: 1.2rem; color: #666; line-height: 1.6; margin-bottom: 40px;">
                 Découvrez l'univers fascinant des danses de salon. Chaque style a sa propre histoire,
@@ -110,7 +134,7 @@
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; margin-top: 60px;">
             <!-- Rock -->
-            <div class="card" style="overflow: hidden; border-radius: 20px;">
+            <div class="card reveal" style="overflow: hidden; border-radius: 20px;">
                 <div style="height: 250px; background: url('/images/danses/rock.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(255, 107, 107, 0.7), rgba(255, 142, 142, 0.7));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #ff6b6b; font-size: 0.9rem; border: 2px solid rgba(255, 255, 255, 0.3);">
@@ -133,7 +157,7 @@
             </div>
 
             <!-- Salsa -->
-            <div class="card" style="overflow: hidden; border-radius: 20px;">
+            <div class="card reveal" style="overflow: hidden; border-radius: 20px;">
                 <div style="height: 250px; background: url('/images/danses/salsa.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(250, 126, 30, 0.8), rgba(253, 160, 133, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #fa7e1e; font-size: 0.9rem;">
@@ -160,7 +184,7 @@
 
 
             <!-- Tango -->
-            <div class="card" style="overflow: hidden; border-radius: 20px;">
+            <div class="card reveal" style="overflow: hidden; border-radius: 20px;">
                 <div style="height: 250px; background: url('/images/danses/tango.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(48, 207, 208, 0.8), rgba(51, 8, 103, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #30cfd0; font-size: 0.9rem; border: 2px solid rgba(255, 255, 255, 0.3);">
@@ -183,7 +207,7 @@
             </div>
 
             <!-- Valse -->
-            <div class="card" style="overflow: hidden; border-radius: 20px;">
+            <div class="card reveal" style="overflow: hidden; border-radius: 20px;">
                 <div style="height: 250px; background: url('/images/danses/valse.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(168, 237, 234, 0.8), rgba(254, 214, 227, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #a8edea; font-size: 0.9rem; border: 2px solid rgba(255, 255, 255, 0.3);">
@@ -206,7 +230,7 @@
             </div>
 
             <!-- Cha-cha-cha -->
-            <div class="card" style="overflow: hidden; border-radius: 20px;">
+            <div class="card reveal" style="overflow: hidden; border-radius: 20px;">
                 <div style="height: 250px; background: url('/images/danses/chachacha.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(255, 236, 210, 0.8), rgba(252, 198, 159, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #ffecd2; font-size: 0.9rem;">
@@ -229,7 +253,7 @@
             </div>
 
             <!-- Rumba -->
-            <div class="card" style="overflow: hidden; border-radius: 20px;">
+            <div class="card reveal" style="overflow: hidden; border-radius: 20px;">
                 <div style="height: 250px; background: url('/images/danses/rumba.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(255, 154, 158, 0.7), rgba(254, 239, 239, 0.6));"></div>
                     <div style="position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: #ff9a9e; font-size: 0.9rem; border: 2px solid rgba(255, 255, 255, 0.3);">
@@ -255,9 +279,9 @@
 </section>
 
 <!-- Notre Approche -->
-<section style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-    <div class="container">
-        <h2 class="section-title">Notre Approche</h2>
+    <section style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);" class="reveal">
+        <div class="container">
+            <h2 class="section-title">Notre Approche</h2>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px;">
             <div class="card" style="padding: 40px;">
@@ -291,7 +315,7 @@
 </section>
 
 <!-- Appel à l'action -->
-<section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+    <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;" class="reveal">
     <div class="container">
         <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 24px;">
             Envie de danser ?

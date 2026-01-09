@@ -17,7 +17,7 @@
             @endphp
 
             @forelse($faqs as $faq)
-            <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="bg-white rounded-lg shadow-md p-6 reveal">
                 <h3 class="text-xl font-semibold mb-3">
                     {{ $faq->icon ?? '❓' }} {{ $faq->question }}
                 </h3>

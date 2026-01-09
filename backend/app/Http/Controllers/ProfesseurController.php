@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-class ProfesseurController extends Controller
+class ProfesseurController extends \Illuminate\Routing\Controller
 {
     public function index()
     {

@@ -1,0 +1,45 @@
+Test du site Danse Normandie - Fri Jan  9 01:38:35 CET 2026
+Base URL: http://localhost:8000
+==========================================
+
+📄 Test des pages (22 URLs) :
+❌ http://localhost:8000/ - CONNECTION ERROR
+❌ http://localhost:8000/stages - CONNECTION ERROR
+❌ http://localhost:8000/cours - CONNECTION ERROR
+❌ http://localhost:8000/professeurs - CONNECTION ERROR
+❌ http://localhost:8000/contact - CONNECTION ERROR
+❌ http://localhost:8000/faq - CONNECTION ERROR
+❌ http://localhost:8000/tarifs - CONNECTION ERROR
+❌ http://localhost:8000/danses/rock - CONNECTION ERROR
+❌ http://localhost:8000/danses/salsa - CONNECTION ERROR
+❌ http://localhost:8000/danses/tango - CONNECTION ERROR
+❌ http://localhost:8000/danses/valse - CONNECTION ERROR
+❌ http://localhost:8000/danses/chachacha - CONNECTION ERROR
+❌ http://localhost:8000/danses/rumba - CONNECTION ERROR
+❌ http://localhost:8000/admin/dashboard - CONNECTION ERROR
+❌ http://localhost:8000/admin/stages - CONNECTION ERROR
+❌ http://localhost:8000/admin/cours - CONNECTION ERROR
+❌ http://localhost:8000/admin/professeurs - CONNECTION ERROR
+❌ http://localhost:8000/admin/danses - CONNECTION ERROR
+❌ http://localhost:8000/login - CONNECTION ERROR
+❌ http://localhost:8000/register - CONNECTION ERROR
+❌ http://localhost:8000/profile - CONNECTION ERROR
+❌ http://localhost:8000/dashboard - CONNECTION ERROR
+🖼️ Test des images (12 images) :
+❌ http://localhost:8000/images/danses/rock.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/danses/salsa.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/danses/tango.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/danses/valse.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/danses/chachacha.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/danses/rumba.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/professeurs/professeur-1.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/professeurs/professeur-2.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/professeurs/professeur-3.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/stages/stage-1.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/stages/stage-2.jpg - CONNECTION ERROR
+❌ http://localhost:8000/images/stages/stage-3.jpg - CONNECTION ERROR
+
+📈 RÉSULTATS :
+  ✅ Succès : 0/34
+  ❌ Erreurs : 34/34
+  📊 Taux de réussite : 0%

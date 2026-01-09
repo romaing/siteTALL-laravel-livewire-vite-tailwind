@@ -3,6 +3,17 @@
 use App\Http\Controllers\DanceController;
 use Illuminate\Support\Facades\Route;
 
+// Media files serving
+Route::get('/media/{path}', function ($path) {
+    $fullPath = storage_path('app/public/media/' . $path);
+
+    if (!file_exists($fullPath)) {
+        abort(404);
+    }
+
+    return response()->file($fullPath);
+})->where('path', '.*');
+
 // Page d'accueil
 Route::get('/', function () {
     return view('accueil');
@@ -13,13 +24,17 @@ Route::get('/stages', 'App\Http\Controllers\StageController@index')->name('stage
 Route::get('/stages/{stage}', 'App\Http\Controllers\StageController@show')->name('stages.show');
 
 // Cours
-Route::get('/cours', 'App\Http\Controllers\CoursController@index')->name('cours.index');
+Route::get('/cours', function () {
+    return view('cours.index');
+})->name('cours.index');
 
 // Danses
 Route::get('/danses/{dance}', [DanceController::class, 'show'])->name('dances.show');
 
 // Professeurs
-Route::get('/professeurs', 'App\Http\Controllers\ProfesseurController@index')->name('professeurs.index');
+Route::get('/professeurs', function () {
+    return view('professeurs');
+})->name('professeurs.index');
 
 // Tarifs
 Route::get('/tarifs', function () {
@@ -87,6 +102,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/contacts', function () {
             return view('admin.contacts');
         })->name('contacts');
+
+
 
         Route::get('/danses', function () {
             return view('admin.danses');
