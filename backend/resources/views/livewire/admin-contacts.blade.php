@@ -75,9 +75,75 @@
         </div>
     </div>
 
-    <div class="text-center py-12">
-        <div class="text-6xl mb-4">📬</div>
-        <h3 class="text-xl font-semibold mb-2">Filtres ajoutés</h3>
-        <p class="text-gray-600 mb-4">Prochaine étape : Liste des messages</p>
+    <!-- Messages List -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        @if($contacts->count() > 0)
+            <div class="divide-y divide-gray-200">
+                @foreach($contacts as $contact)
+                    <div class="p-6 hover:bg-gray-50">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <div class="flex-shrink-0">
+                                        @if($contact->statut === 'non_lu')
+                                            <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                                        @else
+                                            <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                                        @endif
+                                    </div>
+                                    <h4 class="text-sm font-medium text-gray-900 truncate">
+                                        {{ $contact->nom }}
+                                    </h4>
+                                    @if($contact->statut === 'non_lu')
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                            Nouveau
+                                        </span>
+                                    @endif
+                                </div>
+
+                                <p class="text-sm text-gray-600 truncate mb-1">
+                                    {{ $contact->sujet ?? 'Message de contact' }}
+                                </p>
+
+                                <p class="text-sm text-gray-500 mb-2 line-clamp-2">
+                                    {{ Str::limit($contact->message, 100) }}
+                                </p>
+
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <i class="fas fa-envelope mr-1"></i>
+                                    {{ $contact->email }}
+                                    @if($contact->telephone)
+                                        <span class="mx-2">•</span>
+                                        <i class="fas fa-phone mr-1"></i>
+                                        {{ $contact->telephone }}
+                                    @endif
+                                    <span class="mx-2">•</span>
+                                    {{ $contact->created_at->diffForHumans() }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <!-- Pagination -->
+            <div class="bg-gray-50 px-6 py-4">
+                {{ $contacts->links() }}
+            </div>
+        @else
+            <div class="text-center py-12">
+                <div class="text-6xl mb-4">📭</div>
+                <h3 class="text-xl font-semibold mb-2">Aucun message</h3>
+                <p class="text-gray-600">
+                    @if($filter === 'unread')
+                        Aucun message non lu.
+                    @elseif($filter === 'read')
+                        Aucun message lu.
+                    @else
+                        Aucun message de contact pour le moment.
+                    @endif
+                </p>
+            </div>
+        @endif
     </div>
 </div>
