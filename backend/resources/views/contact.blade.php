@@ -12,7 +12,7 @@
         </div>
         
         <div class="bg-white rounded-lg shadow-lg p-8 reveal">
-            @livewire('inscription-form')
+            @livewire('contact-form')
         </div>
 
         <div class="mt-12 text-center reveal">
