@@ -73,16 +73,59 @@
                 </div>
             </div>
         </div>
+
+        <!-- Bulk Actions -->
+        @if(count($selectedMessages) > 0)
+        <div class="p-4 bg-blue-50 border-t border-blue-200">
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-blue-700 font-medium">
+                    {{ count($selectedMessages) }} message(s) sélectionné(s)
+                </span>
+                <div class="flex space-x-2">
+                    <button wire:click="markSelectedAsRead"
+                            class="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700">
+                        Marquer comme lus
+                    </button>
+                    <button wire:click="markSelectedAsUnread"
+                            class="px-3 py-1 text-sm bg-gray-600 text-white rounded hover:bg-gray-700">
+                        Marquer comme non lus
+                    </button>
+                    <button wire:click="deleteSelected"
+                            onclick="return confirm('Êtes-vous sûr de vouloir supprimer les messages sélectionnés ?')"
+                            class="px-3 py-1 text-sm bg-red-600 text-white rounded hover:bg-red-700">
+                        Supprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+        @endif
     </div>
 
     <!-- Messages List -->
     <div class="bg-white rounded-lg shadow overflow-hidden">
         @if($contacts->count() > 0)
+            <!-- Header with Select All -->
+            <div class="px-6 py-3 bg-gray-50 border-b border-gray-200">
+                <label class="flex items-center">
+                    <input type="checkbox"
+                           wire:model.live="selectAll"
+                           class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                    <span class="ml-2 text-sm text-gray-700 font-medium">Tout sélectionner</span>
+                </label>
+            </div>
+
             <div class="divide-y divide-gray-200">
                 @foreach($contacts as $contact)
-                    <div class="p-6 hover:bg-gray-50 cursor-pointer transition-colors duration-200"
-                         wire:click="selectMessage({{ $contact->id }})">
+                    <div class="p-6 hover:bg-gray-50">
                         <div class="flex items-start justify-between">
+                            <!-- Checkbox Column -->
+                            <div class="flex-shrink-0 mr-4">
+                                <input type="checkbox"
+                                       wire:model.live="selectedMessages"
+                                       value="{{ $contact->id }}"
+                                       class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            </div>
+
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center space-x-2 mb-2">
                                     <div class="flex-shrink-0">
@@ -90,6 +133,91 @@
                                             <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
                                         @else
                                             <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                                        @endif
+                                    </div>
+                                    <h4 class="text-sm font-medium text-gray-900 truncate">
+                                        {{ $contact->nom }}
+                                    </h4>
+                                    @if($contact->statut === 'non_lu')
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                            Nouveau
+                                        </span>
+                                    @endif
+                                </div>
+
+                                <p class="text-sm text-gray-600 truncate mb-1">
+                                    {{ $contact->sujet ?? 'Message de contact' }}
+                                </p>
+
+                                <p class="text-sm text-gray-500 mb-2 line-clamp-2">
+                                    {{ Str::limit($contact->message, 100) }}
+                                </p>
+
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <i class="fas fa-envelope mr-1"></i>
+                                    {{ $contact->email }}
+                                    @if($contact->telephone)
+                                        <span class="mx-2">•</span>
+                                        <i class="fas fa-phone mr-1"></i>
+                                        {{ $contact->telephone }}
+                                    @endif
+                                    <span class="mx-2">•</span>
+                                    {{ $contact->created_at->diffForHumans() }}
+                                </div>
+                            </div>
+
+                            <div class="flex-shrink-0 ml-4">
+                                <div class="flex space-x-2">
+                                    <button wire:click.stop="selectMessage({{ $contact->id }})"
+                                            class="text-blue-600 hover:text-blue-800 text-sm"
+                                            title="Voir les détails">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    @if($contact->statut === 'non_lu')
+                                        <button wire:click.stop="markAsRead({{ $contact->id }})"
+                                                class="text-blue-600 hover:text-blue-800 text-sm"
+                                                title="Marquer comme lu">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                    @else
+                                        <button wire:click.stop="markAsUnread({{ $contact->id }})"
+                                                class="text-gray-600 hover:text-gray-800 text-sm"
+                                                title="Marquer comme non lu">
+                                            <i class="fas fa-undo"></i>
+                                        </button>
+                                    @endif
+
+                                    <button wire:click.stop="deleteMessage({{ $contact->id }})"
+                                            onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce message ?')"
+                                            class="text-red-600 hover:text-red-800 text-sm"
+                                            title="Supprimer">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <!-- Pagination -->
+            <div class="bg-gray-50 px-6 py-4">
+                {{ $contacts->links() }}
+            </div>
+        @else
+            <div class="text-center py-12">
+                <div class="text-6xl mb-4">📭</div>
+                <h3 class="text-xl font-semibold mb-2">Aucun message</h3>
+                <p class="text-gray-600">
+                    @if($filter === 'unread')
+                        Aucun message non lu.
+                    @elseif($filter === 'read')
+                        Aucun message lu.
+                    @else
+                        Aucun message de contact pour le moment.
+                    @endif
+                </p>
+            </div>
         @endif
     </div>
 

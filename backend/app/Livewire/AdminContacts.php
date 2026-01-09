@@ -11,6 +11,8 @@ class AdminContacts extends Component
     public $showMessageModal = false;
     public $adminNotes = '';
     public $filter = 'all'; // all, unread, read
+    public $selectedMessages = []; // Pour la sélection multiple
+    public $selectAll = false; // Checkbox "tout sélectionner"
 
     public function mount()
     {
@@ -34,6 +36,76 @@ class AdminContacts extends Component
         $this->showMessageModal = false;
         $this->selectedMessage = null;
         $this->adminNotes = '';
+    }
+
+    public function updatedSelectAll($value)
+    {
+        if ($value) {
+            $this->selectedMessages = $this->getFilteredMessages()->pluck('id')->toArray();
+        } else {
+            $this->selectedMessages = [];
+        }
+    }
+
+    public function updatedSelectedMessages()
+    {
+        $totalFiltered = $this->getFilteredMessages()->count();
+        $this->selectAll = count($this->selectedMessages) === $totalFiltered && $totalFiltered > 0;
+    }
+
+    public function markSelectedAsRead()
+    {
+        if (empty($this->selectedMessages)) {
+            session()->flash('error', 'Aucun message sélectionné.');
+            return;
+        }
+
+        Message::whereIn('id', $this->selectedMessages)->update(['statut' => 'lu']);
+        $this->selectedMessages = [];
+        $this->selectAll = false;
+        session()->flash('message', count($this->selectedMessages) . ' message(s) marqué(s) comme lu(s).');
+    }
+
+    public function markSelectedAsUnread()
+    {
+        if (empty($this->selectedMessages)) {
+            session()->flash('error', 'Aucun message sélectionné.');
+            return;
+        }
+
+        Message::whereIn('id', $this->selectedMessages)->update(['statut' => 'non_lu']);
+        $this->selectedMessages = [];
+        $this->selectAll = false;
+        session()->flash('message', count($this->selectedMessages) . ' message(s) marqué(s) comme non lu(s).');
+    }
+
+    public function deleteSelected()
+    {
+        if (empty($this->selectedMessages)) {
+            session()->flash('error', 'Aucun message sélectionné.');
+            return;
+        }
+
+        Message::whereIn('id', $this->selectedMessages)->delete();
+        $this->selectedMessages = [];
+        $this->selectAll = false;
+        session()->flash('message', count($this->selectedMessages) . ' message(s) supprimé(s) avec succès.');
+    }
+
+    private function getFilteredMessages()
+    {
+        $query = Message::query();
+
+        switch ($this->filter) {
+            case 'unread':
+                $query->where('statut', 'non_lu');
+                break;
+            case 'read':
+                $query->where('statut', 'lu');
+                break;
+        }
+
+        return $query->get();
     }
 
     public function saveNotes()
