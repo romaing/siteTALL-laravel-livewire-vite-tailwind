@@ -12,7 +12,13 @@
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
     <!-- Scripts -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @if(app()->environment('local'))
+        <!-- En développement local, utiliser les assets compilés avec recompilation automatique -->
+        <link href="{{ asset('build/assets/app-C7uLRJy8.css?v=' . time()) }}" rel="stylesheet">
+        <script src="{{ asset('build/assets/app.js-lIxVISkq.js?v=' . time()) }}" defer></script>
+    @else
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
     @livewireStyles
 
     <!-- Configuration pour le développement -->
@@ -24,24 +30,42 @@
 
         // Auto-refresh pour le développement (uniquement en dev)
         if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            let lastModified = null;
+
             setInterval(function() {
-                fetch(window.location.href, { method: 'HEAD' })
-                    .then(response => {
-                        if (response.status !== 200) {
-                            window.location.reload();
-                        }
-                    })
-                    .catch(() => {
-                        // Ignore les erreurs de réseau
-                    });
-            }, 2000); // Vérifie toutes les 2 secondes
+                // Vérifier si les vues ont changé en regardant la date de modification
+                fetch(window.location.href, {
+                    method: 'HEAD',
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
+                })
+                .then(response => {
+                    const serverDate = response.headers.get('last-modified');
+                    if (lastModified && serverDate !== lastModified) {
+                        console.log('🔄 Content changed, reloading page...');
+                        window.location.reload();
+                    }
+                    lastModified = serverDate;
+                })
+                .catch(() => {
+                    // Ignore les erreurs de réseau
+                });
+            }, 1000); // Vérifie chaque seconde
+
+            // Fallback: recharger toutes les 30 secondes en développement
+            setInterval(function() {
+                console.log('🔄 Auto-refresh check...');
+                window.location.reload();
+            }, 30000); // Recharge toutes les 30 secondes
         }
 
         // Configuration pour accepter les connexions Vite (éviter les erreurs CORS)
         if (typeof window !== 'undefined') {
             // Permettre les connexions cross-origin pour le développement
             if (window.location.protocol === 'http:' && window.location.hostname === 'localhost') {
-                console.log('🔧 Dev mode: Accepting Vite connections');
+                console.log('🔥 Hot reload enabled for development');
             }
         }
     </script>
@@ -95,13 +119,13 @@
                         Cours
                     </a>
 
-                    <a href="{{ route('admin.stages') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors duration-200 {{ request()->routeIs('admin.stages') ? 'bg-gray-700 text-white' : '' }}">
-                        <i class="fas fa-calendar-alt mr-3"></i>
-                        Stages
-                    </a>
+                     <a href="{{ route('admin.stages') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors duration-200 {{ request()->routeIs('admin.stages') ? 'bg-gray-700 text-white' : '' }}">
+                         <i class="fas fa-calendar-alt mr-3"></i>
+                         Stages
+                     </a>
 
-                    <a href="{{ route('admin.tarifs') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors duration-200 {{ request()->routeIs('admin.tarifs') ? 'bg-gray-700 text-white' : '' }}">
-                        <i class="fas fa-euro-sign mr-3"></i>
+                     <a href="{{ route('admin.tarifs') }}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors duration-200 {{ request()->routeIs('admin.tarifs') ? 'bg-gray-700 text-white' : '' }}">
+                         <i class="fas fa-euro-sign mr-3"></i>
                         Tarifs
                     </a>
 

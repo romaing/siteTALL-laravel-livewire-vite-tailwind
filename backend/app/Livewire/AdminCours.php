@@ -65,6 +65,15 @@ class AdminCours extends Component
         if ($cours) {
             $this->editingCours = $cours;
             $this->form = $cours->toArray();
+
+            // Formater les heures pour les inputs time (HH:MM)
+            if ($cours->heure_debut) {
+                $this->form['heure_debut'] = $cours->heure_debut->format('H:i');
+            }
+            if ($cours->heure_fin) {
+                $this->form['heure_fin'] = $cours->heure_fin->format('H:i');
+            }
+
             $this->selectedProfesseurs = $cours->professeurs->pluck('id')->toArray();
             $this->showForm = true;
         }

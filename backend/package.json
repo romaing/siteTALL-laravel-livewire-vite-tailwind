@@ -5,6 +5,7 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
+        "watch": "vite build --watch --mode development",
         "tailwind-init": "./node_modules/.bin/tailwindcss init -p"
     },
     "devDependencies": {

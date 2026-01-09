@@ -77,6 +77,7 @@
     @endif
 
     <!-- Liste des slides -->
+    @unless($showForm)
     <div class="bg-white rounded-lg shadow-md overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-200">
             <h3 class="text-lg font-semibold text-gray-900">Slides existants</h3>
@@ -169,6 +170,7 @@
         @endif
 
     </div>
+    @endunless
 
     <!-- JavaScript pour le Drag & Drop -->
     <script>

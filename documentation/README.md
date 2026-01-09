@@ -187,6 +187,13 @@ siteTALL/
 - **Notes administrateur** pour chaque message
 - **Filtrage avancé** par statut
 
+### **Améliorations UX Admin**
+- **Masquage intelligent des listes** pendant l'édition des formulaires
+- **Focus optimisé** : formulaire seul visible en mode édition
+- **Espace maximisé** pour les formulaires complexes
+- **Navigation cohérente** dans toutes les sections admin
+- **Interface responsive** adaptée mobile/desktop
+
 ### **Améliorations de l'Interface Utilisateur**
 - **Affichage visuel des professeurs** avec photos dans les listes
 - **Navigation par onglets** dans la bibliothèque de médias

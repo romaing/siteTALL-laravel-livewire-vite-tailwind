@@ -84,6 +84,7 @@
     @endif
 
     <!-- Liste des danses -->
+    @unless($showForm)
     <div class="bg-white rounded-lg shadow-md overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-200">
             <h3 class="text-lg font-semibold text-gray-900">Liste des danses</h3>
@@ -141,4 +142,5 @@
         </div>
         @endif
     </div>
+    @endunless
 </div>

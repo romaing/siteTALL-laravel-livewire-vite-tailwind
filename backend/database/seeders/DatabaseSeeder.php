@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ProfesseursTableSeeder::class,
             CoursTableSeeder::class,
+            TarifsTableSeeder::class,
         ]);
     }
 }
