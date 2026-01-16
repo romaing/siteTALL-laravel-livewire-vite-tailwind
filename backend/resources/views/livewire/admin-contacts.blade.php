@@ -166,35 +166,40 @@
                                 </div>
                             </div>
 
-                            <div class="flex-shrink-0 ml-4">
-                                <div class="flex space-x-2">
-                                    <button wire:click.stop="selectMessage({{ $contact->id }})"
-                                            class="text-blue-600 hover:text-blue-800 text-sm"
-                                            title="Voir les détails">
-                                        <i class="fas fa-eye"></i>
-                                    </button>
-                                    @if($contact->statut === 'non_lu')
-                                        <button wire:click.stop="markAsRead({{ $contact->id }})"
-                                                class="text-blue-600 hover:text-blue-800 text-sm"
-                                                title="Marquer comme lu">
-                                            <i class="fas fa-check"></i>
-                                        </button>
-                                    @else
-                                        <button wire:click.stop="markAsUnread({{ $contact->id }})"
-                                                class="text-gray-600 hover:text-gray-800 text-sm"
-                                                title="Marquer comme non lu">
-                                            <i class="fas fa-undo"></i>
-                                        </button>
-                                    @endif
+                             <div class="flex-shrink-0 ml-4">
+                                 <div class="flex space-x-2">
+                                     <button wire:click.stop="selectMessage({{ $contact->id }})"
+                                             class="text-blue-600 hover:text-blue-800 text-sm"
+                                             title="Voir les détails">
+                                         <i class="fas fa-eye"></i>
+                                     </button>
+                                     <a href="{{ route('admin.contacts.edit', $contact->id) }}"
+                                        class="text-purple-600 hover:text-purple-800 text-sm"
+                                        title="Éditer/Répondre">
+                                         <i class="fas fa-edit"></i>
+                                     </a>
+                                     @if($contact->statut === 'non_lu')
+                                         <button wire:click.stop="markAsRead({{ $contact->id }})"
+                                                 class="text-blue-600 hover:text-blue-800 text-sm"
+                                                 title="Marquer comme lu">
+                                             <i class="fas fa-check"></i>
+                                         </button>
+                                     @else
+                                         <button wire:click.stop="markAsUnread({{ $contact->id }})"
+                                                 class="text-gray-600 hover:text-gray-800 text-sm"
+                                                 title="Marquer comme non lu">
+                                             <i class="fas fa-undo"></i>
+                                         </button>
+                                     @endif
 
-                                    <button wire:click.stop="deleteMessage({{ $contact->id }})"
-                                            onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce message ?')"
-                                            class="text-red-600 hover:text-red-800 text-sm"
-                                            title="Supprimer">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
+                                     <button wire:click.stop="deleteMessage({{ $contact->id }})"
+                                             onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce message ?')"
+                                             class="text-red-600 hover:text-red-800 text-sm"
+                                             title="Supprimer">
+                                         <i class="fas fa-trash"></i>
+                                     </button>
+                                 </div>
+                             </div>
                         </div>
                     </div>
                 @endforeach

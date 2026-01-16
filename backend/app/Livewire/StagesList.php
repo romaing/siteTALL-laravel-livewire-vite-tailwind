@@ -10,6 +10,7 @@ class StagesList extends Component
     public function render()
     {
         $stages = Stage::query()
+            ->with('media')
             ->where('date_debut', '>', now())
             ->where('statut', '!=', 'annule')
             ->orderBy('date_debut')

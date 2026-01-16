@@ -4,8 +4,8 @@
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($stages as $stage)
                 <div class="card hover:shadow-lg transition-shadow">
-                    @if ($stage->photo_url)
-                        <img src="{{ $stage->photo_url }}" alt="{{ $stage->titre }}" class="w-full h-48 object-cover">
+                    @if ($stage->media)
+                        <img src="{{ $stage->media->url }}" alt="{{ $stage->titre }}" class="w-full h-48 object-cover">
                     @endif
                     <div class="card-body">
                         <h3 class="text-xl font-semibold mb-2">{{ $stage->titre }}</h3>

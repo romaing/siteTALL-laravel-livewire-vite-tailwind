@@ -11,7 +11,40 @@
                 Des tarifs accessibles pour tous les niveaux et tous les budgets.
             </p>
         </div>
-        
+
+        <!-- Abonnement Annuel Adulte -->
+        <div class="mb-16 reveal">
+            <h2 class="text-3xl font-bold text-center mb-8">Abonnement Annuel Adulte</h2>
+            <p class="text-center text-gray-600 mb-8">4 formules disponibles - Cours gratuit offert en début d'année</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">1h/semaine</div>
+                    <div class="text-lg font-semibold mb-4">Adulte: 450€</div>
+                    <div class="text-lg font-semibold mb-4">Enfant: 380€</div>
+                    <p class="text-gray-600 text-sm">1 cours par semaine</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">2h/semaine</div>
+                    <div class="text-lg font-semibold mb-4">Adulte: 720€</div>
+                    <div class="text-lg font-semibold mb-4">Enfant: 620€</div>
+                    <p class="text-gray-600 text-sm">2 cours par semaine</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-2xl font-bold text-primary mb-2">3h/semaine</div>
+                    <div class="text-lg font-semibold mb-4">Adulte: 950€</div>
+                    <div class="text-lg font-semibold mb-4">Enfant: 820€</div>
+                    <p class="text-gray-600 text-sm">3 cours par semaine</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center border-2 border-primary">
+                    <div class="text-2xl font-bold text-primary mb-2">Full Pass</div>
+                    <div class="text-lg font-semibold mb-4">Adulte: 1200€</div>
+                    <div class="text-lg font-semibold mb-4">Enfant: 1050€</div>
+                    <p class="text-gray-600 text-sm">Cours illimités</p>
+                    <div class="mt-2 text-sm text-primary font-semibold">Le plus populaire !</div>
+                </div>
+            </div>
+        </div>
+
         <!-- Cours Réguliers -->
         <div class="mb-16 reveal">
             <h2 class="text-3xl font-bold text-center mb-8">Cours Réguliers</h2>

@@ -186,7 +186,7 @@ Contenu Principal (Dashboard)
 
 ### **Sections admin disponibles**
 
-- **Dashboard** ✅ : Statistiques et aperçu général
+- **Dashboard** ✅ : Statistiques complètes (6 cards), actions rapides (4 boutons), aperçu des activités
 - **Slides** ✅ : Gestion du slider d'accueil
 - **Médias** ✅ : Bibliothèque d'images avec onglets de collections
 - **Professeurs** ⚠️ : Gestion en cours (CSS à corriger)

@@ -173,7 +173,9 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/faq', [AdminFaqController::class, 'index'])->name('faq');
 
-        Route::get('/contacts', [AdminContactsController::class, 'index'])->name('contacts');
+         Route::get('/contacts', [AdminContactsController::class, 'index'])->name('contacts');
+         Route::get('/contacts/{message}/edit', [AdminContactsController::class, 'edit'])->name('contacts.edit');
+         Route::post('/contacts/{message}/reply', [AdminContactsController::class, 'reply'])->name('contacts.reply');
 
 
 
