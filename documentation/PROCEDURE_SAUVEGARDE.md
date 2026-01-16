@@ -1,13 +1,15 @@
 # 📋 PROCÉDURE DE SAUVEGARDE COMPLÈTE
 
 ## **🎯 Objectif**
-Procédure standardisée pour sauvegarder complètement le projet avec toutes les modifications, données et historique.
+
+Procédure standardisée pour sauvegarder complètement le projet avec toutes les modifications, base, données et historique.
 
 ---
 
 ## **📝 Checklist de Sauvegarde**
 
 ### **1. Mise à jour de la Documentation**
+
 ```bash
 # Vérifier et mettre à jour le README.md
 - [ ] Fonctionnalités récentes ajoutées
@@ -17,6 +19,7 @@ Procédure standardisée pour sauvegarder complètement le projet avec toutes le
 ```
 
 ### **2. Sauvegarde de la Base de Données**
+
 ```bash
 # Exécuter le script de sauvegarde
 cd /path/to/project
@@ -29,6 +32,7 @@ cd /path/to/project
 ```
 
 ### **3. Préparation du Commit**
+
 ```bash
 # Vérifier l'état des fichiers
 git status
@@ -43,6 +47,7 @@ git add .
 ```
 
 ### **4. Création du Commit**
+
 ```bash
 # Format du message de commit
 git commit -m "✨ [Titre concis]
@@ -67,6 +72,7 @@ git commit -m "✨ [Titre concis]
 ```
 
 ### **5. Vérifications Post-Commit**
+
 ```bash
 # Vérifier l'historique
 git log --oneline -5
@@ -83,6 +89,7 @@ git log --oneline -5
 ## **🚨 Points d'Attention**
 
 ### **Fichiers à NE PAS committer**
+
 - ❌ `.env` (variables d'environnement)
 - ❌ Clés API privées
 - ❌ Fichiers de cache (`storage/framework/cache/`)
@@ -90,6 +97,7 @@ git log --oneline -5
 - ❌ Données de production réelles
 
 ### **Fichiers à VÉRIFIER avant commit**
+
 - ✅ Scripts fonctionnels (`scripts/*.sh`)
 - ✅ Migrations de base de données
 - ✅ Configuration Vite/Laravel
@@ -101,12 +109,14 @@ git log --oneline -5
 ## **📊 Métriques de Suivi**
 
 ### **Évolution du projet**
+
 - **Commits** : [Nombre actuel]
 - **Fichiers** : [Nombre de fichiers trackés]
 - **Taille repo** : [Taille actuelle]
 - **Sauvegardes DB** : [Nombre de sauvegardes]
 
 ### **Couverture fonctionnelle**
+
 - ✅ Architecture Laravel Livewire
 - ✅ Interface admin complète
 - ✅ Gestionnaire de médias
@@ -119,6 +129,7 @@ git log --oneline -5
 ## **🔄 Procédure d'Urgence**
 
 ### **Si commit problématique**
+
 ```bash
 # Annuler le dernier commit (soft reset)
 git reset --soft HEAD~1
@@ -132,6 +143,7 @@ git commit -m "[message corrigé]"
 ```
 
 ### **Si sauvegarde corrompue**
+
 ```bash
 # Restaurer depuis une sauvegarde précédente
 cp backups/database_[date].sqlite database/database.sqlite
@@ -155,6 +167,6 @@ php artisan migrate:fresh --seed
 
 ---
 
-*Procédure créée le : 09 Janvier 2026*
-*Dernière mise à jour : 09 Janvier 2026*
-*Version : 1.0*
+_Procédure créée le : 09 Janvier 2026_
+_Dernière mise à jour : 09 Janvier 2026_
+_Version : 1.0_
