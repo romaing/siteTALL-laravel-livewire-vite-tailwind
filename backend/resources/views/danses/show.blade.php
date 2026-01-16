@@ -15,7 +15,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Image à gauche -->
                 <div class="flex justify-center items-center">
-                    <img src="/images/danses/{{ $dance->image }}" alt="{{ $dance->title }}" style="width: 100%; height: 300px; object-fit: cover; border-radius: 12px;">
+                    <img src="/storage/images/danses/{{ $dance->image }}" alt="{{ $dance->title }}" style="width: 100%; height: 300px; object-fit: cover; border-radius: 12px;">
                 </div>
 
                 <!-- Texte à droite -->

@@ -387,15 +387,13 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </section>
 
-<!-- Appel à l'action -->
-<section class="cta-section">
-    <div class="container">
-        <h2>Prêt à commencer votre aventure dans la danse ?</h2>
-        <p>Contactez-nous pour un cours d'essai gratuit ou inscrivez-vous à nos stages !</p>
-        <div class="cta-buttons">
-            <a href="/contact" class="btn btn-primary">Nous contacter</a>
-            <a href="/stages" class="btn btn-secondary">Voir les stages</a>
-        </div>
+<!-- Call to action-->
+<section class="page-section bg-dark text-white">
+    <div class="container px-4 px-lg-5 text-center">
+        <h2 class="mb-4">Prêt à commencer votre aventure dans la danse ?</h2>
+        <p class="mb-4">Contactez-nous pour un cours d'essai gratuit ou inscrivez-vous à nos stages !</p>
+        <a class="btn btn-light btn-xl me-3" href="/contact">Nous contacter</a>
+        <a class="btn btn-outline-light btn-xl" href="/stages">Voir les stages</a>
     </div>
 </section>
 
