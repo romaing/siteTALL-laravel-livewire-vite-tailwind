@@ -28,9 +28,9 @@
                  data-bg="{{ $slide->background_color ?: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}"
                  data-image="{{ $slide->media ? asset('storage/' . $slide->media->path) : '' }}">
                 <div class="container px-4 px-lg-5 h-100">
-                    <div class="row gx-4 gx-lg-5 h-100 align-items-center justify-content-center text-center" style="max-width: 80%; margin: 0 auto;">
+                    <div class="row gx-4 gx-lg-5 h-100 align-items-center justify-content-center text-center slide-content">
                         <div class="col-lg-8 align-self-end">
-                            <h1 class="text-white font-weight-bold" style="font-size: 3.5rem;">{{ $slide->title }}</h1>
+                            <h1 class="text-white font-weight-bold slide-title">{{ $slide->title }}</h1>
                             <hr class="divider" />
                         </div>
                         <div class="col-lg-8 align-self-baseline">
@@ -168,13 +168,7 @@
     background: white;
 }
 
-/* Divider for sections */
-.divider {
-    width: 60px;
-    height: 3px;
-    background-color: #000;
-    margin: 1rem auto;
-}
+
 
 
 </style>
@@ -267,7 +261,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Services-->
 <section class="page-section" id="services">
     <div class="container px-4 px-lg-5">
-        <h2 class="text-center mt-0" style="font-size: 2.5rem; font-weight: 700; font-family: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">À Votre Service</h2>
+        <h2 class="section-title">À Votre Service</h2>
         <hr class="divider" />
         <div class="row gx-4 gx-lg-5">
             @php
@@ -329,7 +323,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Nos Danses -->
     <section class="page-section bg-gray-100">
     <div class="container px-4 px-lg-5">
-        <h2 class="text-center mt-0" style="font-size: 2.5rem; font-weight: 700; font-family: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Nos Danses</h2>
+                <h2 class="section-title">Nos Danses</h2>
         <hr class="divider" />
         <div class="row gx-4 gx-lg-5">
             @php
@@ -340,12 +334,12 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="col-lg-4 col-md-6 mb-4">
                 <div class="card h-100">
                     <a href="{{ route('dances.show', $dance->slug) }}" class="text-decoration-none">
-                        <div class="card-img-container" style="position: relative; overflow: hidden; aspect-ratio: 1;">
-                            <img src="{{ $dance->image_url }}" class="card-img-top" alt="{{ $dance->title }}" style="width: 100%; height: 100%; object-fit: cover;" />
-                            <div class="card-title-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); padding: 10px;">
+                        <div class="card-img-container">
+                            <img src="{{ $dance->image_url }}" class="card-img-top" alt="{{ $dance->title }}" />
+                            <div class="card-title-overlay">
                                 <h5 class="text-white text-center mb-0">{{ $dance->title }}</h5>
                             </div>
-                            <div class="hover-overlay d-flex flex-column align-items-center justify-content-center" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); opacity: 0; transition: opacity 0.3s;">
+                            <div class="hover-overlay d-flex flex-column align-items-center justify-content-center">
                                 <p class="text-white text-center mb-3">{{ $dance->description ?? $dance->ambiance ?? 'Découvrez cette danse passionnante' }}</p>
                                 <button class="btn btn-primary">Découvrir</button>
                             </div>
@@ -363,7 +357,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="container px-4 px-lg-5">
         <div class="row gx-4 gx-lg-5 align-items-center">
             <div class="col-lg-6">
-                <h2 class="text-center mt-0" style="font-size: 2.5rem; font-weight: 700; font-family: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Notre Approche</h2>
+                        <h2 class="section-title">Notre Approche</h2>
                 <hr class="divider" />
                 <p class="mb-4">
                     Notre pédagogie est adaptée à chaque élève, quel que soit son niveau ou son âge.
@@ -378,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </ul>
             </div>
             <div class="col-lg-6 text-center">
-                <img src="/storage/images/danses/salsa.jpg" alt="Notre approche pédagogique" class="img-fluid rounded" style="max-width: 100%; height: auto;" />
+                <img src="/storage/images/danses/salsa.jpg" alt="Notre approche pédagogique" class="img-fluid rounded approach-image" />
             </div>
         </div>
     </div>

@@ -3,7 +3,8 @@
     @if($cours->count() > 0)
         <!-- Header section -->
         <div class="text-center mb-20">
-            <h2 class="text-5xl font-thin text-gray-900 mb-6">Nos Cours</h2>
+            <h2 class="section-title">Nos Cours</h2>
+            <hr class="divider" />
             <p class="text-xl text-gray-600 max-w-3xl mx-auto">Découvrez notre offre complète de cours de danse, adaptés à tous les niveaux et tous les styles.</p>
         </div>
 
@@ -74,9 +75,9 @@
                     @endif
 
                     <!-- CTA -->
-                    <div class="mt-6 space-y-3">
-                        <a href="{{ route('tarifs') }}" class="btn btn-outline-primary w-full text-center block">
-                            Voir les tarifs
+                    <div class="mt-6 flex space-x-3">
+                        <a href="{{ route('tarifs') }}" class="btn btn-secondary flex-1 text-center py-2 bg-gray-400">
+                            Tarif
                         </a>
                         <livewire:inscription-form :cours="$cour" />
                     </div>
