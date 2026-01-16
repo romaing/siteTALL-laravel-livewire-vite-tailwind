@@ -1,3 +1,4 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
 <div>
     @if ($stages->count() > 0)
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -12,15 +13,15 @@
                         
                         <div class="space-y-2 text-sm">
                             <div class="flex items-center">
-                                <span class="font-semibold">📅</span>
+                                <i class="bi bi-calendar-event font-semibold"></i>
                                 <span class="ml-2">{{ $stage->date_debut->format('d/m/Y') }}</span>
                             </div>
                             <div class="flex items-center">
-                                <span class="font-semibold">📍</span>
+                                <i class="bi bi-geo-alt font-semibold"></i>
                                 <span class="ml-2">{{ $stage->lieu }}</span>
                             </div>
                             <div class="flex items-center">
-                                <span class="font-semibold">💰</span>
+                                <i class="bi bi-cash font-semibold"></i>
                                 <span class="ml-2">{{ $stage->prix }}€</span>
                             </div>
                         </div>

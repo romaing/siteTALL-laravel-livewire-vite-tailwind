@@ -1,3 +1,4 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
 <div class="max-w-7xl mx-auto">
     @if($cours->count() > 0)
         <!-- Header section -->
@@ -32,16 +33,16 @@
                     <!-- Schedule details -->
                     <div class="space-y-2 mb-4">
                         <div class="flex items-center text-gray-600">
-                            <span class="text-sm mr-2">📅</span>
+                            <i class="bi bi-calendar-event text-sm mr-2"></i>
                             <span class="text-sm">{{ ucfirst($cour->jour_semaine) }}</span>
                         </div>
                         <div class="flex items-center text-gray-600">
-                            <span class="text-sm mr-2">⏰</span>
+                            <i class="bi bi-clock text-sm mr-2"></i>
                             <span class="text-sm">{{ $cour->heure_debut }} - {{ $cour->heure_fin }}</span>
                         </div>
                         @if($cour->lieu)
                         <div class="flex items-center text-gray-600">
-                            <span class="text-sm mr-2">📍</span>
+                            <i class="bi bi-geo-alt text-sm mr-2"></i>
                             <span class="text-sm">{{ $cour->lieu }}</span>
                         </div>
                         @endif

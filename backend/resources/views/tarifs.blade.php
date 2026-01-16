@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('content')
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
 <div class="page-content">
 <div class="container mx-auto px-4 py-8">
     <div class="max-w-4xl mx-auto">
@@ -43,20 +44,20 @@
                     <h3 class="text-xl font-semibold mb-4">Stage Week-end</h3>
                     <div class="text-3xl font-bold text-primary mb-4">120€</div>
                     <ul class="text-gray-600 space-y-2">
-                        <li>✅ Samedi et dimanche</li>
-                        <li>✅ 8 heures de cours</li>
-                        <li>✅ Pause déjeuner comprise</li>
-                        <li>✅ Niveaux débutant et intermédiaire</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Samedi et dimanche</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>8 heures de cours</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pause déjeuner comprise</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Niveaux débutant et intermédiaire</li>
                     </ul>
                 </div>
                 <div class="bg-white rounded-lg shadow-md p-6">
                     <h3 class="text-xl font-semibold mb-4">Stage Intensif</h3>
                     <div class="text-3xl font-bold text-primary mb-4">200€</div>
                     <ul class="text-gray-600 space-y-2">
-                        <li>✅ 3 jours consécutifs</li>
-                        <li>✅ 15 heures de cours</li>
-                        <li>✅ Programme complet</li>
-                        <li>✅ Niveaux tous niveaux</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>3 jours consécutifs</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>15 heures de cours</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Programme complet</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Niveaux tous niveaux</li>
                     </ul>
                 </div>
             </div>
@@ -68,12 +69,12 @@
             <div class="bg-gray-50 rounded-lg p-8">
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
-                        <h3 class="text-xl font-semibold mb-4">🎓 Cours Privés</h3>
+                        <h3 class="text-xl font-semibold mb-4"><i class="bi bi-mortarboard-fill text-primary me-2"></i>Cours Privés</h3>
                         <p class="text-gray-600 mb-2">Cours individuel ou en petit groupe</p>
                         <div class="text-2xl font-bold text-primary">40€/heure</div>
                     </div>
                     <div>
-                        <h3 class="text-xl font-semibold mb-4">👫 Cours en Couple</h3>
+                        <h3 class="text-xl font-semibold mb-4"><i class="bi bi-heart-fill text-primary me-2"></i>Cours en Couple</h3>
                         <p class="text-gray-600 mb-2">Tarif préférentiel pour les couples</p>
                         <div class="text-2xl font-bold text-primary">25€/cours</div>
                     </div>

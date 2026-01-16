@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('content')
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
 <div class="page-content">
 <div class="container mx-auto px-4 py-8">
     <div class="max-w-4xl mx-auto">
@@ -9,19 +10,19 @@
             <h1 class="text-4xl font-bold mb-4">{{ $stage->titre }}</h1>
             <div class="flex flex-wrap gap-4 text-sm text-gray-600">
                 <div class="flex items-center">
-                    <span class="font-semibold mr-2">📅</span>
+                    <i class="bi bi-calendar-event font-semibold mr-2"></i>
                     <span>{{ $stage->date_debut->format('d/m/Y') }} - {{ $stage->date_fin->format('d/m/Y') }}</span>
                 </div>
                 <div class="flex items-center">
-                    <span class="font-semibold mr-2">📍</span>
+                    <i class="bi bi-geo-alt font-semibold mr-2"></i>
                     <span>{{ $stage->lieu }}, {{ $stage->ville }}</span>
                 </div>
                 <div class="flex items-center">
-                    <span class="font-semibold mr-2">💰</span>
+                    <i class="bi bi-cash font-semibold mr-2"></i>
                     <span>{{ $stage->prix }}€</span>
                 </div>
                 <div class="flex items-center">
-                    <span class="font-semibold mr-2">👥</span>
+                    <i class="bi bi-people font-semibold mr-2"></i>
                     <span>{{ $stage->places_disponibles }} places restantes</span>
                 </div>
             </div>
