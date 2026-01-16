@@ -8,46 +8,36 @@ use Livewire\Component;
 class AdminDances extends Component
 {
     public $dances;
-
-    public $editing = false;
-
-    public $selectedDance = null;
+    public $showForm = false;
+    public $editingDance = null;
 
     // Champs du formulaire
-    public $title = '';
-
-    public $slug = '';
-
-    public $description = '';
-
-    public $history = '';
-
-    public $tempo = '';
-
-    public $style = '';
-
-    public $level = '';
-
-    public $ambiance = '';
-
-    public $image = '';
-
-    public $order = 1;
-
-    public $active = true;
+    public $form = [
+        'title' => '',
+        'slug' => '',
+        'description' => '',
+        'history' => '',
+        'tempo' => '',
+        'style' => '',
+        'level' => '',
+        'ambiance' => '',
+        'image' => '',
+        'order' => 1,
+        'active' => true,
+    ];
 
     protected $rules = [
-        'title' => 'required|string|max:255',
-        'slug' => 'required|string|max:255|unique:dances,slug',
-        'description' => 'required|string',
-        'history' => 'nullable|string',
-        'tempo' => 'nullable|string|max:255',
-        'style' => 'nullable|string|max:255',
-        'level' => 'nullable|string|max:255',
-        'ambiance' => 'nullable|string|max:255',
-        'image' => 'nullable|string|max:255',
-        'order' => 'required|integer',
-        'active' => 'boolean',
+        'form.title' => 'required|string|max:255',
+        'form.slug' => 'required|string|max:255|unique:dances,slug',
+        'form.description' => 'required|string',
+        'form.history' => 'nullable|string',
+        'form.tempo' => 'nullable|string|max:255',
+        'form.style' => 'nullable|string|max:255',
+        'form.level' => 'nullable|string|max:255',
+        'form.ambiance' => 'nullable|string|max:255',
+        'form.image' => 'nullable|string|max:255',
+        'form.order' => 'required|integer',
+        'form.active' => 'boolean',
     ];
 
     public function mount()
@@ -57,79 +47,67 @@ class AdminDances extends Component
 
     public function loadDances()
     {
-        $this->dances = Dance::orderBy('order')->get();
+        $this->dances = Dance::orderBy('order')->paginate(10);
     }
 
-    public function startEdit($danceId)
+    public function toggleForm()
     {
-        $this->editing = true;
-        $this->selectedDance = Dance::find($danceId);
-
-        $this->title = $this->selectedDance->title;
-        $this->slug = $this->selectedDance->slug;
-        $this->description = $this->selectedDance->description;
-        $this->history = $this->selectedDance->history ?? '';
-        $this->tempo = $this->selectedDance->tempo ?? '';
-        $this->style = $this->selectedDance->style ?? '';
-        $this->level = $this->selectedDance->level ?? '';
-        $this->ambiance = $this->selectedDance->ambiance ?? '';
-        $this->image = $this->selectedDance->image ?? '';
-        $this->order = $this->selectedDance->order;
-        $this->active = $this->selectedDance->active;
+        $this->showForm = !$this->showForm;
+        if (!$this->showForm) {
+            $this->editingDance = null;
+            $this->resetForm();
+        }
     }
 
-    public function cancelEdit()
+    public function edit($danceId)
     {
-        $this->editing = false;
-        $this->selectedDance = null;
-        $this->resetFields();
+        $this->editingDance = Dance::find($danceId);
+        if ($this->editingDance) {
+            $this->form = [
+                'title' => $this->editingDance->title,
+                'slug' => $this->editingDance->slug,
+                'description' => $this->editingDance->description,
+                'history' => $this->editingDance->history ?? '',
+                'tempo' => $this->editingDance->tempo ?? '',
+                'style' => $this->editingDance->style ?? '',
+                'level' => $this->editingDance->level ?? '',
+                'ambiance' => $this->editingDance->ambiance ?? '',
+                'image' => $this->editingDance->image ?? '',
+                'order' => $this->editingDance->order,
+                'active' => $this->editingDance->active,
+            ];
+            $this->showForm = true;
+        }
     }
 
-    public function saveDance()
+    public function create()
     {
         $this->validate();
 
-        if ($this->selectedDance) {
-            // Mise à jour
-            $this->selectedDance->update([
-                'title' => $this->title,
-                'slug' => $this->slug,
-                'description' => $this->description,
-                'history' => $this->history,
-                'tempo' => $this->tempo,
-                'style' => $this->style,
-                'level' => $this->level,
-                'ambiance' => $this->ambiance,
-                'image' => $this->image,
-                'order' => $this->order,
-                'active' => $this->active,
-            ]);
+        Dance::create($this->form);
 
-            session()->flash('message', 'Danse mise à jour avec succès!');
-        } else {
-            // Création
-            Dance::create([
-                'title' => $this->title,
-                'slug' => $this->slug,
-                'description' => $this->description,
-                'history' => $this->history,
-                'tempo' => $this->tempo,
-                'style' => $this->style,
-                'level' => $this->level,
-                'ambiance' => $this->ambiance,
-                'image' => $this->image,
-                'order' => $this->order,
-                'active' => $this->active,
-            ]);
-
-            session()->flash('message', 'Nouvelle danse créée avec succès!');
-        }
-
-        $this->cancelEdit();
+        session()->flash('message', 'Nouvelle danse créée avec succès!');
+        $this->resetForm();
+        $this->showForm = false;
         $this->loadDances();
     }
 
-    public function deleteDance($danceId)
+    public function update()
+    {
+        $this->validate([
+            'form.slug' => 'required|string|max:255|unique:dances,slug,' . $this->editingDance->id,
+        ]);
+
+        $this->editingDance->update($this->form);
+
+        session()->flash('message', 'Danse mise à jour avec succès!');
+        $this->resetForm();
+        $this->showForm = false;
+        $this->editingDance = null;
+        $this->loadDances();
+    }
+
+    public function delete($danceId)
     {
         $dance = Dance::find($danceId);
         if ($dance) {
@@ -139,23 +117,29 @@ class AdminDances extends Component
         }
     }
 
-    public function resetFields()
+    public function resetForm()
     {
-        $this->title = '';
-        $this->slug = '';
-        $this->description = '';
-        $this->history = '';
-        $this->tempo = '';
-        $this->style = '';
-        $this->level = '';
-        $this->ambiance = '';
-        $this->image = '';
-        $this->order = 1;
-        $this->active = true;
+        $this->form = [
+            'title' => '',
+            'slug' => '',
+            'description' => '',
+            'history' => '',
+            'tempo' => '',
+            'style' => '',
+            'level' => '',
+            'ambiance' => '',
+            'image' => '',
+            'order' => 1,
+            'active' => true,
+        ];
     }
 
     public function render()
     {
-        return view('livewire.admin-dances');
+        $danses = Dance::orderBy('order')->paginate(10);
+
+        return view('livewire.admin-dances', [
+            'danses' => $danses,
+        ]);
     }
 }

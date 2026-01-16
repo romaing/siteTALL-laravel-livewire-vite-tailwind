@@ -1,25 +1,28 @@
 <div>
-    <!-- Header -->
-    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
-        <div class="flex items-center justify-between">
-            <h3 class="text-lg font-semibold text-gray-900">Gestion des Questions FAQ</h3>
-            <button wire:click="toggleForm" class="btn-primary">
-                {{ $showForm ? 'Annuler' : 'Ajouter une question' }}
-            </button>
+
+    <!-- Page Header -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h1 class="h3 mb-1 text-gray-800">Gestion des Questions FAQ</h1>
+            <p class="mb-0 text-muted">Administrer les questions FAQ</p>
         </div>
-        <p class="text-sm text-gray-600 mt-2">Créez et gérez les questions fréquemment posées</p>
+        <button wire:click="toggleForm" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>{{ $showForm ? 'Annuler' : 'Ajouter une question' }}
+        </button>
     </div>
 
     <!-- Messages -->
     @if(session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('message') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
     @if(session()->has('error'))
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
             {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
@@ -94,88 +97,161 @@
 
     <!-- Liste des FAQ -->
     @unless($showForm)
-    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-            <h3 class="text-lg font-semibold text-gray-900">Questions FAQ existantes</h3>
-            @if($faqs->count() > 1)
-                <button wire:click="updatedPendingOrderData" class="px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">
-                    Sauvegarder l'ordre
+        @if($faqs->count() > 0)
+        <!-- Table header -->
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Liste des FAQ</h6>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Question</th>
+                                <th>Icône</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sortable-faqs" data-sortable="true">
+                            @foreach($faqs as $faq)
+                            <tr data-id="{{ $faq->id }}">
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-grip-vertical text-muted sortable-handle me-3" style="cursor: grab;" title="Glisser pour réorganiser"></i>
+                                        <div class="fw-bold">{{ $faq->question }}</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if($faq->icon)
+                                        <span class="fs-4">{{ $faq->icon }}</span>
+                                    @else
+                                        <span class="fs-4">❓</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <span class="badge {{ $faq->active ? 'bg-success' : 'bg-secondary' }}">
+                                        {{ $faq->active ? 'Active' : 'Inactive' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="#" wire:click="edit({{ $faq->id }})" class="btn btn-sm btn-outline-primary me-1" title="Modifier">
+                                        <i class="fas fa-edit"></i> Éditer
+                                    </a>
+                                    <button wire:click="delete({{ $faq->id }})"
+                                            onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette question ?')"
+                                            class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                        <i class="fas fa-trash"></i> Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                {{ $faqs->links() }}
+            </div>
+        </div>
+
+        <!-- Sauvegarde de l'ordre (masquée par défaut) -->
+        <div class="mt-3" x-data="{ showSave: false }" x-show="showSave" x-transition>
+            <div class="alert alert-info d-flex align-items-center justify-content-between">
+                <div>
+                    <i class="bi bi-info-circle me-2"></i>
+                    L'ordre des questions FAQ a été modifié. Voulez-vous sauvegarder ces changements ?
+                </div>
+                <button wire:click="updatedPendingOrderData" class="btn btn-primary btn-sm">
+                    <i class="bi bi-check-circle me-1"></i>Sauvegarder l'ordre
                 </button>
-            @endif
+            </div>
         </div>
 
         <!-- Input caché pour la communication JavaScript -> Livewire -->
         <input type="hidden" wire:model.live="pendingOrderData" id="pending-order-data-faq">
 
-        @if($faqs->count() > 0)
-        <div class="sortable-list space-y-3 p-6" id="faqs-list">
-            @foreach($faqs as $faq)
-            <div class="faq-item bg-white p-6 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow" data-id="{{ $faq->id }}">
-                <div class="flex items-start justify-between">
-                    <!-- Drag Handle -->
-                    <div class="drag-handle cursor-move mr-4 p-2 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600" title="Glisser pour réorganiser">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
-                        </svg>
-                    </div>
+        <!-- JavaScript pour le drag & drop -->
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔧 Chargement drag & drop FAQ...');
 
-                    <div class="flex-1">
-                        <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0">
-                                @if($faq->icon)
-                                    <span class="text-2xl">{{ $faq->icon }}</span>
-                                @else
-                                    <span class="text-2xl">❓</span>
-                                @endif
-                            </div>
-                            <div class="flex-1">
-                                <h4 class="text-lg font-semibold text-gray-900">{{ $faq->question }}</h4>
-                                <p class="text-sm text-gray-600 mt-1 line-clamp-2">{{ Str::limit($faq->answer, 150) }}</p>
-                                <div class="flex items-center gap-4 mt-2">
-                                    <span class="text-xs text-gray-500">Position: <span class="faq-order">{{ $faq->order + 1 }}</span></span>
-                                    <span class="text-xs {{ $faq->active ? 'text-green-600' : 'text-red-600' }}">
-                                        {{ $faq->active ? 'Active' : 'Inactive' }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            // Attendre que SortableJS soit chargé
+            if (typeof Sortable === 'undefined') {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js';
+                script.onload = function() {
+                    initSortable();
+                };
+                document.head.appendChild(script);
+            } else {
+                initSortable();
+            }
 
-                    <!-- Boutons d'action -->
-                    <div class="flex items-center gap-2 ml-4">
-                        <button wire:click="toggleActive({{ $faq->id }})"
-                                class="p-2 {{ $faq->active ? 'text-green-600 hover:bg-green-50' : 'text-red-600 hover:bg-red-50' }} rounded-md transition-colors"
-                                title="{{ $faq->active ? 'Désactiver' : 'Activer' }}">
-                            <i class="fas {{ $faq->active ? 'fa-eye' : 'fa-eye-slash' }}"></i>
-                        </button>
+            function initSortable() {
+                const sortableElement = document.getElementById('sortable-faqs');
+                console.log('🔍 Élément sortable FAQ trouvé:', !!sortableElement);
 
-                        <button wire:click="edit({{ $faq->id }})" class="btn-icon-primary" title="Modifier">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                            </svg>
-                        </button>
+                if (sortableElement && typeof Sortable !== 'undefined') {
+                    console.log('✅ Initialisation SortableJS pour FAQ...');
+                    Sortable.create(sortableElement, {
+                        handle: '.sortable-handle',
+                        animation: 150,
+                        onStart: function(evt) {
+                            console.log('🎯 Drag FAQ started');
+                        },
+                        onEnd: function(evt) {
+                            console.log('🎯 Drag FAQ ended, updating order...');
 
-                        <button wire:click="delete({{ $faq->id }})" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette question FAQ ?')" class="btn-icon-danger" title="Supprimer">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            @endforeach
-        </div>
+                            // Afficher le bouton de sauvegarde
+                            const saveAlert = document.querySelector('[x-data*="showSave"]');
+                            if (saveAlert && saveAlert.__x) {
+                                saveAlert.__x.$data.showSave = true;
+                            }
+
+                            // Mettre à jour l'ordre dans la base de données
+                            const orderData = [];
+                            const rows = sortableElement.querySelectorAll('tr[data-id]');
+
+                            rows.forEach((row, index) => {
+                                const faqId = row.getAttribute('data-id');
+                                orderData.push({
+                                    id: faqId,
+                                    order: index
+                                });
+                            });
+
+                            console.log('📤 Sending FAQ order data:', orderData);
+
+                            // Envoyer les données à Livewire
+                            const pendingInput = document.getElementById('pending-order-data-faq');
+                            if (pendingInput) {
+                                pendingInput.value = JSON.stringify(orderData);
+                                pendingInput.dispatchEvent(new Event('input', { bubbles: true }));
+                            }
+                        }
+                    });
+                    console.log('✅ Drag & drop FAQ initialisé avec succès');
+                } else {
+                    console.error('❌ Impossible d\'initialiser drag & drop FAQ');
+                    if (!sortableElement) console.error('❌ Élément #sortable-faqs non trouvé');
+                    if (typeof Sortable === 'undefined') console.error('❌ SortableJS non chargé');
+                }
+            }
+        });
+        </script>
         @else
         <div class="text-center py-12">
             <div class="text-6xl mb-4">❓</div>
-            <h3 class="text-xl font-semibold mb-2">Aucune question FAQ</h3>
-            <p class="text-gray-600 mb-4">Créez votre première question fréquemment posée</p>
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">Aucune question FAQ</h3>
+            <p class="text-gray-600 mb-6">Commencez par créer votre première question fréquemment posée.</p>
             <button wire:click="toggleForm" class="btn-primary">
-                Créer la première question
+                <i class="bi bi-plus-circle me-2"></i>Créer la première question
             </button>
         </div>
         @endif
-    </div>
     @endunless
 
     <!-- JavaScript pour le Drag & Drop -->

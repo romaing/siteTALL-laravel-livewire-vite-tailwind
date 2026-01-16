@@ -156,7 +156,7 @@ class AdminFaq extends Component
 
     public function render()
     {
-        $faqs = Faq::orderBy('order')->get();
+        $faqs = Faq::orderBy('order')->paginate(10);
         return view('livewire.admin-faq', [
             'faqs' => $faqs
         ]);

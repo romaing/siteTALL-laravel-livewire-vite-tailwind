@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Livewire\Attributes\On;
 use App\Models\Media;
 
 class MediaPicker extends Component
@@ -10,8 +11,6 @@ class MediaPicker extends Component
     public $showModal = false;
     public $selectedMedia = null;
     public $fieldName = 'image'; // Nom du champ pour émettre l'événement
-
-    protected $listeners = ['openMediaPicker' => 'openModal'];
 
     public function mount($fieldName = 'image', $currentMediaId = null)
     {
@@ -29,6 +28,12 @@ class MediaPicker extends Component
         }
     }
 
+    #[On('openMediaPicker')]
+    public function onOpenMediaPicker($currentMediaId = null)
+    {
+        $this->openModal($currentMediaId);
+    }
+
     public function closeModal()
     {
         $this->showModal = false;
@@ -37,19 +42,19 @@ class MediaPicker extends Component
     public function selectMedia($mediaId)
     {
         $this->selectedMedia = Media::find($mediaId);
-        $this->emitUp('mediaSelected', $this->fieldName, $mediaId);
+        $this->dispatch('mediaSelected', fieldName: $this->fieldName, mediaId: $mediaId);
         $this->closeModal();
     }
 
     public function removeSelection()
     {
         $this->selectedMedia = null;
-        $this->emitUp('mediaRemoved', $this->fieldName);
+        $this->dispatch('mediaRemoved', fieldName: $this->fieldName);
     }
 
     public function render()
     {
-        $media = Media::images()->latest()->paginate(12);
+        $media = Media::images()->latest()->take(12)->get();
         return view('livewire.media-picker', [
             'media' => $media
         ]);

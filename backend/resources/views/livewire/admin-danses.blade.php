@@ -1,130 +1,133 @@
 <div>
-    <!-- Header -->
-    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
-        <div class="flex items-center justify-between">
-            <h3 class="text-lg font-semibold text-gray-900">Gestion des Danses</h3>
-            <button wire:click="toggleForm" class="btn btn-primary">
-                {{ $showForm ? 'Annuler' : 'Ajouter une danse' }}
-            </button>
+    <!-- Page Header -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h1 class="h3 mb-1 text-gray-800">Gestion des Danses</h1>
+            <p class="mb-0 text-muted">Créez et gérez les types de danse enseignés</p>
         </div>
+        @unless($showForm)
+        <button wire:click="toggleForm" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>Ajouter une danse
+        </button>
+        @endunless
     </div>
 
     <!-- Messages -->
     @if(session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('message') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
     <!-- Formulaire -->
     @if($showForm)
-        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
-            <h4 class="text-md font-semibold text-gray-900 mb-4">{{ $editingDance ? 'Modifier la danse' : 'Ajouter une nouvelle danse' }}</h4>
-            <form wire:submit.prevent="{{ $editingDance ? 'update' : 'create' }}" class="space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Slug</label>
-                        <input type="text" wire:model="form.slug" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="rock-francais">
-                        @error('form.slug') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4 class="card-title mb-4">{{ $editingDance ? 'Modifier la danse' : 'Ajouter une nouvelle danse' }}</h4>
+                <form wire:submit.prevent="{{ $editingDance ? 'update' : 'create' }}">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Slug</label>
+                            <input type="text" wire:model="form.slug" class="form-control" placeholder="rock-francais">
+                            @error('form.slug') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Titre</label>
+                            <input type="text" wire:model="form.title" class="form-control" placeholder="Rock Français">
+                            @error('form.title') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tempo</label>
+                            <input type="text" wire:model="form.tempo" class="form-control" placeholder="160-180 BPM">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Style</label>
+                            <input type="text" wire:model="form.style" class="form-control" placeholder="Rock & Roll">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Niveau</label>
+                            <select wire:model="form.level" class="form-select">
+                                <option value="">Choisir un niveau</option>
+                                <option value="débutant">Débutant</option>
+                                <option value="intermédiaire">Intermédiaire</option>
+                                <option value="avancé">Avancé</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ambiance</label>
+                            <input type="text" wire:model="form.ambiance" class="form-control" placeholder="Festive et énergique">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Image</label>
+                            <input type="text" wire:model="form.image" class="form-control" placeholder="/images/danses/rock.jpg">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ordre d'affichage</label>
+                            <input type="number" wire:model="form.order" class="form-control" min="0">
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Titre</label>
-                        <input type="text" wire:model="form.title" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Rock Français">
-                        @error('form.title') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea wire:model="form.description" rows="3" class="form-control"></textarea>
+                        @error('form.description') <div class="text-danger small">{{ $message }}</div> @enderror
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Tempo</label>
-                        <input type="text" wire:model="form.tempo" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="160-180 BPM">
+                    <div class="mb-3">
+                        <label class="form-label">Histoire</label>
+                        <textarea wire:model="form.history" rows="3" class="form-control"></textarea>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Style</label>
-                        <input type="text" wire:model="form.style" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Rock & Roll">
+                    <div class="form-check mb-3">
+                        <input type="checkbox" wire:model="form.active" id="active_dance" class="form-check-input">
+                        <label for="active_dance" class="form-check-label">Danse active</label>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Niveau</label>
-                        <select wire:model="form.level" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <option value="">Choisir un niveau</option>
-                            <option value="débutant">Débutant</option>
-                            <option value="intermédiaire">Intermédiaire</option>
-                            <option value="avancé">Avancé</option>
-                        </select>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" wire:click="toggleForm" class="btn btn-secondary">Annuler</button>
+                        <button type="submit" class="btn btn-primary">{{ $editingDance ? 'Modifier' : 'Créer' }} la danse</button>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Ambiance</label>
-                        <input type="text" wire:model="form.ambiance" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Festive et énergique">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Image</label>
-                        <input type="text" wire:model="form.image" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="/images/danses/rock.jpg">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Ordre d'affichage</label>
-                        <input type="number" wire:model="form.order" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" min="0">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                    <textarea wire:model="form.description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                    @error('form.description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Histoire</label>
-                    <textarea wire:model="form.history" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                </div>
-                <div class="flex items-center">
-                    <input type="checkbox" wire:model="form.active" id="active_dance" class="rounded">
-                    <label for="active_dance" class="ml-2 text-sm text-gray-700">Danse active</label>
-                </div>
-                <div class="flex justify-end gap-3 mt-4">
-                    <button type="button" wire:click="toggleForm" class="btn btn-outline">Annuler</button>
-                    <button type="submit" class="btn btn-primary">{{ $editingDance ? 'Modifier' : 'Créer' }} la danse</button>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     @endif
 
     <!-- Liste des danses -->
     @unless($showForm)
-    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-200">
-            <h3 class="text-lg font-semibold text-gray-900">Liste des danses</h3>
+    <div class="card shadow">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Liste des danses</h6>
         </div>
 
         @if($danses->count() > 0)
-        <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titre</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Slug</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Niveau</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                        <th>Titre</th>
+                        <th>Slug</th>
+                        <th>Niveau</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
+                <tbody>
                     @foreach($danses as $danse)
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                            {{ $danse->title }}
+                    <tr>
+                        <td class="align-middle">
+                            <div class="fw-bold">{{ $danse->title }}</div>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {{ $danse->slug }}
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {{ ucfirst($danse->level) }}
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                            <span class="px-2 py-1 text-xs font-medium rounded-full
-                                @if($danse->active) bg-green-100 text-green-800
-                                @else bg-red-100 text-red-800
-                                @endif">
+                        <td class="align-middle">{{ $danse->slug }}</td>
+                        <td class="align-middle">{{ ucfirst($danse->level) }}</td>
+                        <td class="align-middle">
+                            <span class="badge {{ $danse->active ? 'bg-success' : 'bg-secondary' }}">
                                 {{ $danse->active ? 'Active' : 'Inactive' }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                            <button wire:click="edit({{ $danse->id }})" class="text-blue-600 hover:text-blue-900 mr-3">Éditer</button>
-                            <button wire:click="delete({{ $danse->id }})" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette danse ?')" class="text-red-600 hover:text-red-900">Supprimer</button>
+                        <td class="align-middle">
+                            <button wire:click="edit({{ $danse->id }})" class="btn btn-sm btn-outline-primary me-1" title="Modifier">
+                                <i class="fas fa-edit"></i> Éditer
+                            </button>
+                            <button wire:click="delete({{ $danse->id }})" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette danse ?')" class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
                         </td>
                     </tr>
                     @endforeach
@@ -132,13 +135,13 @@
             </table>
         </div>
 
-        <div class="px-6 py-4 border-t border-gray-200">
+        <div class="card-footer">
             {{ $danses->links() }}
         </div>
         @else
-        <div class="text-center py-12">
-            <p class="text-gray-500">Aucune danse trouvée</p>
-            <p class="text-sm text-gray-400 mt-2">Utilisez le formulaire ci-dessus pour ajouter votre première danse</p>
+        <div class="text-center py-5">
+            <p class="text-muted">Aucune danse trouvée</p>
+            <p class="text-muted small mt-2">Utilisez le bouton ci-dessus pour ajouter votre première danse</p>
         </div>
         @endif
     </div>

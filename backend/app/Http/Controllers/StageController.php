@@ -8,7 +8,13 @@ class StageController extends Controller
 {
     public function index()
     {
-        return view('stages.index');
+        $stages = Stage::AVenir()
+            ->ouvert()
+            ->with('professeur')
+            ->orderBy('date_debut')
+            ->get();
+
+        return view('stages.index', compact('stages'));
     }
 
     public function show(Stage $stage)

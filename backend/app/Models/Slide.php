@@ -10,6 +10,7 @@ class Slide extends Model
         'title',
         'description',
         'image_url',
+        'media_id',
         'badge',
         'button_text',
         'button_link',
@@ -31,5 +32,10 @@ class Slide extends Model
     public function scopeOrdered($query)
     {
         return $query->orderBy('order');
+    }
+
+    public function media()
+    {
+        return $this->belongsTo('App\Models\Media');
     }
 }

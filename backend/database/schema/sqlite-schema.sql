@@ -165,25 +165,6 @@ CREATE TABLE IF NOT EXISTS "paiements"(
   "updated_at" datetime,
   foreign key("inscription_id") references "inscriptions"("id")
 );
-CREATE TABLE IF NOT EXISTS "dances"(
-  "id" integer primary key autoincrement not null,
-  "slug" varchar not null,
-  "title" varchar not null,
-  "description" text not null,
-  "history" text,
-  "characteristics" text,
-  "program" text,
-  "image" varchar,
-  "tempo" varchar,
-  "style" varchar,
-  "level" varchar,
-  "ambiance" varchar,
-  "active" tinyint(1) not null default '1',
-  "order" integer not null default '0',
-  "created_at" datetime,
-  "updated_at" datetime
-);
-CREATE UNIQUE INDEX "dances_slug_unique" on "dances"("slug");
 CREATE TABLE IF NOT EXISTS "media"(
   "id" integer primary key autoincrement not null,
   "name" varchar not null,
@@ -310,6 +291,53 @@ CREATE TABLE IF NOT EXISTS "slides"(
   "created_at" datetime,
   "updated_at" datetime
 );
+CREATE TABLE IF NOT EXISTS "soirees"(
+  "id" integer primary key autoincrement not null,
+  "titre" varchar not null,
+  "description" text not null,
+  "date" date not null,
+  "heure_debut" datetime not null,
+  "heure_fin" datetime not null,
+  "lieu" varchar not null,
+  "adresse" text,
+  "ville" varchar,
+  "code_postal" varchar,
+  "capacite" integer,
+  "places_disponibles" integer,
+  "prix" numeric,
+  "theme" varchar,
+  "dj_invite" varchar,
+  "programme" text,
+  "photo_url" varchar,
+  "statut" varchar check("statut" in('brouillon', 'ouvert', 'complet', 'annule', 'termine')) not null default 'brouillon',
+  "types_danse" text,
+  "professeurs_ids" text,
+  "covoiturage_organise" tinyint(1) not null default '0',
+  "infos_covoiturage" text,
+  "created_at" datetime,
+  "updated_at" datetime
+);
+CREATE TABLE IF NOT EXISTS "dances"(
+  "id" integer primary key autoincrement not null,
+  "slug" varchar not null,
+  "title" varchar not null,
+  "description" text not null,
+  "history" text,
+  "characteristics" text,
+  "program" text,
+  "image" varchar,
+  "tempo" varchar,
+  "style" varchar,
+  "level" varchar,
+  "ambiance" varchar,
+  "active" tinyint(1) not null default('1'),
+  "order" integer not null default('0'),
+  "created_at" datetime,
+  "updated_at" datetime,
+  "media_id" integer,
+  foreign key("media_id") references "media"("id") on delete set null
+);
+CREATE UNIQUE INDEX "dances_slug_unique" on "dances"("slug");
 
 INSERT INTO migrations VALUES(1,'0001_01_01_000000_create_users_table',1);
 INSERT INTO migrations VALUES(2,'0001_01_01_000001_create_cache_table',1);
@@ -331,3 +359,5 @@ INSERT INTO migrations VALUES(17,'2026_01_08_230350_add_media_id_to_professeurs_
 INSERT INTO migrations VALUES(18,'2026_01_08_234456_create_tarifs_table',12);
 INSERT INTO migrations VALUES(20,'2026_01_09_001724_create_messages_table',13);
 INSERT INTO migrations VALUES(21,'2026_01_09_020507_create_slides_table',14);
+INSERT INTO migrations VALUES(22,'2026_01_09_112142_create_soirees_table',15);
+INSERT INTO migrations VALUES(23,'2026_01_09_183143_add_media_id_to_dances_table',16);

@@ -28,7 +28,7 @@ class Media extends Model
      */
     public function getUrlAttribute()
     {
-        return asset('storage/' . $this->path);
+        return url('storage/' . $this->path);
     }
 
     /**

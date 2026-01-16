@@ -9,10 +9,8 @@ class CoursList extends Component
 {
     public function render()
     {
-        $cours = Cours::with('professeurs')->where('actif', true)->get();
+        $cours = Cours::with('professeurs')->actif()->get();
 
-        return view('livewire.cours-list', [
-            'cours' => $cours,
-        ]);
+        return view('livewire.cours-list', compact('cours'));
     }
 }

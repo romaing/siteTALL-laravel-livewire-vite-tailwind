@@ -1,5 +1,14 @@
 <?php
 
+use App\Http\Controllers\AdminCoursController;
+use App\Http\Controllers\AdminProfesseursController;
+use App\Http\Controllers\AdminStagesController;
+use App\Http\Controllers\AdminDansesController;
+use App\Http\Controllers\AdminSlidesController;
+use App\Http\Controllers\AdminMediaController;
+use App\Http\Controllers\AdminTarifsController;
+use App\Http\Controllers\AdminFaqController;
+use App\Http\Controllers\AdminContactsController;
 use App\Http\Controllers\DanceController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +23,34 @@ Route::get('/media/{path}', function ($path) {
     return response()->file($fullPath);
 })->where('path', '.*');
 
+// Static images serving (remplace le lien symbolique)
+Route::get('/medias/{path}', function ($path) {
+    $fullPath = storage_path('app/public/images/' . $path);
+
+    if (!file_exists($fullPath)) {
+        abort(404);
+    }
+
+    $mimeType = mime_content_type($fullPath);
+    $headers = [
+        'Content-Type' => $mimeType,
+        'Cache-Control' => 'public, max-age=31536000', // 1 an
+    ];
+    
+    return response()->file($fullPath, $headers);
+})->where('path', '.*');
+
+
+
+// Route temporaire pour tester les pages admin sans auth
+Route::get('/test-admin/{page}', function ($page) {
+    $validPages = ['dashboard', 'cours', 'professeurs', 'stages', 'faq', 'contacts'];
+    if (!in_array($page, $validPages)) {
+        abort(404);
+    }
+    return view("admin.{$page}");
+})->name('test.admin.page');
+
 // Page d'accueil
 Route::get('/', function () {
     return view('accueil');
@@ -23,10 +60,21 @@ Route::get('/', function () {
 Route::get('/stages', 'App\Http\Controllers\StageController@index')->name('stages.index');
 Route::get('/stages/{stage}', 'App\Http\Controllers\StageController@show')->name('stages.show');
 
+// Soirées
+Route::get('/soirees', 'App\Http\Controllers\SoireeController@index')->name('soirees.index');
+Route::get('/soirees/{soiree}', 'App\Http\Controllers\SoireeController@show')->name('soirees.show');
+
 // Cours
 Route::get('/cours', function () {
-    return view('cours.index');
+    $cours = \App\Models\Cours::actif()->with('professeurs')->get();
+    return view('cours.index', compact('cours'));
 })->name('cours.index');
+
+Route::get('/cours/{cour}', function ($id) {
+    // Pour l'instant, rediriger vers la page de listing
+    // À implémenter plus tard avec un vrai contrôleur
+    return redirect()->route('cours.index');
+})->name('cours.show');
 
 // Danses
 Route::get('/danses/{dance}', [DanceController::class, 'show'])->name('dances.show');
@@ -70,44 +118,74 @@ Route::middleware('auth')->group(function () {
             return view('admin.dashboard');
         })->name('dashboard.index');
 
-        Route::get('/slides', function () {
-            return view('admin.slides');
-        })->name('slides');
+        Route::resource('slides', AdminSlidesController::class)->names([
+            'index' => 'slides',
+            'create' => 'slides.create',
+            'store' => 'slides.store',
+            'show' => 'slides.show',
+            'edit' => 'slides.edit',
+            'update' => 'slides.update',
+            'destroy' => 'slides.destroy',
+        ]);
 
-        Route::get('/media', function () {
-            return view('admin.media');
-        })->name('media');
+        Route::resource('media', AdminMediaController::class)->names([
+            'index' => 'media',
+            'create' => 'media.create',
+            'store' => 'media.store',
+            'show' => 'media.show',
+            'edit' => 'media.edit',
+            'update' => 'media.update',
+            'destroy' => 'media.destroy',
+        ]);
 
         // Content management routes
-        Route::get('/professeurs', function () {
-            return view('admin.professeurs');
-        })->name('professeurs');
+        Route::resource('professeurs', AdminProfesseursController::class)->names([
+            'index' => 'professeurs',
+            'create' => 'professeurs.create',
+            'store' => 'professeurs.store',
+            'show' => 'professeurs.show',
+            'edit' => 'professeurs.edit',
+            'update' => 'professeurs.update',
+            'destroy' => 'professeurs.destroy',
+        ]);
 
-        Route::get('/cours', function () {
-            return view('admin.cours');
-        })->name('cours');
+        Route::resource('cours', AdminCoursController::class)->names([
+            'index' => 'cours',
+            'create' => 'cours.create',
+            'store' => 'cours.store',
+            'show' => 'cours.show',
+            'edit' => 'cours.edit',
+            'update' => 'cours.update',
+            'destroy' => 'cours.destroy',
+        ]);
 
-        Route::get('/stages', function () {
-            return view('admin.stages');
-        })->name('stages');
+        Route::resource('stages', AdminStagesController::class)->names([
+            'index' => 'stages',
+            'create' => 'stages.create',
+            'store' => 'stages.store',
+            'show' => 'stages.show',
+            'edit' => 'stages.edit',
+            'update' => 'stages.update',
+            'destroy' => 'stages.destroy',
+        ]);
 
-        Route::get('/tarifs', function () {
-            return view('admin.tarifs');
-        })->name('tarifs');
+        Route::get('/tarifs', [AdminTarifsController::class, 'index'])->name('tarifs');
 
-        Route::get('/faq', function () {
-            return view('admin.faq');
-        })->name('faq');
+        Route::get('/faq', [AdminFaqController::class, 'index'])->name('faq');
 
-        Route::get('/contacts', function () {
-            return view('admin.contacts');
-        })->name('contacts');
+        Route::get('/contacts', [AdminContactsController::class, 'index'])->name('contacts');
 
 
 
-        Route::get('/danses', function () {
-            return view('admin.danses');
-        })->name('danses');
+        Route::resource('danses', AdminDansesController::class)->names([
+            'index' => 'danses',
+            'create' => 'danses.create',
+            'store' => 'danses.store',
+            'show' => 'danses.show',
+            'edit' => 'danses.edit',
+            'update' => 'danses.update',
+            'destroy' => 'danses.destroy',
+        ]);
     });
 });
 

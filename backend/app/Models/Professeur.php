@@ -58,4 +58,12 @@ class Professeur extends Model
     {
         return $this->media ? asset($this->media->path) : null;
     }
+
+    /**
+     * Scope for active professors only.
+     */
+    public function scopeActif($query)
+    {
+        return $query->where('actif', true);
+    }
 }

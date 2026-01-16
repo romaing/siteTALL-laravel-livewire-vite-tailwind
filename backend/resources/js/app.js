@@ -13,7 +13,11 @@ if (typeof window !== 'undefined') {
 }
 
 import Alpine from 'alpinejs';
+import { Livewire, Alpine as AlpineLivewire } from '../../vendor/livewire/livewire/dist/livewire.esm.js';
 
 window.Alpine = Alpine;
 
 Alpine.start();
+
+// Démarrer Livewire avec Alpine
+Livewire.start();

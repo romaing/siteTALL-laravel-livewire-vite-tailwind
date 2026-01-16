@@ -13,7 +13,7 @@ class Stage extends Model
         'titre', 'description', 'programme', 'date_debut', 'date_fin',
         'lieu', 'adresse', 'ville', 'code_postal', 'capacite',
         'places_disponibles', 'prix', 'niveau', 'types_danse',
-        'photo_url', 'statut', 'hebergement_disponible',
+        'photo_url', 'media_id', 'statut', 'hebergement_disponible',
         'infos_hebergement', 'repas_inclus', 'infos_repas', 'professeur_id',
     ];
 
@@ -34,6 +34,11 @@ class Stage extends Model
     public function inscriptions()
     {
         return $this->hasMany('App\Models\Inscription');
+    }
+
+    public function media()
+    {
+        return $this->belongsTo('App\Models\Media');
     }
 
     public function scopeAVenir($query)

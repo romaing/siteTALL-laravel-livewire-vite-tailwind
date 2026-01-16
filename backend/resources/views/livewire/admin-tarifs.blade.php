@@ -1,178 +1,183 @@
-<div class="space-y-6">
-    <!-- Header -->
-    <div class="bg-white p-6 rounded-lg shadow-md">
-        <div class="flex items-center justify-between">
-            <h3 class="text-lg font-semibold text-gray-900">Gestion des Tarifs</h3>
-            <button wire:click="toggleForm" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors">
-                {{ $showForm ? 'Annuler' : 'Ajouter un tarif' }}
-            </button>
+<div>
+
+    <!-- Page Header -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h1 class="h3 mb-1 text-gray-800">Gestion des Tarifs</h1>
+            <p class="mb-0 text-muted">Administrer les tarifs</p>
         </div>
-        <p class="text-sm text-gray-600 mt-2">Gérer les tarifs des cours et stages de danse</p>
+        @unless($showForm)
+        <a href="#" wire:click="toggleForm" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>Ajouter un tarif
+        </a>
+        @endunless
     </div>
 
     <!-- Messages -->
     @if(session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('message') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
     <!-- Formulaire -->
     @if($showForm)
-        <div class="bg-white p-6 rounded-lg shadow-md">
-            <h4 class="text-md font-semibold text-gray-900 mb-4">{{ $editingTarif ? 'Modifier le tarif' : 'Ajouter un nouveau tarif' }}</h4>
-            <form wire:submit.prevent="{{ $editingTarif ? 'update' : 'create' }}" class="space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Nom du tarif</label>
-                        <input type="text" wire:model="form.nom" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: Cours mensuel adulte">
-                        @error('form.nom') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4 class="card-title mb-4">{{ $editingTarif ? 'Modifier le tarif' : 'Ajouter un nouveau tarif' }}</h4>
+                <form wire:submit.prevent="{{ $editingTarif ? 'update' : 'create' }}">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nom du tarif</label>
+                            <input type="text" wire:model="form.nom" class="form-control" placeholder="Ex: Cours mensuel adulte">
+                            @error('form.nom') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Prix (€)</label>
+                            <input type="number" step="0.01" wire:model="form.prix" class="form-control">
+                            @error('form.prix') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Durée (mois)</label>
+                            <input type="number" min="1" wire:model="form.duree_mois" class="form-control">
+                            @error('form.duree_mois') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Places disponibles</label>
+                            <input type="number" min="0" wire:model="form.places_disponibles" class="form-control" placeholder="Laisser vide pour illimité">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Type de danse</label>
+                            <select wire:model="form.type_danse" class="form-select">
+                                <option value="">Tous types</option>
+                                <option value="rock">Rock Français</option>
+                                <option value="salsa">Salsa Latine</option>
+                                <option value="tango">Tango Argentin</option>
+                                <option value="valse">Valse Viennoise</option>
+                                <option value="chachacha">Cha-cha-cha</option>
+                                <option value="rumba">Rumba</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Niveau</label>
+                            <select wire:model="form.niveau" class="form-select">
+                                <option value="">Tous niveaux</option>
+                                <option value="débutant">Débutant</option>
+                                <option value="intermédiaire">Intermédiaire</option>
+                                <option value="avancé">Avancé</option>
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Prix (€)</label>
-                        <input type="number" step="0.01" wire:model="form.prix" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        @error('form.prix') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date début (optionnel)</label>
+                            <input type="date" wire:model="form.date_debut" class="form-control">
+                            <div class="form-text">Laissez vide pour un tarif sans période définie</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date fin (optionnel)</label>
+                            <input type="date" wire:model="form.date_fin" class="form-control">
+                            <div class="form-text">Laissez vide pour un tarif sans période définie</div>
+                            @error('form.date_fin') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Durée (mois)</label>
-                        <input type="number" min="1" wire:model="form.duree_mois" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        @error('form.duree_mois') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+
+                    <div class="form-check mb-3">
+                        <input type="checkbox" wire:model="form.actif" id="actif_tarif" class="form-check-input">
+                        <label for="actif_tarif" class="form-check-label">Tarif actif</label>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Places disponibles</label>
-                        <input type="number" min="0" wire:model="form.places_disponibles" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Laisser vide pour illimité">
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" wire:click="toggleForm" class="btn btn-secondary">Annuler</button>
+                        <button type="submit" class="btn btn-primary">{{ $editingTarif ? 'Modifier' : 'Créer' }} le tarif</button>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Type de danse</label>
-                        <select wire:model="form.type_danse" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <option value="">Tous types</option>
-                            <option value="rock">Rock Français</option>
-                            <option value="salsa">Salsa Latine</option>
-                            <option value="tango">Tango Argentin</option>
-                            <option value="valse">Valse Viennoise</option>
-                            <option value="chachacha">Cha-cha-cha</option>
-                            <option value="rumba">Rumba</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Niveau</label>
-                        <select wire:model="form.niveau" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <option value="">Tous niveaux</option>
-                            <option value="débutant">Débutant</option>
-                            <option value="intermédiaire">Intermédiaire</option>
-                            <option value="avancé">Avancé</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Date début</label>
-                        <input type="date" wire:model="form.date_debut" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Date fin</label>
-                        <input type="date" wire:model="form.date_fin" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        @error('form.date_fin') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                    <textarea wire:model="form.description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Description détaillée du tarif..."></textarea>
-                </div>
-                <div class="flex items-center">
-                    <input type="checkbox" wire:model="form.actif" id="actif_tarif" class="rounded">
-                    <label for="actif_tarif" class="ml-2 text-sm text-gray-700">Tarif actif</label>
-                </div>
-                <div class="flex justify-end gap-3 mt-4">
-                    <button type="button" wire:click="toggleForm" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition-colors">Annuler</button>
-                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">{{ $editingTarif ? 'Modifier' : 'Créer' }} le tarif</button>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     @endif
 
     <!-- Liste des tarifs -->
     @unless($showForm)
-    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-200">
-            <h3 class="text-lg font-semibold text-gray-900">Liste des tarifs</h3>
-        </div>
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Liste des tarifs</h6>
+            </div>
 
-        @if($tarifs->count() > 0)
-        <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tarif</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prix</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Durée</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Places</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
-                    @foreach($tarifs as $tarif)
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 whitespace-nowrap">
-                            <div class="text-sm font-medium text-gray-900">{{ $tarif->nom }}</div>
-                            @if($tarif->description)
-                                <div class="text-sm text-gray-500 truncate max-w-xs" title="{{ $tarif->description }}">{{ Str::limit($tarif->description, 40) }}</div>
-                            @endif
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {{ number_format($tarif->prix, 2, ',', ' ') }}€
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {{ $tarif->duree_mois }} mois
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            @if($tarif->type_danse)
-                                <span class="capitalize">{{ $tarif->type_danse }}</span>
-                                @if($tarif->niveau)
-                                    <br><span class="text-xs text-gray-400 capitalize">({{ $tarif->niveau }})</span>
-                                @endif
-                            @else
-                                Tous types
-                            @endif
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            @if($tarif->places_disponibles)
-                                {{ $tarif->places_disponibles }}
-                            @else
-                                ∞
-                            @endif
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                            <span class="px-2 py-1 text-xs font-medium rounded-full
-                                @if($tarif->actif) bg-green-100 text-green-800
-                                @else bg-red-100 text-red-800
-                                @endif">
-                                {{ $tarif->actif ? 'Actif' : 'Inactif' }}
-                            </span>
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                            <button wire:click="edit({{ $tarif->id }})" class="text-blue-600 hover:text-blue-900 mr-3">Éditer</button>
-                            <button wire:click="delete({{ $tarif->id }})" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce tarif ?')" class="text-red-600 hover:text-red-900">Supprimer</button>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+            @if($tarifs->count() > 0)
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Tarif</th>
+                                <th>Prix</th>
+                                <th>Durée</th>
+                                <th>Places</th>
+                                <th>Type</th>
+                                <th>Niveau</th>
+                                <th>Période</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
 
-        <div class="px-6 py-4 border-t border-gray-200">
-            {{ $tarifs->links() }}
+                        <tbody>
+                            @foreach($tarifs as $tarif)
+                                <tr>
+                                    <td>{{ $tarif->nom }}</td>
+                                    <td>{{ number_format($tarif->prix, 2, ',', ' ') }}€</td>
+                                    <td>{{ $tarif->duree_mois }} mois</td>
+                                    <td>
+                                        @if($tarif->places_disponibles)
+                                            {{ $tarif->places_disponibles }}
+                                        @else
+                                            Illimité
+                                        @endif
+                                    </td>
+                                    <td>{{ $tarif->type_danse ? ucfirst($tarif->type_danse) : 'Tous types' }}</td>
+                                    <td>{{ $tarif->niveau ? ucfirst($tarif->niveau) : 'Tous niveaux' }}</td>
+                                    <td>
+                                        @if($tarif->date_debut && $tarif->date_fin)
+                                            {{ \Carbon\Carbon::parse($tarif->date_debut)->format('d/m/Y') }} - {{ \Carbon\Carbon::parse($tarif->date_fin)->format('d/m/Y') }}
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <span class="badge {{ $tarif->actif ? 'bg-success' : 'bg-secondary' }}">
+                                            {{ $tarif->actif ? 'Actif' : 'Inactif' }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="#" wire:click="edit({{ $tarif->id }})" class="btn btn-sm btn-outline-primary me-1" title="Modifier">
+                                            <i class="fas fa-edit"></i> Éditer
+                                        </a>
+                                        <button wire:click="delete({{ $tarif->id }})"
+                                                onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce tarif ?')"
+                                                class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                            <i class="fas fa-trash"></i> Supprimer
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-footer">
+                    {{ $tarifs->links() }}
+                </div>
+            @else
+                <div class="text-center py-5">
+                    <div class="display-1 mb-4">💰</div>
+                    <h3 class="h4 text-dark mb-3">Aucun tarif trouvé</h3>
+                    <p class="text-muted mb-4">Commencez par créer votre premier tarif de cours.</p>
+                    <button wire:click="toggleForm" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Créer un tarif
+                    </button>
+                </div>
+            @endif
         </div>
-        @else
-        <div class="text-center py-12">
-            <div class="text-6xl mb-4">💰</div>
-            <h3 class="text-xl font-semibold mb-2">Aucun tarif</h3>
-            <p class="text-gray-600 mb-4">Commencez par créer votre premier tarif</p>
-            <button wire:click="$set('showForm', true)" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors">
-                Créer un tarif
-            </button>
-        </div>
-        @endif
-    </div>
     @endunless
 </div>

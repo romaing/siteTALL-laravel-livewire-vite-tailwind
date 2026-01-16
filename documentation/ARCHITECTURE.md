@@ -9,10 +9,11 @@
 - **Authentification** : Laravel Breeze (Jetstream disponible)
 
 ### **Frontend Design**
-- **CSS Framework** : Tailwind CSS 3.x
-- **Design System** : Personnalisé inspiré XEV Agency
-- **Composants** : Blade Templates + Livewire
-- **Images** : Photos professionnelles (ancien CMS Strapi)
+- **CSS Framework** : Bootstrap 5.3 + CSS personnalisé
+- **Design System** : Interface admin cohérente avec badges et cartes
+- **Composants** : Blade Templates avec JavaScript vanilla
+- **UI/UX** : Interface intuitive avec feedback utilisateur
+- **Images** : Photos organisées avec mapping automatique
 
 ---
 
@@ -109,53 +110,54 @@ Inscription::hasOne(Paiement::class);
 
 ---
 
-## **COMPOSANTS LIVEWIRE**
+## **CONTRÔLEURS ADMIN**
 
-### **AdminDashboard.php**
-- Statistiques en temps réel
-- Graphiques des inscriptions
-- Dernières activités
+### **Architecture MVC Traditionnelle**
+Au lieu de composants Livewire, l'application utilise des contrôleurs Laravel classiques pour une meilleure maintenabilité et performance.
 
-### **AdminStages.php**  
-- CRUD complet sur les stages
-- Recherche et filtrage
-- Export CSV
+### **AdminStagesController.php**
+- CRUD complet sur les stages (index, create, store, show, edit, update, destroy)
+- Validation Laravel avec messages d'erreur contextuels
+- Système de brouillons intégré
+- Pagination et recherche
 
-### **AdminCours.php**
-- Gestion des cours hebdomadaires
-- Planning automatique
-- Gestion des niveaux
+### **AdminCoursController.php**
+- Gestion complète des cours
+- Association professeurs/cours
+- Validation des niveaux et horaires
 
-### **AdminProfesseurs.php**
+### **AdminProfesseursController.php**
 - Annuaire des professeurs
-- Gestion des disponibilités
-- Affectation aux stages/cours
+- Gestion des spécialités et biographies
+- Upload et gestion des photos
+
+### **AdminSlidesController.php**
+- Gestion du carrousel d'images
+- Drag & drop pour réorganiser
+- Upload et optimisation d'images
+
+### **Contrôleurs Spécialisés**
+- **AdminMediaController** : Gestion centralisée des médias
+- **AdminTarifsController** : Configuration des tarifs
+- **AdminFaqController** : Gestion des questions fréquentes
+- **AdminContactsController** : Gestion des messages de contact
 
 ---
 
 ## **DESIGN SYSTEM**
 
-### **Palette de couleurs**
-```css
-/* Primaire */
---primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
---primary-500: #667eea;
---primary-600: #5a67d8;
-
-/* Secondaire */
---secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
---secondary-500: #f093fb;
-
-/* Neutres */
---gray-50: #f9fafb;
---gray-900: #111827;
-```
+### **Design System Bootstrap**
+- **Couleurs** : Palette Bootstrap standard (primary, success, danger, etc.)
+- **Badges** : Indicateurs de statut colorés
+- **Cartes** : Layout cohérent avec header/body/footer
+- **Boutons** : Icônes Bootstrap + texte descriptif
 
 ### **Composants réutilisables**
-- `.btn-primary` : Boutons avec animations
-- `.card-dance` : Cartes danses avec hover
-- `.hero-section` : Bannières dégradées
-- `.admin-table` : Tables avec recherche
+- `.card.shadow` : Cartes d'administration standard
+- `.btn-primary/.btn-success` : Actions principales/secondaires
+- `.table` : Tables avec pagination
+- `.alert` : Notifications de feedback
+- `.badge` : Indicateurs de statut
 
 ### **Responsive Breakpoints**
 - Mobile : < 768px
@@ -185,15 +187,18 @@ Inscription::hasOne(Paiement::class);
 
 ### **Environnement de développement**
 ```bash
-# Backend
+# Installation
 cd backend
 composer install
-php artisan migrate
-php artisan serve --port=8000
-
-# Frontend (si séparé)
 npm install
-npm run dev
+
+# Base de données
+php artisan migrate
+php artisan db:seed  # Si seeders disponibles
+
+# Développement
+php artisan serve --port=3000  # Backend
+npm run dev                    # Frontend (Vite)
 ```
 
 ### **Production**
@@ -201,6 +206,52 @@ npm run dev
 - **Base** : PostgreSQL recommandée
 - **Cache** : Redis + OPCache
 - **Monitoring** : Laravel Telescope
+
+---
+
+## **FONCTIONNALITÉS AVANCÉES**
+
+### **🛡️ Système de Brouillons**
+
+#### **Vue d'ensemble**
+Le système de brouillons permet aux utilisateurs de sauvegarder automatiquement leur travail en cours dans les formulaires d'administration, évitant ainsi toute perte de données lors de navigations accidentelles ou d'interruptions.
+
+#### **Architecture Technique**
+- **Stockage** : `localStorage` du navigateur
+- **Clé** : `form_draft_[pathname]` (ex: `form_draft_/admin/stages/1/edit`)
+- **Format** : JSON avec tous les champs du formulaire
+- **Déclenchement** : Auto-save toutes les 30 secondes + manuel
+
+#### **États du Système**
+1. **Chargement page** → Valeurs DB affichées (Laravel)
+2. **Modification** → Sauvegarde auto déclenchée
+3. **Navigation** → Détection et proposition de restauration
+4. **Choix utilisateur** → Restaurer OU Ignorer
+
+#### **Interface Utilisateur**
+```
+┌─────────────────────────────────────┐
+│ 🔄 Brouillon détecté              ❌ │
+│                                     │
+│ 15 champ(s) sauvegardé(s)           │
+│ précédemment                         │
+│                                     │
+│ [Restaurer] [Ignorer]               │
+└─────────────────────────────────────┘
+```
+
+- **"Restaurer"** : Applique les brouillons par-dessus les valeurs DB
+- **"Ignorer"** : Supprime les brouillons, conserve valeurs DB
+- **Fermer (X)** : Garde les brouillons sans action
+
+#### **Maintenance & Dépannage**
+```javascript
+// Vider les brouillons corrompus
+localStorage.removeItem('form_draft_/admin/stages/1/edit');
+
+// Voir les brouillons existants
+Object.keys(localStorage).filter(key => key.startsWith('form_draft_'));
+```
 
 ---
 
@@ -214,10 +265,10 @@ npm run dev
 
 ### **Modules découplés**
 - Système de paiement
-- Gestion des abonnements  
+- Gestion des abonnements
 - CRM intégré
 - Analytics avancées
 
 ---
 
-*Architecture conçue pour évoluer - Phase I ready for production*
+*Architecture conçue pour évoluer - Phase I avec fonctionnalités avancées prêtes*

@@ -1,19 +1,16 @@
 <div>
-    <!-- Header -->
-    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
-        <div class="flex items-center justify-between">
-            <h3 class="text-lg font-semibold text-gray-900">Gestion des Slides du Slider Hero</h3>
-            <button wire:click="toggleForm" class="btn-primary">
-                {{ $showForm ? 'Annuler' : 'Ajouter un slide' }}
-            </button>
-        </div>
-        <p class="text-sm text-gray-600 mt-2">Créez et gérez les slides qui apparaissent sur la page d'accueil</p>
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h1 class="h3 mb-1 text-gray-800">Gestion des Slides</h1>
+        <p class="mb-0 text-muted">Administrer les slides</p>
     </div>
 
     <!-- Messages -->
     @if(session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('message') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
@@ -78,16 +75,139 @@
 
     <!-- Liste des slides -->
     @unless($showForm)
-    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-200">
-            <h3 class="text-lg font-semibold text-gray-900">Slides existants</h3>
+    <div class="card shadow">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Liste des slides</h6>
         </div>
 
         <!-- Input caché pour la communication JavaScript -> Livewire -->
         <input type="hidden" wire:model.live="pendingOrderData" id="pending-order-data">
 
         @if($slides->count() > 0)
-        <div class="sortable-list space-y-3" id="slides-list">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Slide</th>
+                        <th>Bouton</th>
+                        <th>Lien</th>
+                        <th>Ordre</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="sortable-slides" data-sortable="true">
+                    @foreach($slides as $slide)
+                    <tr data-id="{{ $slide->id }}">
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-grip-vertical text-muted sortable-handle me-3" style="cursor: grab;" title="Glisser pour réorganiser"></i>
+                                @if($slide->image_url)
+                                    <img src="{{ asset('storage/' . $slide->image_url) }}" alt="{{ $slide->title }}" class="rounded-circle me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                @else
+                                    <div class="bg-secondary rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                        <i class="bi bi-image text-white"></i>
+                                    </div>
+                                @endif
+                                <div>
+                                    <div class="fw-medium">{{ $slide->title }}</div>
+                                    @if($slide->badge)
+                                        <small class="text-muted">{{ $slide->badge }}</small>
+                                    @endif
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ $slide->button_text ?: '-' }}</td>
+                        <td>{{ $slide->button_link ?: '-' }}</td>
+                        <td>{{ $slide->order + 1 }}</td>
+                        <td>
+                            <span class="badge {{ $slide->active ? 'bg-success' : 'bg-secondary' }}">
+                                {{ $slide->active ? 'Actif' : 'Inactif' }}
+                            </span>
+                        </td>
+                        <td>
+                            <button wire:click="edit({{ $slide->id }})" class="btn btn-sm btn-outline-primary me-1" title="Modifier">
+                                <i class="fas fa-edit"></i> Éditer
+                            </button>
+                            <button wire:click="delete({{ $slide->id }})"
+                                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette slide ?')"
+                                    class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer">
+            {{ $slides->links() }}
+        </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Slide</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sortable-slides" data-sortable="true">
+                            @foreach($slides as $slide)
+                            <tr data-id="{{ $slide->id }}">
+                                <td>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="d-flex align-items-center flex-grow-1">
+                                            <i class="bi bi-grip-vertical text-muted sortable-handle me-3" style="cursor: grab;" title="Glisser pour réorganiser"></i>
+                                            @if($slide->image_url)
+                                                <img src="{{ asset('storage/' . $slide->image_url) }}" alt="Slide" class="rounded me-3" style="width: 60px; height: 40px; object-fit: cover;">
+                                            @else
+                                                <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 40px;">
+                                                    <i class="bi bi-image text-muted"></i>
+                                                </div>
+                                            @endif
+                                            <div class="flex-grow-1">
+                                                <div class="fw-medium">{{ $slide->title }}</div>
+                                                <small class="text-muted">
+                                                    @if($slide->badge)Badge: {{ $slide->badge }} | @endif
+                                                    @if($slide->button_text)Bouton: {{ $slide->button_text }} | @endif
+                                                    Ordre: {{ $slide->order }}
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 ms-3">
+                                            @if($slide->active)
+                                                <span class="badge bg-success me-2">Actif</span>
+                                            @else
+                                                <span class="badge bg-secondary me-2">Inactif</span>
+                                            @endif
+                                            <button wire:click="edit({{ $slide->id }})" class="btn btn-sm btn-outline-primary" title="Modifier">
+                                                <i class="bi bi-pencil me-1"></i>Éditer
+                                            </button>
+                                            <button wire:click="delete({{ $slide->id }})"
+                                                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce slide ?')"
+                                                    class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                                <i class="bi bi-trash me-1"></i>Supprimer
+                                            </button>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+                <button wire:click="updatedPendingOrderData" class="btn btn-primary btn-sm">
+                    <i class="bi bi-check-circle me-1"></i>Sauvegarder l'ordre
+                </button>
+            </div>
+        </div>
+
+        <!-- Input caché pour la communication JavaScript -> Livewire -->
+        <input type="hidden" wire:model.live="pendingOrderData" id="pending-order-data">
             @foreach($slides as $slide)
             <div class="slide-item bg-white p-6 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow" data-id="{{ $slide->id }}">
                 <div class="flex items-center justify-between">
@@ -141,13 +261,13 @@
             </div>
             @endforeach
         </div>
-        @else
-        <div class="text-center py-12">
-            <div class="text-6xl mb-4">🎭</div>
-            <h3 class="text-xl font-semibold mb-2">Aucun slide créé</h3>
-            <p class="text-gray-600 mb-4">Créez votre premier slide pour le slider de la page d'accueil</p>
-            <button wire:click="toggleForm" class="btn-primary">
-                Créer le premier slide
+    @else
+        <div class="text-center py-5">
+            <div class="display-1 mb-4">🎭</div>
+            <h3 class="h4 text-dark mb-3">Aucun slide créé</h3>
+            <p class="text-muted mb-4">Créez votre premier slide pour le slider de la page d'accueil</p>
+            <button wire:click="toggleForm" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-2"></i>Créer le premier slide
             </button>
         </div>
         @endif
@@ -169,6 +289,7 @@
         </div>
         @endif
 
+        </div>
     </div>
     @endunless
 

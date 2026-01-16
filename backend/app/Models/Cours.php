@@ -13,7 +13,7 @@ class Cours extends Model
         'titre', 'description', 'type_danse', 'niveau',
         'jour_semaine', 'heure_debut', 'heure_fin', 'lieu',
         'adresse', 'ville', 'code_postal', 'prix_mensuel',
-        'prix_essai', 'actif',
+        'prix_essai', 'media_id', 'actif',
     ];
 
     protected $casts = [
@@ -32,6 +32,11 @@ class Cours extends Model
     public function inscriptions()
     {
         return $this->hasMany('App\Models\Inscription');
+    }
+
+    public function media()
+    {
+        return $this->belongsTo('App\Models\Media');
     }
 
     public function scopeActif($query)

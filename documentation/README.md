@@ -8,18 +8,81 @@
   - Statut : 98% terminé
   - Architecture, fonctionnalités, prochaines étapes
 
+### **🎯 État actuel du projet**
+- **[AGENTS.md](./documentation/AGENTS.md)**
+  - Statut général du projet (Production Ready)
+  - Technologies utilisées actuellement
+  - État des composants et fonctionnalités
+  - Commandes de maintenance
+
 ### **🏗️ Architecture technique**
 - **[ARCHITECTURE.md](./documentation/ARCHITECTURE.md)**
-  - Stack technologique complet
-  - Structure des dossiers et fichiers
-  - Modèles de données et composants Livewire
-  - Design system et performances
+  - Stack technologique et arborescence complète
+  - Structure des dossiers et composants
+  - Système de brouillons intégré
+  - Design system et contraintes techniques
 
 ### **🛠️ Scripts d'automatisation**
 - **[SCRIPTS.md](./documentation/SCRIPTS.md)**
   - Documentation des 4 scripts Bash
   - Workflow recommandé
   - Débogage et personnalisation
+
+### **📋 Spécifications fonctionnelles**
+- **[SPEC.md](./documentation/SPEC.md)**
+  - Brief de base et objectifs du projet
+  - Arborescence complète du site
+  - Fonctionnalités principales générales
+  - Contraintes techniques neutres
+
+### **🎯 État actuel du projet**
+- **[AGENTS.md](./documentation/AGENTS.md)**
+  - Statut général du projet (Production Ready)
+  - Technologies utilisées actuellement
+  - État des composants et tâches restantes
+
+### **📖 Documentation spécialisée**
+- **[MEDIAS.md](./documentation/MEDIAS.md)** - Gestion des médias et images
+- **[PROCEDURE_SAUVEGARDE.md](./documentation/PROCEDURE_SAUVEGARDE.md)** - Procédures de sauvegarde
+- **[ACCES_ADMIN.md](./documentation/ACCES_ADMIN.md)** - Accès interface admin
+- **[SCRIPTS.md](./documentation/SCRIPTS.md)** - Scripts d'automatisation
+
+### **📚 Archive historique**
+- **[archive/](./documentation/archive/)** - Fichiers historiques archivés
+  - `Historique_log.md` - Historique des commandes développement
+  - `PROJET_DANSE_NORMANDIE_PHASE_I.md` - Résumé accomplissements Phase I
+  - `TASKS_REMAINING.md` - Ancienne liste de tâches
+
+---
+
+## 📚 **ORGANISATION DE LA DOCUMENTATION**
+
+### **🎯 Fichier Central : README.md**
+- Index complet de toute la documentation
+- Démarrage rapide et vérifications
+- Point d'entrée unique
+
+### **🎯 État Actuel : AGENTS.md**
+- Statut général du projet
+- Technologies utilisées
+- État des composants
+- Commandes de maintenance
+
+### **🏗️ Architecture : ARCHITECTURE.md**
+- Structure technique complète
+- Arborescence et composants
+- Système de brouillons
+- Design system
+
+### **📋 Fonctionnel : SPEC.md**
+- Brief et objectifs généraux
+- Spécifications neutres
+- Base pour toute implémentation
+
+### **🔧 Spécialisée : Autres fichiers**
+- Documentation technique spécifique
+- Procédures opérationnelles
+- Historiques et logs
 
 ---
 
@@ -31,11 +94,11 @@
 ./scripts/import_real_images.sh
 
 # 2. Démarrer Laravel Backend
-cd backend && php artisan serve --port=8000
+cd backend && php artisan serve --port=3000
 
 # 3. Accéder au site
 # Public : http://localhost:3000/
-# Admin  : http://localhost:3000/admin/dashboard
+# Admin  : http://localhost:3000/admin/dashboard (nécessite connexion)
 ```
 
 ### **Vérifier l'installation**
@@ -97,17 +160,68 @@ siteTALL/
 
 ### **Accès application**
 - **Site public** : http://localhost:3000/
-- **Admin dashboard** : http://localhost:8000/admin
+- **Admin dashboard** : http://localhost:3000/admin
+
+### **Interface d'Administration (SB Admin 2)**
+
+#### **🎨 Design & Navigation**
+- **Thème** : SB Admin 2 (Start Bootstrap) - Interface professionnelle
+- **Responsive** : Compatible mobile et desktop
+- **Navigation** : Sidebar latérale avec toutes les sections
+- **Authentification** : Système de login sécurisé
+
+#### **📊 Dashboard Admin**
+```
+Navigation Latérale
+├── 🏠 Dashboard
+├── 📚 Gestion du contenu
+│   ├── 👨‍🏫 Cours
+│   ├── 👥 Professeurs
+│   ├── 📅 Stages
+│   ├── 💃 Danses
+│   ├── 🖼️ Slides
+│   └── 📷 Médiathèque
+├── ⚙️ Configuration
+│   ├── 💰 Tarifs
+│   ├── ❓ FAQ
+│   └── ✉️ Contacts
+
+Contenu Principal (Dashboard)
+├── 📈 Statistiques principales (6 cards)
+│   ├── Cours actifs: X
+│   ├── Professeurs: X
+│   ├── Stages: X
+│   ├── Soirées: X
+│   ├── Contacts: X
+│   └── FAQ: X
+│
+├── 🎯 Actions rapides (4 boutons)
+│   ├── Gérer les cours
+│   ├── Gérer les professeurs
+│   ├── Gérer les stages
+│   └── Médiathèque
+│
+└── 📈 Aperçu des activités
+    ├── Graphiques (préparation)
+    └── Infos système
+```
+
+#### **🔄 État d'implémentation**
+- ✅ **Interface** : SB Admin 2 opérationnel
+- ✅ **Dashboard** : Statistiques et navigation
+- ✅ **Authentification** : Redirection login fonctionnelle
+- ⚠️ **CRUD complet** : En cours (certaines pages ont des erreurs CSS)
+- ⚠️ **Fonctionnalités avancées** : À implémenter
 
 ### **Sections admin disponibles**
-- **Dashboard** : Statistiques et aperçu général
-- **Slides** : Gestion du slider d'accueil
-- **Médias** : Bibliothèque d'images avec onglets de collections
-- **Professeurs** : Gestion complète des professeurs avec photos
-- **Cours** : Administration des cours de danse
-- **Stages** : Gestion des stages et ateliers
-- **FAQ** : Gestion des questions fréquemment posées
-- **Messages** : Messagerie de contact avec statuts
+- **Dashboard** ✅ : Statistiques et aperçu général
+- **Slides** ✅ : Gestion du slider d'accueil
+- **Médias** ✅ : Bibliothèque d'images avec onglets de collections
+- **Professeurs** ⚠️ : Gestion en cours (CSS à corriger)
+- **Cours** ❌ : Erreurs présentes (non fonctionnel)
+- **Stages** ⚠️ : Base présente (CSS à corriger)
+- **FAQ** ⚠️ : Gestion en cours (CSS à corriger)
+- **Messages** ⚠️ : Messagerie de contact (CSS à corriger)
 
 ### **Scripts principaux**
 - `./scripts/import_real_images.sh` ⭐ 
@@ -126,11 +240,17 @@ siteTALL/
 
 ### **Volumes de code**
 - **Backend** : ~35 fichiers PHP/Livewire (12 modèles, composants CRUD)
-- **Frontend** : ~20 templates Blade (admin complet + modals)
-- **Images** : 12 fichiers médias (25KB-25KB) organisés en collections
+- **Frontend** : ~25 templates Blade (public + admin SB Admin 2)
+- **Images** : 23 fichiers médias organisés (statiques + dynamiques)
 - **Base de données** : 12 tables avec relations complexes
 - **Scripts** : 4 scripts Bash + commandes artisan
-- **Documentation** : 6 fichiers markdown complets
+- **Documentation** : 9 fichiers markdown complets
+
+### **État d'implémentation**
+- **Frontend public** ✅ : 100% fonctionnel (Creative Theme)
+- **Backend admin** ⚠️ : Interface SB Admin 2 présente, fonctionnalités partielles
+- **Système de médias** ✅ : Rationalisé et connecté à la BDD
+- **Authentification** ⚠️ : Base présente, interface à finaliser
 
 ### **Performance**
 - **Chargement** : <2s avec images
@@ -139,11 +259,32 @@ siteTALL/
 
 ---
 
+## **⚠️ PROBLÈMES CONNUS**
+
+### **Administration**
+- **CSS manquant** : Certaines pages admin n'ont pas de styles Bootstrap
+- **Erreurs pages** : Section "Cours" non fonctionnelle (erreurs PHP)
+- **CRUD incomplet** : Certaines fonctionnalités d'édition non implémentées
+- **Authentification** : Interface de login à finaliser
+
+### **Frontend**
+- **Images manquantes** : Certaines pages de danse sans contenu visuel
+- **Responsive** : À tester sur tous les appareils
+- **Performance** : Optimisations possibles pour le chargement
+
 ## **🎯 PROCHAINES ÉTAPES**
 
-1. **Finalisation** : 4 pages de danses restantes
-2. **Tests** : Validation complète fonctionnelle
-3. **Phase II** : E-commerce, réservations, API REST
+### **Phase I (Finalisation)**
+1. **Correction CSS admin** : Appliquer Bootstrap sur toutes les pages
+2. **Debug section Cours** : Corriger les erreurs PHP
+3. **Compléter CRUD** : Implémenter les formulaires manquants
+4. **Tests fonctionnels** : Validation complète admin + frontend
+
+### **Phase II (Évolution)**
+1. **E-commerce** : Système de paiement et réservations
+2. **API REST** : Pour applications mobiles
+3. **Notifications** : Email et SMS automatiques
+4. **Analytics** : Suivi des statistiques détaillées
 
 ---
 
@@ -216,3 +357,10 @@ siteTALL/
 *Dernière mise à jour : 09 Janvier 2026 - Session #5 : SLIDER HÉRO FINALISÉ*
 *Projet : Danse Normandie - Phase I (COMPLET AVEC ADMIN FULL CRUD + UI ENHANCEMENTS + SLIDER HÉRO)*
 *Technologie : Laravel Livewire + Tailwind CSS + Media Management + Relations Complexes + Hot-Reload + Slider Hero Complet*
+
+## **🆕 NOUVELLES DIRECTIVE**
+CSS pour l'admin
+https://startbootstrap.com/previews/sb-admin-2
+
+CSS pour le front
+https://startbootstrap.com/previews/creative
