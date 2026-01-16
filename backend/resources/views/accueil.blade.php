@@ -10,6 +10,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/SimpleLightbox/2.1.0/simpleLightbox.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Merriweather+Sans:400,700" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Merriweather:400,300,300italic,400italic,700,700italic" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -174,6 +175,11 @@
     background-color: #000;
     margin: 1rem auto;
 }
+
+/* Hover overlay for dance cards */
+.card:hover .hover-overlay {
+    opacity: 1;
+}
 </style>
 
 <script>
@@ -324,34 +330,31 @@ document.addEventListener('DOMContentLoaded', function() {
 </section>
 
 <!-- Nos Danses -->
-<section class="dances-section">
-    <div class="container">
-        <h2 class="section-title">Nos Danses</h2>
-        <p class="section-subtitle">
-            Découvrez l'univers fascinant des danses de salon. Chaque style a sa propre histoire,
-            sa musique et ses mouvements caractéristiques. Du rock dynamique au tango passionné,
-            trouvez la danse qui vous correspond et laissez-vous emporter par la musique.
-        </p>
-
-        <div class="dances-grid">
+    <section class="page-section bg-gray-100">
+    <div class="container px-4 px-lg-5">
+        <h2 class="text-center mt-0" style="font-size: 2.5rem; font-weight: 700; font-family: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Nos Danses</h2>
+        <hr class="divider" />
+        <div class="row gx-4 gx-lg-5">
             @php
                 $dances = \App\Models\Dance::active()->orderBy('order')->get();
             @endphp
 
             @foreach($dances as $dance)
-            <div class="dance-card">
-                <a href="{{ route('dances.show', $dance->slug) }}">
-                    <div class="dance-image">
-                        <img src="{{ $dance->image_url }}" alt="{{ $dance->title }}" />
-                        <div class="dance-overlay">
-                            <span class="dance-link">Découvrir</span>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    <a href="{{ route('dances.show', $dance->slug) }}" class="text-decoration-none">
+                        <div class="card-img-container" style="position: relative; overflow: hidden; aspect-ratio: 1;">
+                            <img src="{{ $dance->image_url }}" class="card-img-top" alt="{{ $dance->title }}" style="width: 100%; height: 100%; object-fit: cover;" />
+                            <div class="card-title-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); padding: 10px;">
+                                <h5 class="text-white text-center mb-0">{{ $dance->title }}</h5>
+                            </div>
+                            <div class="hover-overlay d-flex flex-column align-items-center justify-content-center" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); opacity: 0; transition: opacity 0.3s;">
+                                <p class="text-white text-center mb-3">{{ $dance->description ?? $dance->ambiance ?? 'Découvrez cette danse passionnante' }}</p>
+                                <button class="btn btn-primary">Découvrir</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="dance-content">
-                        <h3>{{ $dance->title }}</h3>
-                        <p>{{ $dance->ambiance ?? 'Découvrez cette danse passionnante' }}</p>
-                    </div>
-                </a>
+                    </a>
+                </div>
             </div>
             @endforeach
         </div>
@@ -397,5 +400,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 @endsection
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/SimpleLightbox/2.1.0/simpleLightbox.min.js"></script>
 </body>
 </html>

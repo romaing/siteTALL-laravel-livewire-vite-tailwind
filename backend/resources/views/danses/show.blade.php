@@ -10,38 +10,43 @@
         </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-        <div class="card">
-            <img src="/images/danses/{{ $dance->image }}" alt="{{ $dance->title }}" style="width: 100%; height: 300px; object-fit: cover; border-radius: 12px;">
-            <div class="card-body">
-                <h3 class="card-title">Histoire</h3>
-                <p class="card-text">
-                    @if($dance->history)
-                        {{ $dance->history }}
-                    @else
-                        Découvrez cette magnifique danse avec nos professeurs expérimentés.
-                    @endif
-                </p>
-            </div>
-        </div>
-        
-        <div class="card">
-            <div class="card-body">
-                <h3 class="card-title">Caractéristiques</h3>
-                <p class="card-text">
-                    @if($dance->tempo)
-                        • <strong>Tempo</strong> : {{ $dance->tempo }}<br>
-                    @endif
-                    @if($dance->style)
-                        • <strong>Style</strong> : {{ $dance->style }}<br>
-                    @endif
-                    @if($dance->level)
-                        • <strong>Niveau</strong> : {{ $dance->level }}<br>
-                    @endif
-                    @if($dance->ambiance)
-                        • <strong>Ambiance</strong> : {{ $dance->ambiance }}
-                    @endif
-                </p>
+    <div class="card mb-12">
+        <div class="card-body">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Image à gauche -->
+                <div class="flex justify-center items-center">
+                    <img src="/images/danses/{{ $dance->image }}" alt="{{ $dance->title }}" style="width: 100%; height: 300px; object-fit: cover; border-radius: 12px;">
+                </div>
+
+                <!-- Texte à droite -->
+                <div>
+                    <!-- Histoire -->
+                    <h3 class="card-title mb-4">Histoire</h3>
+                    <p class="card-text mb-6">
+                        @if($dance->history)
+                            {{ $dance->history }}
+                        @else
+                            Découvrez cette magnifique danse avec nos professeurs expérimentés.
+                        @endif
+                    </p>
+
+                    <!-- Caractéristiques -->
+                    <h3 class="card-title mb-4">Caractéristiques</h3>
+                    <p class="card-text">
+                        @if($dance->tempo)
+                            • <strong>Tempo</strong> : {{ $dance->tempo }}<br>
+                        @endif
+                        @if($dance->style)
+                            • <strong>Style</strong> : {{ $dance->style }}<br>
+                        @endif
+                        @if($dance->level)
+                            • <strong>Niveau</strong> : {{ $dance->level }}<br>
+                        @endif
+                        @if($dance->ambiance)
+                            • <strong>Ambiance</strong> : {{ $dance->ambiance }}
+                        @endif
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -49,16 +54,17 @@
     @if($dance->program && count($dance->program) > 0)
     <div class="card mb-12">
         <div class="card-body">
-            <h3 class="card-title">Programme d'apprentissage</h3>
-            <div class="card-text">
+            <h3 class="card-title mb-6">Programme d'apprentissage</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @foreach($dance->program as $level => $content)
-                    <p>
-                        <strong>{{ $level }}</strong><br>
-                        @foreach(explode("\n", $content) as $line)
-                            {{ $line }}<br>
-                        @endforeach
-                    </p>
-                    @if(!$loop->last)<br><br>@endif
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-lg mb-3">{{ $level }}</h4>
+                        <div class="text-sm">
+                            @foreach(explode("\n", $content) as $line)
+                                {{ $line }}<br>
+                            @endforeach
+                        </div>
+                    </div>
                 @endforeach
             </div>
         </div>
