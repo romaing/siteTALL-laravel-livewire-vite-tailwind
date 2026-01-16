@@ -362,25 +362,26 @@ document.addEventListener('DOMContentLoaded', function() {
 </section>
 
 <!-- Notre Approche -->
-<section class="approach-section">
-    <div class="container">
-        <div class="approach-content">
-            <div class="approach-text">
-                <h2>Notre Approche</h2>
-                <p>
+<section class="page-section bg-light">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="text-center mt-0" style="font-size: 2.5rem; font-weight: 700; font-family: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Notre Approche</h2>
+                <hr class="divider" />
+                <p class="mb-4">
                     Notre pédagogie est adaptée à chaque élève, quel que soit son niveau ou son âge.
                     Nous privilégions l'apprentissage dans la bonne humeur, l'écoute et le respect mutuel.
                 </p>
-                <ul>
-                    <li>🎯 Cours adaptés à votre niveau</li>
-                    <li>👥 Groupes de 6 à 12 élèves maximum</li>
-                    <li>🏆 Préparation aux examens et compétitions</li>
-                    <li>💃 Pratique régulière et assidue</li>
-                    <li>🎭 Spectacles et représentations</li>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Cours adaptés à votre niveau</li>
+                    <li class="mb-2"><i class="bi bi-people-fill text-primary me-2"></i>Groupes de 6 à 12 élèves maximum</li>
+                    <li class="mb-2"><i class="bi bi-trophy-fill text-primary me-2"></i>Préparation aux examens et compétitions</li>
+                    <li class="mb-2"><i class="bi bi-dance text-primary me-2"></i>Pratique régulière et assidue</li>
+                    <li class="mb-2"><i class="bi bi-theater-masks text-primary me-2"></i>Spectacles et représentations</li>
                 </ul>
             </div>
-            <div class="approach-image">
-                <img src="/storage/images/danses/salsa.jpg" alt="Notre approche pédagogique" />
+            <div class="col-lg-6 text-center">
+                <img src="/storage/images/danses/salsa.jpg" alt="Notre approche pédagogique" class="img-fluid rounded" style="max-width: 100%; height: auto;" />
             </div>
         </div>
     </div>
