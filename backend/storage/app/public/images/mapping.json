@@ -1,0 +1,20 @@
+{
+    "danses": {
+        "rock.jpg": "/images/danses/rock.jpg",
+        "salsa.jpg": "/images/danses/salsa.jpg", 
+        "tango.jpg": "/images/danses/tango.jpg",
+        "valse.jpg": "/images/danses/valse.jpg",
+        "chachacha.jpg": "/images/danses/chachacha.jpg",
+        "rumba.jpg": "/images/danses/rumba.jpg"
+    },
+    "professeurs": {
+        "professeur-1.jpg": "/images/professeurs/professeur-1.jpg",
+        "professeur-2.jpg": "/images/professeurs/professeur-2.jpg", 
+        "professeur-3.jpg": "/images/professeurs/professeur-3.jpg"
+    },
+    "stages": {
+        "stage-1.jpg": "/images/stages/stage-1.jpg",
+        "stage-2.jpg": "/images/stages/stage-2.jpg", 
+        "stage-3.jpg": "/images/stages/stage-3.jpg"
+    }
+}
