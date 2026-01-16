@@ -444,6 +444,23 @@
             transition-delay: 0.2s;
         }
 
+        /* Divider for sections */
+        .divider {
+            width: 60px;
+            height: 3px;
+            background-color: #000;
+            margin: 1rem auto;
+        }
+
+        /* Section titles */
+        .section-title {
+            text-align: center;
+            margin-top: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero h1 {

@@ -48,18 +48,7 @@
                         @endif
                     </div>
 
-                    <!-- Pricing -->
-                    <div class="mb-4">
-                        <div class="flex items-baseline">
-                            <span class="text-2xl font-bold text-gray-900 mr-2">{{ $cour->prix_mensuel }}€</span>
-                            <span class="text-sm text-gray-600">par mois</span>
-                        </div>
-                        @if($cour->prix_essai)
-                        <div class="mt-1">
-                            <span class="text-sm text-green-600">Essai: {{ $cour->prix_essai }}€</span>
-                        </div>
-                        @endif
-                    </div>
+
 
                     <!-- Professors -->
                     @if($cour->professeurs->count() > 0)
@@ -85,7 +74,10 @@
                     @endif
 
                     <!-- CTA -->
-                    <div class="mt-6">
+                    <div class="mt-6 space-y-3">
+                        <a href="{{ route('tarifs') }}" class="btn btn-outline-primary w-full text-center block">
+                            Voir les tarifs
+                        </a>
                         <livewire:inscription-form :cours="$cour" />
                     </div>
                 </div>
