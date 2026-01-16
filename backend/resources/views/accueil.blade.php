@@ -1,124 +1,242 @@
 @extends('layouts.public')
 
 @section('content')
-<!-- Hero Section avec Slider -->
-<section class="hero">
-    <div class="hero-slider">
-        @php
-            $slides = App\Models\Slide::active()->ordered()->get();
-        @endphp
-
-
-
-        @if(count($slides) > 0)
+<!-- Masthead-->
+<header class="masthead">
+    @php
+        $slides = App\Models\Slide::active()->ordered()->get();
+    @endphp
+    <div id="heroSlider" class="hero-slider">
         @foreach($slides as $index => $slide)
-            @if($index === 0)
-            <!-- SALSA - Premier slide -->
-            <div class="hero-slide active slide-salsa" style="background: linear-gradient(135deg, rgba(250, 126, 30, 0.8), rgba(253, 160, 133, 0.7)), url('/storage/images/danses/salsa.jpg'); background-size: cover; background-position: center;">
-                <div class="hero-content">
-                    <h1>{{ $slide->title }}</h1>
-                    <p>{{ $slide->description }}</p>
-                    <div class="btn-group">
-                        <a href="{{ $slide->button_link }}" class="btn btn-outline">
-                            {{ $slide->button_text }}
-                        </a>
-                        <a href="/stages" class="btn btn-outline">
-                            Nos stages
-                        </a>
+            <div class="hero-slide {{ $index === 0 ? 'active' : '' }}"
+                 data-bg="{{ $slide->background_color ?: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}"
+                 data-image="{{ $slide->media ? asset('storage/' . $slide->media->path) : '' }}">
+                <div class="container px-4 px-lg-5 h-100">
+                    <div class="row gx-4 gx-lg-5 h-100 align-items-center justify-content-center text-center" style="max-width: 80%; margin: 0 auto;">
+                        <div class="col-lg-8 align-self-end">
+                            <h1 class="text-white font-weight-bold" style="font-size: 3.5rem;">{{ $slide->title }}</h1>
+                            <hr class="divider" />
+                        </div>
+                        <div class="col-lg-8 align-self-baseline">
+                            <p class="text-white mb-5">{{ $slide->description }}</p>
+                            @if($slide->button_text && $slide->button_link)
+                                <a class="btn btn-primary btn-xl" href="{{ $slide->button_link }}">{{ $slide->button_text }}</a>
+                            @else
+                                <a class="btn btn-primary btn-xl" href="#about">En Savoir Plus</a>
+                            @endif
+                        </div>
                     </div>
                 </div>
             </div>
-            @elseif($index === 1)
-            <!-- ROCK - Deuxième slide -->
-            <div class="hero-slide slide-rock" style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 142, 142, 0.8)), url('/storage/images/danses/rock.jpg'); background-size: cover; background-position: center;">
-                <div class="hero-content">
-                    <h1>{{ $slide->title }}</h1>
-                    <p>{{ $slide->description }}</p>
-                    <div class="btn-group">
-                        <a href="{{ $slide->button_link }}" class="btn btn-outline">
-                            {{ $slide->button_text }}
-                        </a>
-                        <a href="/professeurs" class="btn btn-outline">
-                            Nos professeurs
-                        </a>
-                    </div>
-                </div>
-            </div>
-            @elseif($index === 2)
-            <!-- TANGO - Troisième slide -->
-            <div class="hero-slide slide-tango" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.7)), url('/storage/images/danses/tango.jpg'); background-size: cover; background-position: center;">
-                <div class="hero-content">
-                    <h1>{{ $slide->title }}</h1>
-                    <p>{{ $slide->description }}</p>
-                    <div class="btn-group">
-                        <a href="{{ $slide->button_link }}" class="btn btn-outline">
-                            {{ $slide->button_text }}
-                        </a>
-                        <a href="/cours" class="btn btn-outline">
-                            Nos cours
-                        </a>
-                    </div>
-                </div>
-            </div>
-            @endif
         @endforeach
-        @else
-        <!-- Slides par défaut si pas de slides en BDD -->
-        <!-- SALSA - Premier slide -->
-        <div class="hero-slide active slide-salsa" style="background: linear-gradient(135deg, rgba(250, 126, 30, 0.8), rgba(253, 160, 133, 0.7)), url('/storage/images/danses/salsa.jpg'); background-size: cover; background-position: center;">
-            <div class="hero-content">
-                <h1>Dansez la Salsa</h1>
-                <p>Plongez dans l'univers passionné de la salsa portoricaine. Mouvements sensuels et rythmes latins vous attendent pour une expérience inoubliable.</p>
-                <div class="btn-group">
-                    <a href="/stages" class="btn btn-outline">
-                        Nos stages
-                    </a>
-                    <a href="/professeurs" class="btn btn-outline">
-                        Nos professeurs
-                    </a>
-                </div>
-            </div>
-        </div>
-        <!-- ROCK - Deuxième slide -->
-        <div class="hero-slide slide-rock" style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 142, 142, 0.8)), url('/storage/images/danses/rock.jpg'); background-size: cover; background-position: center;">
-            <div class="hero-content">
-                <h1>Rock Français</h1>
-                <p>Découvrez le rock acrobatique français, une danse dynamique et technique qui allie élégance et puissance.</p>
-                <div class="btn-group">
-                    <a href="/cours" class="btn btn-outline">
-                        Nos cours
-                    </a>
-                    <a href="/stages" class="btn btn-outline">
-                        Nos stages
-                    </a>
-                </div>
-            </div>
-        </div>
-        <!-- TANGO - Troisième slide -->
-        <div class="hero-slide slide-tango" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.7)), url('/storage/images/danses/tango.jpg'); background-size: cover; background-position: center;">
-            <div class="hero-content">
-                <h1>Tango Argentin</h1>
-                <p>Laissez-vous emporter par la passion du tango argentin, danse sensuelle et élégante née dans les rues de Buenos Aires.</p>
-                <div class="btn-group">
-                    <a href="/stages" class="btn btn-outline">
-                        Nos stages
-                    </a>
-                    <a href="/contact" class="btn btn-outline">
-                        Nous contacter
-                    </a>
-                </div>
-            </div>
-        </div>
-        @endif
     </div>
 
-    <!-- Contrôles du slider -->
-    <div class="slider-controls">
-        <button class="slider-prev">&larr;</button>
-        <div class="slider-dots"></div>
-        <button class="slider-next">&rarr;</button>
+    <!-- Controls -->
+    <button class="slider-control slider-prev" id="slider-prev">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="slider-control slider-next" id="slider-next">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <!-- Indicators -->
+    <div class="slider-indicators">
+        @foreach($slides as $index => $slide)
+            <button class="slider-indicator {{ $index === 0 ? 'active' : '' }}" data-slide="{{ $index }}"></button>
+        @endforeach
     </div>
-</section>
+</header>
+
+<style>
+.masthead {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-slider {
+    position: relative;
+    height: 100%;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.hero-slide .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Controls */
+.slider-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    color: black;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.slider-control:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.slider-prev {
+    left: 20px;
+}
+
+.slider-next {
+    right: 20px;
+}
+
+/* Indicators */
+.slider-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.slider-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.slider-indicator.active {
+    background: white;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Apply backgrounds to hero slides
+    const slides = document.querySelectorAll('.hero-slide');
+    console.log('🎨 Applying backgrounds to', slides.length, 'hero slides');
+
+    slides.forEach((slide, index) => {
+        const bgColor = slide.getAttribute('data-bg');
+        const imageUrl = slide.getAttribute('data-image');
+
+        if (bgColor) {
+            slide.style.background = bgColor;
+        }
+
+        if (imageUrl) {
+            slide.style.backgroundImage = `url('${imageUrl}')`;
+            slide.style.backgroundSize = 'cover';
+            slide.style.backgroundPosition = 'center';
+            console.log('📸 Slide', index + 1, 'using image:', imageUrl);
+        }
+    });
+
+    console.log('✅ Hero backgrounds initialized!');
+
+    // Slider functionality
+    const prevBtn = document.getElementById('slider-prev');
+    const nextBtn = document.getElementById('slider-next');
+    const indicators = document.querySelectorAll('.slider-indicator');
+
+    let currentSlide = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        indicators.forEach(ind => ind.classList.remove('active'));
+
+        currentSlide = index;
+        if (currentSlide >= slides.length) currentSlide = 0;
+        if (currentSlide < 0) currentSlide = slides.length - 1;
+
+        slides[currentSlide].classList.add('active');
+        if (indicators[currentSlide]) {
+            indicators[currentSlide].classList.add('active');
+        }
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    // Event listeners
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => showSlide(index));
+    });
+
+    // Auto slide
+    function startAutoSlide() {
+        slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function resetAutoSlide() {
+        clearInterval(slideInterval);
+        startAutoSlide();
+    }
+
+    startAutoSlide();
+
+    // Pause on hover
+    const slider = document.getElementById('heroSlider');
+    if (slider) {
+        slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        slider.addEventListener('mouseleave', startAutoSlide);
+    }
+
+    console.log('🎠 Slider initialized with', slides.length, 'slides');
+});
+</script>
 
 <!-- Statistiques -->
 <section class="stats-section">

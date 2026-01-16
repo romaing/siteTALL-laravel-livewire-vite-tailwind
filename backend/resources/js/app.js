@@ -12,12 +12,12 @@ if (typeof window !== 'undefined') {
     }
 }
 
-import Alpine from 'alpinejs';
-import { Livewire, Alpine as AlpineLivewire } from '../../vendor/livewire/livewire/dist/livewire.esm.js';
+// Alpine is included in Livewire, avoid duplicate
+import { Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm.js';
 
-window.Alpine = Alpine;
-
-Alpine.start();
-
-// Démarrer Livewire avec Alpine
-Livewire.start();
+// Démarrer Livewire avec gestion d'erreurs
+try {
+    Livewire.start();
+} catch (error) {
+    console.error('Erreur lors du démarrage de Livewire:', error);
+}
