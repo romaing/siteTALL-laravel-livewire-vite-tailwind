@@ -92,16 +92,22 @@
                 <li>• Report possible en cas de justificatif médical</li>
             </ul>
         </div>
-        
-        <div class="mt-8 text-center">
-            <p class="text-lg text-gray-600 mb-4">
-                Des questions sur nos tarifs ? N'hésitez pas à nous contacter !
-            </p>
-            <a href="/contact" class="btn-primary">
+    </div>
+</div>
+    </div>
+</div>
+
+<!-- Call to action-->
+<section style="background-color: #1f2937; color: white; padding: 5rem 0;">
+    <div style="max-width: 1140px; margin: 0 auto; padding: 0 1rem;">
+        <div class="text-center">
+            <h2 style="margin-bottom: 1.5rem; font-size: 2.5rem; font-weight: 700;">Des questions sur nos tarifs ?</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.25rem;">N'hésitez pas à nous contacter !</p>
+            <a href="/contact" style="background-color: white; color: #1f2937; padding: 1rem 2rem; border-radius: 0.375rem; font-size: 1.25rem; font-weight: 700; text-decoration: none; display: inline-block; transition: all 0.3s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
                 Nous contacter
             </a>
         </div>
     </div>
-</div>
+</section>
 </div>
 @endsection

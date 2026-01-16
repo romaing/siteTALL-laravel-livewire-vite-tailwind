@@ -35,11 +35,11 @@
                         </div>
                         <div class="col-lg-8 align-self-baseline">
                             <p class="text-white mb-5">{{ $slide->description }}</p>
-                            @if($slide->button_text && $slide->button_link)
-                                <a class="btn btn-primary btn-xl" href="{{ $slide->button_link }}">{{ $slide->button_text }}</a>
-                            @else
-                                <a class="btn btn-primary btn-xl" href="#about">En Savoir Plus</a>
-                            @endif
+                                    @if($slide->button_text && $slide->button_link)
+                                        <a class="btn btn-primary btn-xl" href="{{ $slide->button_link }}">{{ $slide->button_text }}</a>
+                                    @else
+                                        <a class="btn btn-primary btn-xl" href="#about">En Savoir Plus</a>
+                                    @endif
                         </div>
                     </div>
                 </div>
@@ -176,10 +176,7 @@
     margin: 1rem auto;
 }
 
-/* Hover overlay for dance cards */
-.card:hover .hover-overlay {
-    opacity: 1;
-}
+
 </style>
 
 <script>

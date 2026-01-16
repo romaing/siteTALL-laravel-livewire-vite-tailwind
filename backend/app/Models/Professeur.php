@@ -56,7 +56,7 @@ class Professeur extends Model
      */
     public function getPhotoUrlAttribute(): ?string
     {
-        return $this->media ? asset($this->media->path) : null;
+        return $this->media ? asset('storage/' . $this->media->path) : null;
     }
 
     /**
