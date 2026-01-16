@@ -1,5 +1,20 @@
 @extends('layouts.public')
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Danse Normandie - École de danse de salon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Merriweather+Sans:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Merriweather:400,300,300italic,400italic,700,700italic" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body id="page-top">
 @section('content')
 <!-- Masthead-->
 <header class="masthead">
@@ -151,6 +166,14 @@
 .slider-indicator.active {
     background: white;
 }
+
+/* Divider for sections */
+.divider {
+    width: 60px;
+    height: 3px;
+    background-color: #000;
+    margin: 1rem auto;
+}
 </style>
 
 <script>
@@ -238,44 +261,46 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<!-- Statistiques -->
-<section class="stats-section">
-    <div class="container">
-        <div class="stats-grid">
+<!-- Services-->
+<section class="page-section" id="services">
+    <div class="container px-4 px-lg-5">
+        <h2 class="text-center mt-0" style="font-size: 2.5rem; font-weight: 700; font-family: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">À Votre Service</h2>
+        <hr class="divider" />
+        <div class="row gx-4 gx-lg-5">
             @php
                 $stats = [
                     [
-                        'icon' => '👥',
+                        'icon' => 'bi-people',
                         'number' => '150+',
                         'label' => 'Élèves satisfaits',
                         'description' => 'Depuis notre création'
                     ],
                     [
-                        'icon' => '🏆',
+                        'icon' => 'bi-trophy',
                         'number' => '25',
                         'label' => 'Années d\'expérience',
                         'description' => 'Dans l\'enseignement'
                     ],
                     [
-                        'icon' => '💃',
+                        'icon' => 'bi-music-note-beamed',
                         'number' => '6',
                         'label' => 'Danses enseignées',
                         'description' => 'Styles variés'
                     ],
                     [
-                        'icon' => '🎓',
+                        'icon' => 'bi-person-check',
                         'number' => '12',
                         'label' => 'Professeurs qualifiés',
                         'description' => 'Experts passionnés'
                     ],
                     [
-                        'icon' => '📅',
+                        'icon' => 'bi-calendar-event',
                         'number' => '50+',
                         'label' => 'Stages organisés',
                         'description' => 'Par an'
                     ],
                     [
-                        'icon' => '🏫',
+                        'icon' => 'bi-building',
                         'number' => '8',
                         'label' => 'Salles de cours',
                         'description' => 'Dans toute la Normandie'
@@ -284,11 +309,14 @@ document.addEventListener('DOMContentLoaded', function() {
             @endphp
 
             @foreach($stats as $stat)
-            <div class="stat-card">
-                <div class="stat-icon">{{ $stat['icon'] }}</div>
-                <div class="stat-number">{{ $stat['number'] }}</div>
-                <div class="stat-label">{{ $stat['label'] }}</div>
-                <div class="stat-description">{{ $stat['description'] }}</div>
+            <div class="col-lg-4 col-md-6 text-center mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-2"><i class="bi {{ $stat['icon'] }} fs-1 text-primary"></i></div>
+                        <h3 class="h4 mb-2">{{ $stat['number'] }} {{ $stat['label'] }}</h3>
+                        <p class="card-text">{{ $stat['description'] }}</p>
+                    </div>
+                </div>
             </div>
             @endforeach
         </div>
@@ -368,3 +396,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </section>
 
 @endsection
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
